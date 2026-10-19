@@ -6,7 +6,7 @@ import {
     mountView,
 } from "@web/../tests/web_test_helpers";
 import {describe, expect, test} from "@odoo/hoot";
-import {queryAll} from "@odoo/hoot-dom";
+import {queryAll, queryFirst} from "@odoo/hoot-dom";
 
 describe.current.tags("desktop");
 
@@ -27,6 +27,12 @@ class Line extends models.Model {
     y = fields.Integer({});
     value_float = fields.Float({});
     value_char = fields.Char({});
+    value_selection = fields.Selection({
+        selection: [
+            ["first", "First"],
+            ["second", "Second"],
+        ],
+    });
     value_many2one = fields.Many2one({relation: "main"});
 
     _records = [
@@ -37,6 +43,7 @@ class Line extends models.Model {
             y: 0,
             value_float: 42,
             value_char: "0/0",
+            value_selection: "first",
             value_many2one: 1,
         },
         {
@@ -46,6 +53,7 @@ class Line extends models.Model {
             y: 1,
             value_float: 42,
             value_char: "0/1",
+            value_selection: "second",
             value_many2one: 1,
         },
         {
@@ -55,6 +63,7 @@ class Line extends models.Model {
             y: 0,
             value_float: 42,
             value_char: "1/0",
+            value_selection: "first",
             value_many2one: 1,
         },
         {
@@ -64,6 +73,7 @@ class Line extends models.Model {
             y: 1,
             value_float: 42,
             value_char: "1/1",
+            value_selection: "second",
             value_many2one: 1,
         },
     ];
@@ -121,12 +131,14 @@ describe("X2Many2DMatrixRenderer", () => {
                 <list>
                     <field name="x" />
                     <field name="y" />
-                    <field name="value_char" />
+                    <field name="value_char" class="matrix-value" />
                 </list>
             </field>
         </form>`,
         });
         expect(".o_field_widget input").toHaveCount(4);
+        expect(".o_field_char").toHaveCount(4);
+        expect(".matrix-value").toHaveCount(4);
         expect(".col-total").toHaveCount(0);
     });
 
@@ -148,6 +160,26 @@ describe("X2Many2DMatrixRenderer", () => {
         });
         expect(".o_field_many2one_selection").toHaveCount(4);
         expect(".o_form_uri").toHaveCount(0);
+    });
+
+    test("matrix displaying selection fields are rendered correctly", async () => {
+        await mountView({
+            type: "form",
+            resModel: "main",
+            resId: 1,
+            arch: `
+        <form>
+            <field name="line_ids" widget="x2many_2d_matrix" field_x_axis="x" field_y_axis="y" field_value="value_selection">
+                <list>
+                    <field name="x" />
+                    <field name="y" />
+                    <field name="value_selection" />
+                </list>
+            </field>
+        </form>`,
+        });
+        expect(".o_select_menu").toHaveCount(4);
+        expect(queryFirst(".o_select_menu")).toHaveStyle({textAlign: "left"});
     });
     test("matrix displaying many2one fields can be configured", async () => {
         await mountView({

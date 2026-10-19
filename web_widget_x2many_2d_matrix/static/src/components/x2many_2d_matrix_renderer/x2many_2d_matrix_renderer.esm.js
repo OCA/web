@@ -1,10 +1,23 @@
+import {Component, t, useProps} from "@odoo/owl";
 import {evaluateBooleanExpr, evaluateExpr} from "@web/core/py_js/py";
-import {Component, onWillRender} from "@odoo/owl";
 import {Domain} from "@web/core/domain";
 import {Record} from "@web/model/relational_model/record";
 import {getFieldContext} from "@web/model/relational_model/utils";
+import {onWillRender} from "@web/owl2/utils";
 
 export class X2Many2DMatrixRenderer extends Component {
+    props = useProps({
+        list: t.object(),
+        list_view: t.object(),
+        matrixFields: t.object(),
+        readonly: t.boolean().optional(),
+        domain: t.or([t.array(), t.function()]).optional(),
+        showRowTotals: t.boolean().optional(),
+        showColumnTotals: t.boolean().optional(),
+        isXClickable: t.boolean().optional(),
+        isYClickable: t.boolean().optional(),
+    });
+
     setup() {
         onWillRender(() => {
             const records = this.list.records;
@@ -101,6 +114,15 @@ export class X2Many2DMatrixRenderer extends Component {
     get yFieldComponent() {
         return this.props.list_view.fieldNodes[this.matrixFields.y + "_0"].field
             .component;
+    }
+
+    _getFieldClass(fieldName) {
+        const fieldInfo = this.props.list_view.fieldNodes[`${fieldName}_0`];
+        const fieldClass = fieldInfo.attrs && fieldInfo.attrs.class;
+        return {
+            [`o_field_${this.list.fields[fieldName].type}`]: true,
+            ...(fieldClass ? {[fieldClass]: true} : {}),
+        };
     }
 
     _aggregateRow(row) {
@@ -205,14 +227,3 @@ export class X2Many2DMatrixRenderer extends Component {
 }
 
 X2Many2DMatrixRenderer.template = "web_widget_x2many_2d_matrix.X2Many2DMatrixRenderer";
-X2Many2DMatrixRenderer.props = {
-    list: {type: Object, optional: false},
-    list_view: {type: Object, optional: false},
-    matrixFields: {type: Object, optional: false},
-    readonly: {type: Boolean, optional: true},
-    domain: {type: [Array, Function], optional: true},
-    showRowTotals: {type: Boolean, optional: true},
-    showColumnTotals: {type: Boolean, optional: true},
-    isXClickable: {type: Boolean, optional: true},
-    isYClickable: {type: Boolean, optional: true},
-};

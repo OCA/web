@@ -35,7 +35,9 @@ $x2many_2d_matrix_max_height: 450px;
                 > td {
                     text-align: right;
 
-                    .o_field_many2one_selection {
+                    .o_field_many2one_selection,
+                    .o_select_menu,
+                    .o_field_char {
                         text-align: left;
                     }
 
