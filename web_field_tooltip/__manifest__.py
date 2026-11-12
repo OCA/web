@@ -6,7 +6,7 @@
     "name": "Web Field Tooltip",
     "summary": """
         Displays customizable tooltips for fields""",
-    "version": "17.0.1.0.0",
+    "version": "19.0.1.0.0",
     "license": "AGPL-3",
     "author": "ACSONE SA/NV,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/web",
@@ -22,6 +22,9 @@
             "/web_field_tooltip/static/src/views/form/form_controller.esm.js",
             "/web_field_tooltip/static/src/views/form/form_label.esm.js",
             "/web_field_tooltip/static/src/views/form/form_label.xml",
+        ],
+        "web.assets_unit_tests": [
+            "web_field_tooltip/static/tests/**/*.js",
         ],
     },
 }
