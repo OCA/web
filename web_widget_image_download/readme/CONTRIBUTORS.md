@@ -8,3 +8,5 @@
 - Peerapong Supasompob \<<peerapong.supasompob@gmail.com>\>
 - Manuel Regidor \<<manuel.regidor@sygel.es>\>
 - `Heliconia Solutions Pvt. Ltd. <https://www.heliconia.io>`_
+- [Komit](https://komit-consulting.com):
+  - Quan.nhm \<<quan.nhm@komit-consulting.com>\>

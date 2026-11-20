@@ -3,14 +3,14 @@
 {
     "name": "Web Widget - Image Download",
     "summary": "Allows to download any image from its widget",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "web",
     "website": "https://github.com/OCA/web",
     "author": "Tecnativa, Odoo Community Association (OCA), Kaushal Prajapati",
     "license": "LGPL-3",
     "application": False,
     "installable": True,
-    "depends": ["web"],
+    "depends": ["web", "html_editor"],
     "assets": {
         "web.assets_backend": [
             "web_widget_image_download/static/src/components/*",
