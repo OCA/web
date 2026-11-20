@@ -1,3 +1,5 @@
 - [Vortex Dimensión Digital](https://www.dimensionvortex.com/):
   - Jorge Rosado Julián \<<jorge.rosado@dimensionvortex.com>\>
   - Juan L. Sánchez \<<juan.sanchez@dimensionvortex.com>\>
+- [Komit](https://komit-consulting.com):
+  - Quan.nhm \<<quan.nhm@komit-consulting.com>\>

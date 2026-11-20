@@ -70,6 +70,10 @@ Contributors
   - Jorge Rosado Julián <jorge.rosado@dimensionvortex.com>
   - Juan L. Sánchez <juan.sanchez@dimensionvortex.com>
 
+- `Komit <https://komit-consulting.com>`__:
+
+  - Quan.nhm <quan.nhm@komit-consulting.com>
+
 Maintainers
 -----------
 
