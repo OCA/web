@@ -47,6 +47,11 @@ msgid "Config Settings"
 msgstr "Ajustes de configuración"
 
 #. module: web_pwa_customize
+#: model:ir.model,name:web_pwa_customize.model_ir_http
+msgid "HTTP Routing"
+msgstr ""
+
+#. module: web_pwa_customize
 #: model:ir.model.fields,field_description:web_pwa_customize.field_res_config_settings__pwa_icon
 #: model_terms:ir.ui.view,arch_db:web_pwa_customize.res_config_settings_view_form
 msgid "Icon"
