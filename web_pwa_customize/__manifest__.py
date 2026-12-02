@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 {
     "name": "Web Pwa Customize",
-    "version": "19.0.1.0.1",
+    "version": "19.0.1.0.2",
     "summary": "Allows to customize the Progressive Web App (PWA) settings",
     "author": "Tecnativa, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/web",
