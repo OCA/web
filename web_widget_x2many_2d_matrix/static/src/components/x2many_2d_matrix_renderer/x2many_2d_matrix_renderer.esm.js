@@ -3,9 +3,13 @@ import {Component, onWillRender} from "@odoo/owl";
 import {Domain} from "@web/core/domain";
 import {Record} from "@web/model/relational_model/record";
 import {getFieldContext} from "@web/model/relational_model/utils";
+import {makeContext} from "@web/core/context";
+import {useService} from "@web/core/utils/hooks";
 
 export class X2Many2DMatrixRenderer extends Component {
     setup() {
+        this.orm = useService("orm");
+        this.action = useService("action");
         onWillRender(() => {
             const records = this.list.records;
             this.columns = this._getColumns(records);
@@ -140,6 +144,42 @@ export class X2Many2DMatrixRenderer extends Component {
             return null;
         }
         return this._getMatrixFieldProps(record, "value");
+    }
+
+    _getAxisLinkRecord(value, axis) {
+        const linkField = this.matrixFields[`${axis}Link`];
+        const clickable =
+            axis === "x" ? this.props.isXClickable : this.props.isYClickable;
+        if (!linkField || !clickable) {
+            return false;
+        }
+        return (
+            this.list.records.find(
+                (r) => r.data[this.matrixFields[axis]] === value && r.data[linkField]
+            ) || false
+        );
+    }
+
+    _getAxisLinkUrl(record, axis) {
+        const fieldName = this.matrixFields[`${axis}Link`];
+        const relation = record.fields[fieldName].relation;
+        const urlRelation = relation.includes(".") ? relation : `m-${relation}`;
+        return `/odoo/${urlRelation}/${record.data[fieldName][0]}`;
+    }
+
+    async onAxisLinkClick(record, axis) {
+        const fieldName = this.matrixFields[`${axis}Link`];
+        const context = makeContext(
+            [getFieldContext(record, fieldName), record.fields[fieldName].context],
+            record.evalContext
+        );
+        const action = await this.orm.call(
+            record.fields[fieldName].relation,
+            "get_formview_action",
+            [[record.data[fieldName][0]]],
+            {context}
+        );
+        await this.action.doAction(action);
     }
 
     _getAxisFieldProps(value, axis) {
