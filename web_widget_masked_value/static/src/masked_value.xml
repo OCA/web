@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 KMEE
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<templates xml:space="preserve">
+    <t t-name="web_widget_masked_value.MaskedValueToggle">
+        <button
+            type="button"
+            class="btn btn-link p-0 o_masked_value_toggle"
+            t-att-title="title"
+            t-att-aria-label="title"
+            t-on-click.stop="toggle"
+        >
+            <i t-att-class="state.visible ? 'fa fa-eye' : 'fa fa-eye-slash'" />
+        </button>
+    </t>
+    <t t-name="web_widget_masked_value.MaskedValueSystray">
+        <div t-if="state.count" class="o_masked_value_systray">
+            <button
+                type="button"
+                class="o_nav_entry border-0 bg-transparent o_masked_value_toggle"
+                t-att-title="title"
+                t-att-aria-label="title"
+                t-on-click="toggle"
+            >
+                <i
+                    t-att-class="state.visible ? 'fa fa-lg fa-eye' : 'fa fa-lg fa-eye-slash'"
+                />
+            </button>
+        </div>
+    </t>
+    <t t-name="web_widget_masked_value.MaskedValue">
+        <span
+            class="o_masked_value"
+            dir="ltr"
+            t-out="state.visible ? props.value : '*****'"
+        />
+    </t>
+    <t t-name="web_widget_masked_value.MaskedValueField">
+        <span class="d-inline-flex align-items-baseline gap-2">
+            <MaskedValue value="formattedValue" />
+            <MaskedValueToggle t-if="props.showToggle" />
+        </span>
+    </t>
+</templates>
