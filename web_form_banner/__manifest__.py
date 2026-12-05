@@ -3,14 +3,14 @@
 {
     "name": "Web Form Banner",
     "summary": "Show configurable, rule-based alert banners on backend form views",
-    "version": "19.0.1.0.1",
+    "version": "20.0.1.0.0",
     "category": "Web",
     "author": "Quartile, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/web",
     "license": "AGPL-3",
     "depends": ["web"],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "views/web_form_banner_rule_views.xml",
     ],
     "assets": {

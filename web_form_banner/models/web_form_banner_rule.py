@@ -3,12 +3,12 @@
 
 import logging
 from string import Template
+from zoneinfo import ZoneInfo
 
 from dateutil import parser as dateparse
 from dateutil.relativedelta import relativedelta
 from lxml import etree
 from markupsafe import escape
-from pytz import timezone
 
 from odoo import api, fields, models, tools
 from odoo.exceptions import ValidationError
@@ -163,11 +163,7 @@ class WebFormBannerRule(models.Model):
         try:
             if not rec or not getattr(rec, "id", None):
                 return ""
-            base = (
-                self.env["ir.config_parameter"]
-                .sudo()
-                .get_param("web.base.url", default="")
-            )
+            base = self.env["ir.config_parameter"].sudo().get_str("web.base.url")
             return f"{base}/web#id={rec.id}&model={rec._name}&view_type=form"
         except Exception:
             _logger.exception("Failed building form URL for %s", rec)
@@ -182,7 +178,7 @@ class WebFormBannerRule(models.Model):
                 "parser": dateparse,
                 "relativedelta": relativedelta,
             },
-            "timezone": timezone,
+            "timezone": ZoneInfo,
             "float_compare": float_compare,
             "float_is_zero": float_is_zero,
             "float_round": float_round,
@@ -238,7 +234,7 @@ class WebFormBannerRule(models.Model):
         code = rule.message_value_code.strip()
         try:
             out = safe_eval(code, eval_ctx, mode="eval") or {}
-        except Exception:
+        except (SyntaxError, ValueError):
             safe_eval(code, eval_ctx, mode="exec")
             out = eval_ctx.get("result") or {}
         return out if isinstance(out, dict) else {}
@@ -251,7 +247,7 @@ class WebFormBannerRule(models.Model):
         tpl = Template(rule.message or "")
         try:
             rendered = tpl.safe_substitute(values)
-        except Exception:
+        except ValueError:
             rendered = rule.message or ""
         if rule.message_is_html:
             return rendered
@@ -263,7 +259,7 @@ class WebFormBannerRule(models.Model):
     def compute_message(self, rule_id, model, res_id, form_vals=None):
         """Return {visible, severity, html} for the given rule and record."""
         lang = self.env.context.get("lang") or self.env.user.lang
-        self = self.with_context(lang=lang)
+        self = self.with_context(lang=lang)  # noqa: PLW0642
         rule = self.browse(int(rule_id)).sudo()
         if not rule.exists() or not rule.active:
             return {"visible": False}
