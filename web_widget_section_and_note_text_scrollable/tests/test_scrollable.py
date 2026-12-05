@@ -22,22 +22,35 @@ CHECK = r"""
             return setTimeout(poll, 500);
         }
         const long = [...widgets].find((w) => w.innerText.includes("long description"));
-        const short = [...widgets].find((w) => w.innerText.includes("short description"));
+        const short = [...widgets].find((w) =>
+            w.innerText.includes("short description")
+        );
         if (!long || !short) {
             return fail("rows not found");
         }
         if (getComputedStyle(long).overflowY !== "auto") {
-            return fail("long description is not scrollable: overflow-y=" + getComputedStyle(long).overflowY);
+            return fail(
+                "long description is not scrollable: overflow-y=" +
+                    getComputedStyle(long).overflowY
+            );
         }
-        if (long.clientHeight > limit(long) + 1 || long.scrollHeight <= long.clientHeight) {
-            return fail("long description not capped: client=" + long.clientHeight + " scroll=" + long.scrollHeight + " limit=" + limit(long));
+        if (
+            long.clientHeight > limit(long) + 1 ||
+            long.scrollHeight <= long.clientHeight
+        ) {
+            return fail(
+                "long description not capped: client=" + long.clientHeight +
+                    " scroll=" + long.scrollHeight + " limit=" + limit(long)
+            );
         }
         if (short.scrollHeight > short.clientHeight + 1) {
             return fail("short description must not scroll");
         }
         long.click();
         (function waitTextarea() {
-            const area = document.querySelector(".o_section_and_note_list_view .o_data_row textarea");
+            const area = document.querySelector(
+                ".o_section_and_note_list_view .o_data_row textarea"
+            );
             if (!area) {
                 if (Date.now() - t0 > 60000) {
                     return fail("textarea did not open");
@@ -45,8 +58,14 @@ CHECK = r"""
                 return setTimeout(waitTextarea, 300);
             }
             setTimeout(() => {
-                if (area.clientHeight > limit(area) + 1 || area.scrollHeight <= area.clientHeight) {
-                    return fail("textarea not capped: client=" + area.clientHeight + " scroll=" + area.scrollHeight + " limit=" + limit(area));
+                if (
+                    area.clientHeight > limit(area) + 1 ||
+                    area.scrollHeight <= area.clientHeight
+                ) {
+                    return fail(
+                        "textarea not capped: client=" + area.clientHeight +
+                            " scroll=" + area.scrollHeight + " limit=" + limit(area)
+                    );
                 }
                 console.log("test successful");
             }, 500);
