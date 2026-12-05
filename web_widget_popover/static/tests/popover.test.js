@@ -1,5 +1,11 @@
 import {expect, test} from "@odoo/hoot";
-import {defineModels, fields, models, mountView, onRpc} from "@web/../tests/web_test_helpers";
+import {
+    defineModels,
+    fields,
+    models,
+    mountView,
+    onRpc,
+} from "@web/../tests/web_test_helpers";
 import {iconName} from "@web_widget_popover/popover.esm";
 
 class Partner extends models.Model {
