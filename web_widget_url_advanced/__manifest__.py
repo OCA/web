@@ -5,7 +5,7 @@
     "summary": "This module extends URL widget "
     "for displaying anchors with custom labels.",
     "category": "Web",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "license": "LGPL-3",
     "author": "Camptocamp, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/web",
@@ -14,6 +14,9 @@
     "assets": {
         "web.assets_backend": [
             "web_widget_url_advanced/static/src/fields/**/*",
+        ],
+        "web.assets_unit_tests": [
+            "web_widget_url_advanced/static/tests/**/*",
         ],
     },
     "installable": True,
