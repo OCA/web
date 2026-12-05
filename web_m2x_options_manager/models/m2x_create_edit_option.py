@@ -112,7 +112,10 @@ class M2xCreateEditOption(models.Model):
             - ``m2x.create.edit.option._get_id()``
             - ``ir.ui.view._get_view_cache()``
         """
-        self.env.registry.clear_cache(*self._clear_caches_get_names(*cache_names))
+        # Odoo 20: registry.clear_cache() is gone;
+        # caches are cleared one by one on the transaction
+        for name in dict.fromkeys(self._clear_caches_get_names(*cache_names)):
+            self.env.transaction.invalidate_ormcache(name)
 
     def _clear_caches_get_names(self, *cache_names) -> list[str]:
         """Retrieves registry caches names for clearance
