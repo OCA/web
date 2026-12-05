@@ -5,12 +5,12 @@ import {
     contains,
     defineModels,
     defineWebModels,
+    editSearch,
     fields,
     models,
     mountView,
     onRpc,
     patchWithCleanup,
-    editSearch,
     validateSearch,
 } from "@web/../tests/web_test_helpers";
 import {SearchModel} from "@web/search/search_model";
@@ -102,7 +102,7 @@ test("with auto search off, a group by waits for the search icon", async () => {
     onRpc("web_read_group", ({kwargs}) => {
         groupCalls.push(kwargs.groupby);
     });
-    let searchModel;
+    let searchModel = null;
     patchWithCleanup(SearchModel.prototype, {
         setup() {
             super.setup(...arguments);
@@ -111,7 +111,9 @@ test("with auto search off, a group by waits for the search icon", async () => {
     });
     await mountPartnerList();
     await contains("#autosearch_input").click();
-    const item = Object.values(searchModel.searchItems).find((i) => i.name === "by_name");
+    const item = Object.values(searchModel.searchItems).find(
+        (i) => i.name === "by_name"
+    );
     searchModel.toggleSearchItem(item.id);
     await animationFrame();
     expect(".o_searchview_facet").toHaveCount(1);
