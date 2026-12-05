@@ -110,5 +110,5 @@ class TestSectionAndNoteTextScrollable(HttpCase):
                 ],
             }
         )
-        url = "/odoo/action-account.action_move_out_invoice_type/%d" % move.id
+        url = f"/odoo/action-account.action_move_out_invoice_type/{move.id}"
         self.browser_js(url, CHECK, login="admin", timeout=120)
