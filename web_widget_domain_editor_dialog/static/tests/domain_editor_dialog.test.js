@@ -37,7 +37,7 @@ test("the record button opens the domain editor dialog with a multi select list"
 
 test("selecting records writes their ids in the domain field", async () => {
     Partner._records[0].foo = "[]";
-    let saved;
+    let saved = null;
     onRpc("web_save", ({args}) => {
         saved = args[1];
     });
@@ -53,7 +53,7 @@ test("selecting records writes their ids in the domain field", async () => {
 
 test("selecting all records keeps the filters of the dialog instead of the ids", async () => {
     Partner._records[0].foo = "[('bar', '=', True)]";
-    let saved;
+    let saved = null;
     onRpc("web_save", ({args}) => {
         saved = args[1];
     });
