@@ -11,7 +11,7 @@ patch(DomainField.prototype, {
         const self = this;
         ev.preventDefault();
         if (this.props.readonly) {
-            return this._super.apply(this, arguments);
+            return super.onButtonClick(...arguments);
         }
         if (!this.props.value) {
             this.props.value = "[]";
