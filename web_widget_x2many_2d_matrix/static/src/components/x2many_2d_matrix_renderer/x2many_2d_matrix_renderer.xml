@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="web_widget_x2many_2d_matrix.X2Many2DMatrixRenderer">
+        <table
+            t-if="this.rows.length > 0"
+            class="o_list_table table table-responsive table-sm table-hover position-relative mb-0 o_list_table_ungrouped table-striped"
+        >
+            <thead>
+                <tr>
+                    <th />
+                    <th
+                        t-foreach="this.columns"
+                        t-as="column"
+                        t-key="column.value"
+                        class="text-center"
+                    >
+                        <div t-att-class="this._getFieldClass(this.matrixFields.x)">
+                            <t
+                                t-component="this.xFieldComponent"
+                                t-props="this._getAxisFieldProps(column.rawValue, 'x')"
+                            />
+                        </div>
+                    </th>
+                    <th t-if="this.props.showRowTotals" />
+                </tr>
+            </thead>
+            <tbody>
+                <tr t-foreach="this.rows" t-as="row" t-key="row.value">
+                    <td>
+                        <div t-att-class="this._getFieldClass(this.matrixFields.y)">
+                            <t
+                                t-component="this.yFieldComponent"
+                                t-props="this._getAxisFieldProps(row.rawValue, 'y')"
+                            />
+                        </div>
+                    </td>
+                    <td t-foreach="this.columns" t-as="column" t-key="column.value">
+                        <t
+                            t-set="value_field_props"
+                            t-value="this._getValueFieldProps(column.value, row.value)"
+                        />
+                        <div
+                            t-if="value_field_props"
+                            t-att-class="this._getFieldClass(this.matrixFields.value)"
+                        >
+                            <t
+                                t-component="this.valueFieldComponent"
+                                t-props="value_field_props"
+                            />
+                        </div>
+                    </td>
+                    <td
+                        t-if="this.props.showRowTotals and this._canAggregate()"
+                        class="row-total"
+                    >
+                        <div t-att-class="this._getFieldClass(this.matrixFields.value)">
+                            <t
+                                t-component="this.valueFieldComponent"
+                                t-props="this._getAggregateProps(this._aggregateRow(row.value))"
+                            />
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr t-if="this.props.showColumnTotals and this._canAggregate()">
+                    <th />
+                    <th t-foreach="this.columns" t-as="column" t-key="column.value">
+                        <div t-att-class="this._getFieldClass(this.matrixFields.value)">
+                            <t
+                                t-component="this.valueFieldComponent"
+                                t-props="this._getAggregateProps(this._aggregateColumn(column.value))"
+                            />
+                        </div>
+                    </th>
+                    <th t-if="this.props.showRowTotals" class="col-total">
+                        <div t-att-class="this._getFieldClass(this.matrixFields.value)">
+                            <t
+                                t-component="this.valueFieldComponent"
+                                t-props="this._getAggregateProps(this._aggregateAll())"
+                            />
+                        </div>
+                    </th>
+                </tr>
+            </tfoot>
+        </table>
+        <div t-else="" class="alert alert-info">
+            Nothing to display.
+        </div>
+    </t>
+</templates>
