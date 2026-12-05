@@ -1,19 +1,38 @@
+import {Component, t, useProps} from "@odoo/owl";
 import {_t} from "@web/core/l10n/translation";
-import {Component} from "@odoo/owl";
 import {registry} from "@web/core/registry";
 import {standardFieldProps} from "@web/views/fields/standard_field_props";
 
+// Odoo 20 ships no Font Awesome CSS: icons are Odoo's own (Material Symbols names).
+// Old "fa-..." names still work for the common cases.
+const FA_TO_ODOO = {
+    "info-circle": "info",
+    info: "info",
+    warning: "warning",
+    "exclamation-triangle": "warning",
+    "exclamation-circle": "error",
+    "question-circle": "help",
+    comment: "chat",
+    "sticky-note": "sticky_note_2",
+};
+
+export function iconName(icon) {
+    const name = (icon || "info").replace(/^fa-/, "");
+    return FA_TO_ODOO[name] || name.replace(/-/g, "_");
+}
+
 export class IconPopoverField extends Component {
     static template = "web_widget_popover.IconPopoverField";
-    static props = {
+    props = useProps({
         ...standardFieldProps,
-        icon: {type: String, optional: true},
-    };
-    static defaultProps = {
-        icon: "fa-info-circle",
-    };
+        icon: t.string().optional("info"),
+    });
+
     get value() {
         return this.props.record.data[this.props.name] || "";
+    }
+    get iconName() {
+        return iconName(this.props.icon);
     }
     get tooltipInfo() {
         return JSON.stringify({message: this.value});
@@ -32,12 +51,10 @@ export const iconPopoverField = {
             label: _t("Icon"),
             name: "icon",
             type: "string",
-            help: _t("FontAwesome icon to display"),
+            help: _t("Icon name, e.g. info or warning (old fa-... names also work)"),
         },
     ],
-    extractProps: ({attrs}) => ({
-        icon: attrs.icon,
-    }),
+    extractProps: ({attrs}) => (attrs.icon ? {icon: attrs.icon} : {}),
 };
 
 registry.category("fields").add("popover", iconPopoverField);
