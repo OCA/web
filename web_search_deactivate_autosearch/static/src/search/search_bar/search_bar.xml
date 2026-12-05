@@ -15,8 +15,8 @@
                     id="autosearch_input"
                     class="form-check-input"
                     type="checkbox"
-                    t-on-change="toggleAutoSearch"
-                    t-att-checked="autosearch"
+                    t-on-change="this.toggleAutoSearch"
+                    t-att-checked="this.autosearch"
                 />
                 <label
                     for="autosearch_input"
