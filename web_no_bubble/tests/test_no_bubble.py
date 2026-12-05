@@ -28,7 +28,9 @@ CHECK = r"""
         if (bubbleDisplay === "none" && otherDisplay !== "none") {
             console.log("test successful");
         } else {
-            console.error("bubble display=" + bubbleDisplay + " other display=" + otherDisplay);
+            console.error(
+                "bubble display=" + bubbleDisplay + " other display=" + otherDisplay
+            );
         }
     })();
 })();

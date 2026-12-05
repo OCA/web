@@ -6,3 +6,4 @@
 
    -  Carlos Roca
    -  Alexandre Díaz
+- Dhiren Narola \<<hello@dhirennarola.com>\>
