@@ -1,0 +1,19 @@
+.o_favorite_menu .o_menu_item {
+    .o_web_search_favorite_add_button {
+        opacity: 0;
+    }
+
+    &:hover,
+    &:focus-within,
+    &.focus {
+        .o_web_search_favorite_add_button {
+            opacity: 1;
+        }
+    }
+}
+
+@media (hover: none) {
+    .o_favorite_menu .o_menu_item .o_web_search_favorite_add_button {
+        opacity: 1;
+    }
+}
