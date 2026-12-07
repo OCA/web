@@ -1,6 +1,6 @@
 [project]
 name = "odoo-addons-oca-web"
-version = "20.0.20261130.0"
+version = "20.0.20261207.0"
 dependencies = [
     "odoo-addon-web_chatter_position==20.0.*",
     "odoo-addon-web_dark_mode==20.0.*",
@@ -19,6 +19,7 @@ dependencies = [
     "odoo-addon-web_tree_many2one_clickable==20.0.*",
     "odoo-addon-web_widget_bokeh_chart==20.0.*",
     "odoo-addon-web_widget_numeric_step==20.0.*",
+    "odoo-addon-web_widget_x2many_2d_matrix==20.0.*",
 ]
 classifiers=[
     "Programming Language :: Python",
