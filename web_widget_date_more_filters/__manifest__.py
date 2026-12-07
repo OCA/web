@@ -3,7 +3,7 @@
 {
     "name": "Web date widget more filters",
     "category": "web",
-    "version": "16.0.1.0.0",
+    "version": "18.0.1.0.0",
     "website": "https://github.com/OCA/web",
     "author": "OpenStudio, Odoo Community Association (OCA)",
     "depends": ["web"],
@@ -14,8 +14,8 @@
         "web.assets_backend": [
             "web_widget_date_more_filters/static/src/js/web_widget_date_more_filters.esm.js",
         ],
-        "web.qunit_suite_tests": [
-            "web_widget_date_more_filters/static/tests/widget_filter_menu_tests.esm.js",
+        "web.assets_unit_tests": [
+            "web_widget_date_more_filters/static/tests/**/*.test.js",
         ],
     },
 }
