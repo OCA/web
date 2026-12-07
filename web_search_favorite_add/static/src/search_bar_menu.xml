@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 ForgeFlow S.L. (https://www.forgeflow.com)
+     License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl.html). -->
+<templates xml:space="preserve">
+    <t t-inherit="web.SearchBarMenu" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_favorite_menu')]" position="attributes">
+            <attribute
+                name="t-on-click.capture"
+            >(ev) => this.onFavoriteClickCapture(ev)</attribute>
+        </xpath>
+    </t>
+    <t t-inherit="web.SearchBarMenu.FavoriteItem" t-inherit-mode="extension">
+        <xpath expr="//i[hasclass('fa-trash-o')]" position="before">
+            <button
+                t-if="!item.isActive"
+                type="button"
+                class="btn btn-link p-0 ms-1 o_web_search_favorite_add_button"
+                title="Add to current search"
+                aria-label="Add to current search"
+                t-on-click.stop="() => this.onAddFavorite(item.id)"
+            >
+                <i class="fa fa-plus" role="img" aria-hidden="true" />
+            </button>
+        </xpath>
+    </t>
+</templates>
