@@ -1,0 +1,38 @@
+// The company colors are meant for the light color scheme and the generated
+// stylesheet (see res.company._get_scss_template) applies them to the texts
+// with `!important`. In dark mode they stay active on the dark backgrounds and
+// some texts become unreadable (e.g. the current stage of the status bar or the
+// links of the breadcrumbs), so the texts are given back to the color scheme.
+// The company colors are kept on the navbar and on the buttons, which are
+// contrasted against the company colors themselves.
+//
+// Keep this file in sync with the generated stylesheet. It is loaded before
+// the generated one, hence the `html` prefix to raise the specificity.
+html {
+    a[href],
+    a[tabindex],
+    .btn-link,
+    .o_external_button {
+        color: $o-main-link-color;
+    }
+
+    a:hover,
+    .btn-link:hover {
+        color: $link-hover-color;
+    }
+
+    .o_form_view .o_horizontal_separator {
+        color: inherit !important;
+    }
+
+    .o_form_view
+        .o_form_statusbar
+        .o_statusbar_status
+        .o_arrow_button.o_arrow_button_current {
+        color: var(--btn-disabled-color) !important;
+    }
+
+    .dropdown-item {
+        color: $o-main-text-color !important;
+    }
+}
