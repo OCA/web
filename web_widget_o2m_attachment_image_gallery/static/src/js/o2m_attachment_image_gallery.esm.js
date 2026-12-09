@@ -1,11 +1,13 @@
 import {Component, onWillStart, useState} from "@odoo/owl";
 import {registry} from "@web/core/registry";
+import {standardFieldProps} from "@web/views/fields/standard_field_props";
 import {useFileViewer} from "@web/core/file_viewer/file_viewer_hook";
 import {useService} from "@web/core/utils/hooks";
 
 export class O2mAttachmentImageGalleryField extends Component {
     static template =
         "web_widget_o2m_attachment_image_gallery.o2mAttachmentImageGalleryField";
+    static props = {...standardFieldProps};
     setup() {
         this.orm = useService("orm");
         this.store = useService("mail.store");
