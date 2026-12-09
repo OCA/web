@@ -18,12 +18,14 @@ patch(ListRenderer.prototype, {
         }
         return super.onCellKeydownEditMode(hotkey, cell, group, record);
     },
-    // Get column definition from table cell index
+    // Get column definition from the cell's field name. The cell index can't
+    // be used because the record selector cell is not part of this.columns.
     _getColumnFromCell(cell) {
-        if (!cell || cell.cellIndex === null) {
+        const name = cell?.getAttribute("name");
+        if (!name) {
             return null;
         }
-        return this.columns[cell.cellIndex];
+        return this.columns.find((column) => column.name === name) || null;
     },
     // Resize column: expand=true increases width, expand=false decreases width
     _expandColumnToContent(columnName, expand) {
