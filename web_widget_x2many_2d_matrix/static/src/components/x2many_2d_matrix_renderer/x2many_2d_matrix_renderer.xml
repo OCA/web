@@ -15,6 +15,22 @@
                         class="text-center"
                     >
                         <t
+                            t-set="linkRecord"
+                            t-value="_getAxisLinkRecord(column.value, 'x')"
+                        />
+                        <a
+                            t-if="linkRecord"
+                            class="o_form_uri"
+                            t-att-href="_getAxisLinkUrl(linkRecord, 'x')"
+                            t-on-click.prevent="() => this.onAxisLinkClick(linkRecord, 'x')"
+                        >
+                            <t
+                                t-component="xFieldComponent"
+                                t-props="_getAxisFieldProps(column.rawValue, 'x')"
+                            />
+                        </a>
+                        <t
+                            t-else=""
                             t-component="xFieldComponent"
                             t-props="_getAxisFieldProps(column.rawValue, 'x')"
                         />
@@ -26,6 +42,22 @@
                 <tr t-foreach="rows" t-as="row" t-key="row.value">
                     <td>
                         <t
+                            t-set="linkRecord"
+                            t-value="_getAxisLinkRecord(row.value, 'y')"
+                        />
+                        <a
+                            t-if="linkRecord"
+                            class="o_form_uri"
+                            t-att-href="_getAxisLinkUrl(linkRecord, 'y')"
+                            t-on-click.prevent="() => this.onAxisLinkClick(linkRecord, 'y')"
+                        >
+                            <t
+                                t-component="yFieldComponent"
+                                t-props="_getAxisFieldProps(row.rawValue, 'y')"
+                            />
+                        </a>
+                        <t
+                            t-else=""
                             t-component="yFieldComponent"
                             t-props="_getAxisFieldProps(row.rawValue, 'y')"
                         />
