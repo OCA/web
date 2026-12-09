@@ -1,93 +1,71 @@
 import {SearchModel} from "@web/search/search_model";
 import {patch} from "@web/core/utils/patch";
-import {rankInterval} from "@web/search/utils/dates";
-
-function processActiveItem(activeItem, queryElem) {
-    if ("generatorId" in queryElem) {
-        activeItem.generatorIds.push(queryElem.generatorId);
-    } else if ("intervalId" in queryElem) {
-        activeItem.intervalIds.push(queryElem.intervalId);
-    } else if ("autocompleteValue" in queryElem) {
-        activeItem.autocompleteValues.push(queryElem.autocompleteValue);
-    }
-}
-
-function createActiveItem(searchItemId, queryElem) {
-    if ("generatorId" in queryElem) {
-        return {searchItemId, generatorIds: [queryElem.generatorId]};
-    }
-    if ("intervalId" in queryElem) {
-        return {searchItemId, intervalIds: [queryElem.intervalId]};
-    }
-    if ("autocompleteValue" in queryElem) {
-        return {searchItemId, autocompleteValues: [queryElem.autocompleteValue]};
-    }
-    return {searchItemId};
-}
 
 patch(SearchModel.prototype, {
-    _getGroups() {
-        const preGroups = [];
-        for (const queryElem of this.query) {
-            const {searchItemId} = queryElem;
-            let {groupId} = this.searchItems[searchItemId];
-            if ("autocompleteValue" in queryElem) {
-                if (queryElem.autocompleteValue.isShiftKey) {
-                    groupId = Math.random();
-                }
+    addAutoCompletionValues(searchItemId, autocompleteValue) {
+        const nextValue = {...autocompleteValue};
+        if (
+            typeof nextValue.value === "string" &&
+            nextValue.value.length >= 2 &&
+            nextValue.value.startsWith('"') &&
+            nextValue.value.endsWith('"')
+        ) {
+            nextValue.value = nextValue.value.slice(1, -1);
+            if (
+                typeof nextValue.label === "string" &&
+                nextValue.label.startsWith('"')
+            ) {
+                nextValue.label = nextValue.label.slice(1, -1);
             }
-            let preGroup = preGroups.find((group) => group.id === groupId);
-            if (!preGroup) {
-                preGroup = {id: groupId, queryElements: []};
-                preGroups.push(preGroup);
-            }
-            queryElem.groupId = groupId;
-            preGroup.queryElements.push(queryElem);
-        }
-        const groups = [];
-        for (const preGroup of preGroups) {
-            const {queryElements, id} = preGroup;
-            const activeItems = [];
-            for (const queryElem of queryElements) {
-                const {searchItemId} = queryElem;
-                let activeItem = activeItems.find(
-                    ({searchItemId: existingId}) => existingId === searchItemId
-                );
-                if (activeItem) {
-                    processActiveItem(activeItem, queryElem);
-                } else {
-                    activeItem = createActiveItem(searchItemId, queryElem);
-                    activeItems.push(activeItem);
-                }
-            }
-            for (const activeItem of activeItems) {
-                if ("intervalIds" in activeItem) {
-                    activeItem.intervalIds.sort(
-                        (g1, g2) => rankInterval(g1) - rankInterval(g2)
-                    );
-                }
-            }
-            groups.push({id, activeItems});
+            nextValue.operator = "=";
+            nextValue.enforceEqual = true;
         }
 
-        return groups;
+        if (this._searchWithAndShift || nextValue.isShiftKey) {
+            nextValue.isShiftKey = true;
+            nextValue.customGroupId = this.nextGroupId++;
+        }
+
+        return super.addAutoCompletionValues(searchItemId, nextValue);
     },
-    deactivateGroup(groupId) {
-        this.query = this.query.filter((queryElem) => {
-            return queryElem.groupId !== groupId;
-        });
 
-        for (const partName in this.domainParts) {
-            const part = this.domainParts[partName];
-            if (part.groupId === groupId) {
-                this.setDomainParts({[partName]: null});
+    _getGroups() {
+        const hasShiftElements = this.query.some(
+            (q) => q.autocompleteValue?.customGroupId !== undefined
+        );
+        if (!hasShiftElements) {
+            return super._getGroups(...arguments);
+        }
+
+        const savedQuery = this.query;
+        try {
+            this.query = savedQuery.filter(
+                (q) => q.autocompleteValue?.customGroupId === undefined
+            );
+            const groups = super._getGroups(...arguments);
+
+            for (const shiftElem of savedQuery.filter(
+                (q) => q.autocompleteValue?.customGroupId !== undefined
+            )) {
+                this.query = [shiftElem];
+                const [singleGroup] = super._getGroups(...arguments);
+                if (singleGroup) {
+                    groups.push({
+                        ...singleGroup,
+                        id: shiftElem.autocompleteValue.customGroupId,
+                    });
+                }
             }
+            return groups;
+        } finally {
+            this.query = savedQuery;
         }
-        if (this._checkOrderByCountStatus) {
-            this._checkOrderByCountStatus();
-        } else if (this._checkComparisonStatus) {
-            this._checkComparisonStatus();
-        }
-        this._notify();
+    },
+
+    deactivateGroup(groupId) {
+        this.query = this.query.filter(
+            (queryElem) => queryElem.autocompleteValue?.customGroupId !== groupId
+        );
+        return super.deactivateGroup(...arguments);
     },
 });
