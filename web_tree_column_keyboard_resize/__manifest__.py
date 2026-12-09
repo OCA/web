@@ -14,5 +14,8 @@
         "web.assets_backend": [
             "web_tree_column_keyboard_resize/static/src/js/list_renderer.esm.js",
         ],
+        "web.assets_unit_tests": [
+            "web_tree_column_keyboard_resize/static/tests/**/*",
+        ],
     },
 }
