@@ -35,3 +35,9 @@ class TestIrModel(Common):
         # 3- empty: check no option exists anymore
         model.button_empty_m2x_comodels_options()
         self.assertFalse(model.m2x_comodels_option_ids)
+
+    def test_empty_without_options(self):
+        model = self._get_model("res.users")
+        model.m2x_option_ids.unlink()
+        model.button_empty_m2x_options()
+        self.assertFalse(model.m2x_option_ids)

@@ -3,7 +3,6 @@
 
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
-from odoo.tools.cache import ormcache
 from odoo.tools.safe_eval import safe_eval
 
 
@@ -112,7 +111,10 @@ class M2xCreateEditOption(models.Model):
             - ``m2x.create.edit.option._get_id()``
             - ``ir.ui.view._get_view_cache()``
         """
-        self.env.registry.clear_cache(*self._clear_caches_get_names(*cache_names))
+        # Odoo 20: registry.clear_cache() is gone;
+        # caches are cleared one by one on the transaction
+        for name in dict.fromkeys(self._clear_caches_get_names(*cache_names)):
+            self.env.transaction.invalidate_ormcache(name)
 
     def _clear_caches_get_names(self, *cache_names) -> list[str]:
         """Retrieves registry caches names for clearance
@@ -212,7 +214,7 @@ class M2xCreateEditOption(models.Model):
         return self.browse(self._get_id(model_name, field_name))
 
     @api.model
-    @ormcache("model_name", "field_name", cache="default")
+    @api.ormcache("model_name", "field_name", cache="default")
     def _get_id(self, model_name, field_name):
         """Inner implementation of ``get``.
 
