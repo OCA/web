@@ -32,7 +32,7 @@ export class O2mAttachmentImageGalleryField extends Component {
     openGallery = (index = 0) => {
         this.state.index = index;
         const files = this.state.attachments.map((att) =>
-            this.store.Attachment.insert({
+            this.store["ir.attachment"].insert({
                 id: att.id,
                 name: att.name,
                 filename: att.name,
