@@ -95,7 +95,7 @@ msgstr ""
 
 #. module: web_form_banner
 #: model_terms:ir.ui.view,arch_db:web_form_banner.view_web_form_banner_rule_form
-msgid "<code>timezone</code>: <code>pytz.timezone</code> for TZ handling."
+msgid "<code>timezone</code>: <code>zoneinfo.ZoneInfo</code> for TZ handling."
 msgstr ""
 
 #. module: web_form_banner
