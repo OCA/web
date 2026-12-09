@@ -7,7 +7,7 @@
     "license": "AGPL-3",
     "author": "Tecnativa, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/web",
-    "depends": ["web"],
+    "depends": ["web", "mail"],
     "assets": {
         "web.assets_backend": [
             "web_widget_o2m_attachment_image_gallery/static/src/**/*.js",
