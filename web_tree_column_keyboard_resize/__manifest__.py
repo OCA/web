@@ -4,7 +4,7 @@
 {
     "name": "Web Tree Column Keyboard Resize",
     "summary": "Allow resizing tree view columns using keyboard shortcuts",
-    "version": "18.0.1.0.0",
+    "version": "19.0.1.0.0",
     "category": "Extra Tools",
     "website": "https://github.com/OCA/web",
     "author": "ForgeFlow, Odoo Community Association (OCA)",
