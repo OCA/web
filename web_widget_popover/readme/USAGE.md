@@ -4,7 +4,7 @@ Use the `popover` widget on `Char` or `Text` fields.
 <field
     name="warning_message"
     widget="popover"
-    icon="fa-warning"
+    icon="warning"
     class="text-danger"
     nolabel="1"
 />
