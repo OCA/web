@@ -8,7 +8,9 @@ from .assetsbundle import AssetsBundleCompanyColor
 class QWeb(models.AbstractModel):
     _inherit = "ir.qweb"
 
-    def _get_asset_links(self, bundle, css=True, js=True, debug=None, autoprefix=False):
+    def _get_asset_links(
+        self, bundle, css=True, js=True, binary=False, debug=None, autoprefix=False
+    ):
         """Inject the active company scss.
 
         This must be done outside of the cached methods
@@ -16,7 +18,12 @@ class QWeb(models.AbstractModel):
         depend on the company and the cached list is shared by all requests.
         """
         res = super()._get_asset_links(
-            bundle, css=css, js=js, debug=debug, autoprefix=autoprefix
+            bundle,
+            css=css,
+            js=js,
+            binary=binary,
+            debug=debug,
+            autoprefix=autoprefix,
         )
         if bundle == "web_company_color.company_color_assets":
             asset = AssetsBundleCompanyColor(
@@ -37,6 +44,7 @@ class QWeb(models.AbstractModel):
         bundle,
         css=True,
         js=True,
+        binary=False,
         debug=False,
         defer_load=False,
         lazy_load=False,
@@ -47,6 +55,7 @@ class QWeb(models.AbstractModel):
             bundle,
             css=css,
             js=js,
+            binary=binary,
             debug=debug,
             defer_load=defer_load,
             lazy_load=lazy_load,

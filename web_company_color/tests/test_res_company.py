@@ -1,7 +1,6 @@
 # Copyright 2019 Alexandre Díaz <dev@redneboa.es>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-import base64
 
 from odoo.tests import common
 
@@ -132,7 +131,7 @@ class TestResCompany(common.TransactionCase):
         attachment = self.env["ir.attachment"].search(
             [("url", "=", company.scss_get_url())]
         )
-        css = base64.b64decode(attachment.datas).decode()
+        css = attachment.raw.content.decode()
         self.assertNotIn("desaturate", css)
         self.assertNotIn(color, css)
         self.assertIn(desaturated_color, css)
