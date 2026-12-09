@@ -10,6 +10,11 @@
     "website": "https://github.com/OCA/web",
     "depends": ["web", "base_sparse_field"],
     "data": ["view/assets.xml", "view/res_company.xml"],
+    "assets": {
+        "web.assets_web_dark": [
+            "web_company_color/static/src/scss/company_colors.dark.scss",
+        ],
+    },
     "uninstall_hook": "uninstall_hook",
     "post_init_hook": "post_init_hook",
     "license": "AGPL-3",
