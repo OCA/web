@@ -1,3 +1,4 @@
 - [Tecnativa](https://www.tecnativa.com):
   - Víctor Martínez
   - Pedro M. Baeza
+- Dhiren Narola \<<hello@dhirennarola.com>\>
