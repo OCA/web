@@ -1,0 +1,57 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* web_widget_date_more_filters
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: web_widget_date_more_filters
+#. odoo-javascript
+#: code:addons/web_widget_date_more_filters/static/src/js/web_widget_date_more_filters.esm.js:0
+msgid "Last 30 days"
+msgstr "Últimos 30 días"
+
+#. module: web_widget_date_more_filters
+#. odoo-javascript
+#: code:addons/web_widget_date_more_filters/static/src/js/web_widget_date_more_filters.esm.js:0
+msgid "Last 365 days"
+msgstr "Últimos 365 días"
+
+#. module: web_widget_date_more_filters
+#. odoo-javascript
+#: code:addons/web_widget_date_more_filters/static/src/js/web_widget_date_more_filters.esm.js:0
+msgid "Last 7 days"
+msgstr "Últimos 7 días"
+
+#. module: web_widget_date_more_filters
+#. odoo-javascript
+#: code:addons/web_widget_date_more_filters/static/src/js/web_widget_date_more_filters.esm.js:0
+msgid "Last week"
+msgstr "Semana pasada"
+
+#. module: web_widget_date_more_filters
+#. odoo-javascript
+#: code:addons/web_widget_date_more_filters/static/src/js/web_widget_date_more_filters.esm.js:0
+msgid "This week"
+msgstr "Esta semana"
+
+#. module: web_widget_date_more_filters
+#. odoo-javascript
+#: code:addons/web_widget_date_more_filters/static/src/js/web_widget_date_more_filters.esm.js:0
+msgid "Today"
+msgstr "Hoy"
+
+#. module: web_widget_date_more_filters
+#. odoo-javascript
+#: code:addons/web_widget_date_more_filters/static/src/js/web_widget_date_more_filters.esm.js:0
+msgid "Yesterday"
+msgstr "Ayer"
