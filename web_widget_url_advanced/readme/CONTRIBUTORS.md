@@ -8,3 +8,4 @@
 - Nedas Žilinskas \<<nedas.zilinskas@avoin.systems>\>
 - [Komit](https://komit-consulting.com):
   - Vang Nguyen Phu
+- Dhiren Narola \<<hello@dhirennarola.com>\>
