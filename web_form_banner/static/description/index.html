@@ -374,7 +374,7 @@ ul.auto-toc {
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !! source digest: sha256:ed810cf717f706877e4435bc42497f04d6ce0a9a539062feb01ca16e36178501
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
-<p><a class="reference external image-reference" href="https://odoo-community.org/page/development-status"><img alt="Beta" src="https://img.shields.io/badge/maturity-Beta-yellow.png" /></a> <a class="reference external image-reference" href="http://www.gnu.org/licenses/agpl-3.0-standalone.html"><img alt="License: AGPL-3" src="https://img.shields.io/badge/license-AGPL--3-blue.png" /></a> <a class="reference external image-reference" href="https://github.com/OCA/web/tree/19.0/web_form_banner"><img alt="OCA/web" src="https://img.shields.io/badge/github-OCA%2Fweb-lightgray.png?logo=github" /></a> <a class="reference external image-reference" href="https://translation.odoo-community.org/projects/web-19-0/web-19-0-web_form_banner"><img alt="Translate me on Weblate" src="https://img.shields.io/badge/weblate-Translate%20me-F47D42.png" /></a> <a class="reference external image-reference" href="https://runboat.odoo-community.org/builds?repo=OCA/web&amp;target_branch=19.0"><img alt="Try me on Runboat" src="https://img.shields.io/badge/runboat-Try%20me-875A7B.png" /></a></p>
+<p><a class="reference external image-reference" href="https://odoo-community.org/page/development-status"><img alt="Beta" src="https://img.shields.io/badge/maturity-Beta-yellow.png" /></a> <a class="reference external image-reference" href="http://www.gnu.org/licenses/agpl-3.0-standalone.html"><img alt="License: AGPL-3" src="https://img.shields.io/badge/license-AGPL--3-blue.png" /></a> <a class="reference external image-reference" href="https://github.com/OCA/web/tree/20.0/web_form_banner"><img alt="OCA/web" src="https://img.shields.io/badge/github-OCA%2Fweb-lightgray.png?logo=github" /></a> <a class="reference external image-reference" href="https://translation.odoo-community.org/projects/web-20-0/web-20-0-web_form_banner"><img alt="Translate me on Weblate" src="https://img.shields.io/badge/weblate-Translate%20me-F47D42.png" /></a> <a class="reference external image-reference" href="https://runboat.odoo-community.org/builds?repo=OCA/web&amp;target_branch=20.0"><img alt="Try me on Runboat" src="https://img.shields.io/badge/runboat-Try%20me-875A7B.png" /></a></p>
 <p>The module adds configurable banners for backend <strong>form</strong> views. Define
 rules per model (and optionally per view) to show context-aware alerts
 with a chosen severity (info/warning/danger).</p>
@@ -455,7 +455,7 @@ date comparisons.</li>
 <li>time, `datetime`: Standard Python time/datetime modules.</li>
 <li>`dateutil`: { “parser”: dateutil.parser, “relativedelta”:
 dateutil.relativedelta }</li>
-<li>`timezone`: pytz.timezone for TZ handling.</li>
+<li>`timezone`: zoneinfo.ZoneInfo for TZ handling.</li>
 <li>float_compare, float_is_zero, `float_round`: Odoo float utils for
 precision-safe comparisons/rounding.</li>
 </ul>
@@ -568,12 +568,12 @@ trigger fields)</strong></p>
 </span>  <span class="n">result</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;visible&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
 </pre>
 <p>If we set up the rules for a partner record as shown below:</p>
-<p><img alt="image1" src="https://raw.githubusercontent.com/OCA/web/19.0/web_form_banner/static/description/partner_email_rule.png" /></p>
-<p><img alt="image2" src="https://raw.githubusercontent.com/OCA/web/19.0/web_form_banner/static/description/partner_tag_rule.png" /></p>
+<p><img alt="image1" src="https://raw.githubusercontent.com/OCA/web/20.0/web_form_banner/static/description/partner_email_rule.png" /></p>
+<p><img alt="image2" src="https://raw.githubusercontent.com/OCA/web/20.0/web_form_banner/static/description/partner_tag_rule.png" /></p>
 <p>The banners will be displayed in the partner form view:</p>
-<p><img alt="image3" src="https://raw.githubusercontent.com/OCA/web/19.0/web_form_banner/static/description/partner_layout_banner.png" /></p>
+<p><img alt="image3" src="https://raw.githubusercontent.com/OCA/web/20.0/web_form_banner/static/description/partner_layout_banner.png" /></p>
 <p>Once the values are filled in, the banners will disappear:</p>
-<p><img alt="image4" src="https://raw.githubusercontent.com/OCA/web/19.0/web_form_banner/static/description/partner_layout_no_banner.png" /></p>
+<p><img alt="image4" src="https://raw.githubusercontent.com/OCA/web/20.0/web_form_banner/static/description/partner_layout_no_banner.png" /></p>
 </div>
 </div>
 <div class="section" id="known-issues-roadmap">
@@ -605,7 +605,7 @@ many2many. <strong>one2many/reference/other types are omitted.</strong></li>
 <p>Bugs are tracked on <a class="reference external" href="https://github.com/OCA/web/issues">GitHub Issues</a>.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
-<a class="reference external" href="https://github.com/OCA/web/issues/new?body=module:%20web_form_banner%0Aversion:%2019.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**">feedback</a>.</p>
+<a class="reference external" href="https://github.com/OCA/web/issues/new?body=module:%20web_form_banner%0Aversion:%2020.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**">feedback</a>.</p>
 <p>Do not contact contributors directly about support or help with technical issues.</p>
 </div>
 <div class="section" id="credits">
@@ -624,6 +624,7 @@ If you spotted it first, help us to smash it by providing a detailed and welcome
 <li>Aung Ko Ko Lin</li>
 </ul>
 </li>
+<li>Dhiren Narola &lt;<a class="reference external" href="mailto:hello&#64;dhirennarola.com">hello&#64;dhirennarola.com</a>&gt;</li>
 </ul>
 </div>
 <div class="section" id="maintainers">
@@ -637,7 +638,7 @@ mission is to support the collaborative development of Odoo features and
 promote its widespread use.</p>
 <p>Current <a class="reference external" href="https://odoo-community.org/page/maintainer-role">maintainers</a>:</p>
 <p><a class="reference external image-reference" href="https://github.com/yostashiro"><img alt="yostashiro" src="https://github.com/yostashiro.png?size=40px" /></a> <a class="reference external image-reference" href="https://github.com/aungkokolin1997"><img alt="aungkokolin1997" src="https://github.com/aungkokolin1997.png?size=40px" /></a></p>
-<p>This module is part of the <a class="reference external" href="https://github.com/OCA/web/tree/19.0/web_form_banner">OCA/web</a> project on GitHub.</p>
+<p>This module is part of the <a class="reference external" href="https://github.com/OCA/web/tree/20.0/web_form_banner">OCA/web</a> project on GitHub.</p>
 <p>You are welcome to contribute. To learn how please visit <a class="reference external" href="https://odoo-community.org/page/Contribute">https://odoo-community.org/page/Contribute</a>.</p>
 </div>
 </div>

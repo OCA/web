@@ -208,3 +208,11 @@ else:
             form_vals={"category_id": [tag.id]},
         )
         self.assertFalse(out.get("visible"))
+
+    def test_non_html_message_is_escaped(self):
+        self.rule_name.message_value_code = False
+        self.rule_name.message = "<b>Hello</b>\nWorld"
+        out = self.Rule.compute_message(
+            self.rule_name.id, "res.partner", self.p_len3.id
+        )
+        self.assertEqual(out.get("html"), "&lt;b&gt;Hello&lt;/b&gt;<br/>World")
