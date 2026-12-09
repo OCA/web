@@ -13,6 +13,9 @@
             "web_widget_o2m_attachment_image_gallery/static/src/**/*.js",
             "web_widget_o2m_attachment_image_gallery/static/src/**/*.xml",
         ],
+        "web.assets_unit_tests": [
+            "web_widget_o2m_attachment_image_gallery/static/tests/**/*",
+        ],
     },
     "installable": True,
     "maintainers": ["victoralmau"],
