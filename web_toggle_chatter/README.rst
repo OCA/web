@@ -35,9 +35,9 @@ Web Toggle Chatter
 Allows to show/hide the chatter in backend form views using a toggle
 button.
 
-|Demo GIF|
-
-.. |Demo GIF| image:: https://raw.githubusercontent.com/OCA/web/20.0/web_toggle_chatter/static/img/demo.gif
+The button sits in the control panel, next to the pager, and only shows
+when the chatter is beside the form (on wide screens). Below that width,
+the chatter is under the form and the button is hidden.
 
 **Table of contents**
 
