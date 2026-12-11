@@ -3,7 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
 from odoo.tests import Form, TransactionCase
-from odoo.tools import get_cache_key_counter
+from odoo.tools.cache import get_cache_key_counter
 
 
 class TestFieldRequiredIvisibleManager(TransactionCase):
@@ -235,7 +235,7 @@ class TestFieldRequiredIvisibleManager(TransactionCase):
         restriction_cached_method = restriction_model._get_ids_by_model
         record = self.deco_addict
         record_model = record._name
-        restriction_cached_method.clear_cache(restriction_model)
+        self.env.registry.clear_cache()
 
         cache, key, counter = get_cache_key_counter(
             restriction_cached_method, record_model
