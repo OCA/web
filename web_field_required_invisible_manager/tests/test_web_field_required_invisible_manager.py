@@ -2,14 +2,14 @@
 # Copyright 2025 Simone Rubino - PyTech
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
-from odoo.tests import Form, common
+from odoo.tests import Form, TransactionCase
 from odoo.tools import get_cache_key_counter
 
 
-class TestFieldRequiredIvisibleManager(common.SavepointCase):
+class TestFieldRequiredIvisibleManager(TransactionCase):
     @classmethod
     def setUpClass(cls):
-        super(TestFieldRequiredIvisibleManager, cls).setUpClass()
+        super().setUpClass()
         cls.view_model = cls.env["ir.ui.view"].sudo()
         cls.partner_name_field_id = cls.env["ir.model.fields"].search(
             [("model", "=", "res.partner"), ("name", "=", "name")]
@@ -114,21 +114,21 @@ class TestFieldRequiredIvisibleManager(common.SavepointCase):
         )
         cls.company_tree_view = cls.env["ir.ui.view"].create(
             {
-                "name": "Test Tree",
+                "name": "Test List",
                 "model": "res.company",
-                "type": "tree",
+                "type": "list",
                 "mode": "primary",
-                "arch": "<tree><field name='city'/>"
+                "arch": "<list><field name='city'/>"
                 "<field name='street'/>"
-                "<field name='name'/></tree>",
+                "<field name='name'/></list>",
             }
         )
         cls.view_users_form_arch_orig = cls.view_users_form.arch
         cls.view_users_form.arch = cls.view_users_form.arch.replace(
             "</notebook>",
-            "</notebook><field name='company_ids'><tree><field name='city'/>"
+            "</notebook><field name='company_ids'><list><field name='city'/>"
             "<field name='street'/>"
-            "<field name='name'/></tree></field>",
+            "<field name='name'/></list></field>",
         )
 
     def test_model_form(self):
@@ -150,13 +150,13 @@ class TestFieldRequiredIvisibleManager(common.SavepointCase):
 
     def test_relational_fields(self):
         """res.users has company_ids field. It has restrictions.
-        Restrictions should be added into company tree view"""
+        Restrictions should be added into the embedded company list view,
+        since Odoo embeds x2many sub-views directly in the parent arch."""
         user = self.env["res.users"].search([], limit=1)
-        arch = user.fields_view_get(view_id=self.view_users_form.id, view_type="form")
-        sub_arch = arch["fields"]["company_ids"]["views"]["tree"]["arch"]
-        self.assertIn("x_computed_res_company_name_readonly", sub_arch)
-        self.assertIn("x_computed_res_company_street_required", sub_arch)
-        self.assertIn("x_computed_res_company_city_visibility", sub_arch)
+        arch = user.get_view(view_id=self.view_users_form.id, view_type="form")["arch"]
+        self.assertIn("x_computed_res_company_name_readonly", arch)
+        self.assertIn("x_computed_res_company_street_required", arch)
+        self.assertIn("x_computed_res_company_city_visibility", arch)
 
     def test_all_web_field_required_invisible_manager(self):
         # related fields are created
@@ -168,21 +168,17 @@ class TestFieldRequiredIvisibleManager(common.SavepointCase):
         self.assertEqual(self.invisible_rec_id.model_name, "res.partner")
         self.required_rec_id._compute_model_name()
         self.assertEqual(self.required_rec_id.model_name, "res.partner")
-        # fields_view_get()
-        self.deco_addict.fields_view_get(
-            view_id=self.partner_form_view.id, view_type="form"
-        )
-        self.deco_addict.fields_view_get(
-            view_id=self.partner_tree_view.id, view_type="tree"
-        )
-        self.res_partner_title_madam.fields_view_get(
+        # get_view()
+        self.deco_addict.get_view(view_id=self.partner_form_view.id, view_type="form")
+        self.deco_addict.get_view(view_id=self.partner_tree_view.id, view_type="list")
+        self.res_partner_title_madam.get_view(
             view_id=self.view_partner_title_form.id, view_type="form"
         )
-        self.res_partner_title_madam.fields_view_get(
-            view_id=self.view_partner_title_tree.id, view_type="tree"
+        self.res_partner_title_madam.get_view(
+            view_id=self.view_partner_title_tree.id, view_type="list"
         )
-        self.env.user.fields_view_get(view_id=self.view_users_form.id, view_type="form")
-        self.env.user.fields_view_get(view_id=self.view_users_tree.id, view_type="tree")
+        self.env.user.get_view(view_id=self.view_users_form.id, view_type="form")
+        self.env.user.get_view(view_id=self.view_users_tree.id, view_type="list")
         # read
         self.deco_addict.read(
             [
@@ -207,7 +203,7 @@ class TestFieldRequiredIvisibleManager(common.SavepointCase):
         )
         # change domain, reset cache. Should be True now
         self.invisible_rec_id.condition_domain = "[('id', '>', 0)]"
-        self.deco_addict.invalidate_cache()
+        self.deco_addict.invalidate_recordset()
         self.deco_addict.read(["x_computed_res_partner_name_visibility"])
         self.assertTrue(self.deco_addict.x_computed_res_partner_name_visibility)
         # default get
@@ -229,8 +225,8 @@ class TestFieldRequiredIvisibleManager(common.SavepointCase):
             "</notebook>",
             "</notebook><field name='company_ids'><form><br/></form></field>",
         )
-        self.env.user.fields_view_get(view_id=self.view_users_form.id, view_type="form")
-        self.env.user.fields_view_get(view_id=self.view_users_tree.id, view_type="tree")
+        self.env.user.get_view(view_id=self.view_users_form.id, view_type="form")
+        self.env.user.get_view(view_id=self.view_users_tree.id, view_type="list")
 
     def test_cache_found_restrictions(self):
         """The Restrictions found are cached by model."""

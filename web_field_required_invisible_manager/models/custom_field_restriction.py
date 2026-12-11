@@ -41,7 +41,6 @@ class CustomFieldRestriction(models.Model):
     model_name = fields.Char(
         compute="_compute_model_name",
         store=True,
-        string="Model Name",
         index=True,
     )
     condition_domain = fields.Char()
@@ -102,7 +101,7 @@ class CustomFieldRestriction(models.Model):
             rec.create_restriction_field("readonly")
         elif rec.required_model_id and rec.required:
             rec.create_restriction_field("required")
-        self.clear_caches()
+        self._clear_restriction_caches()
         return rec
 
     def write(self, vals):
@@ -118,8 +117,16 @@ class CustomFieldRestriction(models.Model):
                 self.required_field_id.unlink()
                 self.create_restriction_field("required")
         if "model_name" in vals:
-            self.clear_caches()
+            self._clear_restriction_caches()
         return res
+
+    def _clear_restriction_caches(self):
+        # ``_get_ids_by_model`` and the view's own ``_get_view_cache`` are both
+        # process-wide caches: they must be cleared whenever a restriction is
+        # added, changed or removed, otherwise other users (or this one, on
+        # a cached view) would keep seeing the previous restrictions.
+        self.clear_caches()
+        self.env.registry.clear_cache("templates")
 
     def create_restriction_field(self, f_type):
         field_name = self.get_field_name(f_type)
@@ -146,7 +153,7 @@ class CustomFieldRestriction(models.Model):
                     "name": field_name,
                     "model_id": rec_model_id,
                     "state": "manual",
-                    "field_description": "%s %s field" % (self.field_id.name, f_type),
+                    "field_description": f"{self.field_id.name} {f_type} field",
                     "store": False,
                     "ttype": "boolean",
                     "compute": "for r in self: r._compute_restrictions_fields()",
@@ -157,20 +164,16 @@ class CustomFieldRestriction(models.Model):
 
     def get_field_name(self, f_type):
         # e.g. x_computed_res_partner_name_readonly
-        res = "x_computed_%s_%s_%s" % (
-            self.field_id.model.replace(".", "_"),
-            self.field_id.name,
-            f_type,
-        )
-        return res
+        model_name = self.field_id.model.replace(".", "_")
+        return f"x_computed_{model_name}_{self.field_id.name}_{f_type}"
 
     def unlink(self):
         for rec in self:
             rec.visibility_field_id.unlink()
             rec.readonly_field_id.unlink()
             rec.required_field_id.unlink()
-        self.clear_caches()
-        return super(CustomFieldRestriction, self).unlink()
+        self._clear_restriction_caches()
+        return super().unlink()
 
     @tools.ormcache("model_name")
     def _get_ids_by_model(self, model_name):
