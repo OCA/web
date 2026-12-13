@@ -3,7 +3,12 @@
 
     <t t-inherit="web.Dialog.header" t-inherit-mode="extension">
         <xpath expr="//button[hasclass('btn-close')]" position="before">
-            <ExpandButton t-if="!fullscreen" />
+            <!-- Other components call this header from their own header slot (e.g. the
+                 website editor's block dialog): show the button only where the slot owner
+                 declares it, instead of failing to render the dialog -->
+            <ExpandButton
+                t-if="!fullscreen and this.constructor.components and this.constructor.components.ExpandButton"
+            />
         </xpath>
     </t>
 </templates>

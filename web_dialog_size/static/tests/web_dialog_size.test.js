@@ -1,4 +1,4 @@
-import {Component, xml} from "@odoo/owl";
+import {Component, t, useProps, xml} from "@odoo/owl";
 import {
     assignDialogTestEnv,
     contains,
@@ -13,6 +13,20 @@ import {browser} from "@web/core/browser/browser";
 class Parent extends Component {
     static components = {Dialog};
     static template = xml`<Dialog size="'md'" title="'Test'">Hello</Dialog>`;
+}
+
+// Renders the standard header in its own header slot, like the website editor's
+// block dialog, without declaring the expand button among its components.
+class OwnHeaderParent extends Component {
+    static components = {Dialog};
+    static template = xml`
+        <Dialog title="this.props.title">
+            <t t-set-slot="header" t-slot-scope="scope">
+                <t t-call="web.Dialog.header" dismiss="scope.close"/>
+            </t>
+            Hello
+        </Dialog>`;
+    props = useProps({title: t.string().optional("Own header")});
 }
 
 beforeEach(() => {
@@ -48,4 +62,11 @@ test("the server default maximizes dialogs without a stored preference", async (
     await mountWithCleanup(Parent);
     await animationFrame();
     expect(".modal-dialog.modal-fs").toHaveCount(1);
+});
+
+test("a dialog whose header is rendered by another component still opens", async () => {
+    assignDialogTestEnv();
+    await mountWithCleanup(OwnHeaderParent);
+    expect(".modal-title").toHaveText("Own header");
+    expect(".dialog_button_extend").toHaveCount(0);
 });
