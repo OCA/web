@@ -8,8 +8,10 @@ import {patch} from "@web/core/utils/patch";
 
 patch(ImageField.prototype, {
     download() {
+        const fieldName =
+            this.fieldType === "many2one" ? this.props.previewImage : this.props.name;
         const downloadLink = document.createElement("a");
-        downloadLink.setAttribute("href", this.getUrl(this.props.name));
+        downloadLink.setAttribute("href", this.getUrl(fieldName));
         downloadLink.setAttribute("download", "");
         downloadLink.click();
     },
