@@ -16,26 +16,13 @@ class BaseFieldLabelOverride(models.Model):
         ondelete="cascade",
         index=True,
     )
-    model_name = fields.Char(
-        string="Model Technical Name",
-        related="model_id.model",
-        store=True,
-        index=True,
-        readonly=True,
-    )
     field_id = fields.Many2one(
         "ir.model.fields",
         string="Field",
         required=True,
         ondelete="cascade",
         domain="[('model_id', '=', model_id)]",
-    )
-    field_name = fields.Char(
-        string="Field Technical Name",
-        related="field_id.name",
-        store=True,
         index=True,
-        readonly=True,
     )
     label = fields.Char(string="Custom Label", required=True)
     active = fields.Boolean(default=True)
@@ -43,7 +30,7 @@ class BaseFieldLabelOverride(models.Model):
     _sql_constraints = [
         (
             "model_field_uniq",
-            "unique(model_name, field_name)",
+            "unique(model_id, field_id)",
             "Only one label override is allowed per model field.",
         )
     ]
@@ -54,14 +41,20 @@ class BaseFieldLabelOverride(models.Model):
         """Return {(model_name, field_name): label} for active overrides.
 
         Cached on purpose: this is read on every fields_get() call.
-        The cache is invalidated in create/write/unlink below.
+        The cache is invalidated in create/write/unlink below. The
+        query joins ir_model/ir_model_fields directly instead of
+        relying on stored related fields, so the uniqueness
+        constraint below is enforced by a single, immediate INSERT
+        (no follow-up UPDATE from a deferred related-field flush).
         """
-        self.flush_model(["model_name", "field_name", "label", "active"])
+        self.flush_model(["model_id", "field_id", "label", "active"])
         self.env.cr.execute(
             """
-            SELECT model_name, field_name, label
-            FROM base_field_label_override
-            WHERE active IS TRUE
+            SELECT m.model, f.name, o.label
+            FROM base_field_label_override o
+            JOIN ir_model m ON m.id = o.model_id
+            JOIN ir_model_fields f ON f.id = o.field_id
+            WHERE o.active IS TRUE
             """
         )
         return {
