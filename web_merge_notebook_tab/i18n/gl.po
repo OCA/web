@@ -6,162 +6,190 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 16:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: web_merge_notebook_tab
 #. odoo-python
 #: code:addons/web_merge_notebook_tab/models/ir_ui_view_merge_notebook_tab.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "'%(position)s' : Incorrect position."
-msgstr ""
+msgstr "'%(position)s' : posición incorrecta."
 
 #. module: web_merge_notebook_tab
 #. odoo-python
 #: code:addons/web_merge_notebook_tab/models/ir_ui_view_merge_notebook_tab.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "'%(tab_names)s' : Incorrect Tab Names to merge."
-msgstr ""
+msgstr "'%(tab_names)s' : nomes de lapela incorrectos para fusionar."
 
 #. module: web_merge_notebook_tab
 #. odoo-python
 #: code:addons/web_merge_notebook_tab/models/ir_ui_view_merge_notebook_tab.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "'%s' : Incorrect Tab Name."
-msgstr ""
+msgstr "'%s' : nome de lapela incorrecto."
 
 #. module: web_merge_notebook_tab
 #: model:ir.model,name:web_merge_notebook_tab.model_base
+#, fuzzy
 msgid "Base"
-msgstr ""
+msgstr "Base"
 
 #. module: web_merge_notebook_tab
 #: model:ir.model.fields,field_description:web_merge_notebook_tab.field_ir_ui_view_merge_notebook_tab__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: web_merge_notebook_tab
 #: model:ir.model.fields,field_description:web_merge_notebook_tab.field_ir_ui_view_merge_notebook_tab__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: web_merge_notebook_tab
 #: model:ir.model.fields,field_description:web_merge_notebook_tab.field_ir_ui_view_merge_notebook_tab__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: web_merge_notebook_tab
 #: model:ir.model.fields,field_description:web_merge_notebook_tab.field_ir_ui_view_merge_notebook_tab__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: web_merge_notebook_tab
 #: model:ir.model.fields,help:web_merge_notebook_tab.field_ir_ui_view_merge_notebook_tab__view_xml_id
+#, fuzzy
 msgid "ID of the view defined in xml file"
-msgstr ""
+msgstr "ID da vista definida no ficheiro xml"
 
 #. module: web_merge_notebook_tab
 #: model:ir.model.fields,field_description:web_merge_notebook_tab.field_ir_ui_view_merge_notebook_tab____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: web_merge_notebook_tab
 #: model:ir.model.fields,field_description:web_merge_notebook_tab.field_ir_ui_view_merge_notebook_tab__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: web_merge_notebook_tab
 #: model:ir.model.fields,field_description:web_merge_notebook_tab.field_ir_ui_view_merge_notebook_tab__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: web_merge_notebook_tab
 #: model:ir.actions.act_window,name:web_merge_notebook_tab.action_ir_ui_view_merge_notebook_tab
 #: model:ir.model,name:web_merge_notebook_tab.model_ir_ui_view_merge_notebook_tab
 #: model:ir.ui.menu,name:web_merge_notebook_tab.menu_ir_ui_view_merge_notebook_tab
+#, fuzzy
 msgid "Merge Notebook Tab Settings"
-msgstr ""
+msgstr "Axustes de fusión de lapelas do caderno"
 
 #. module: web_merge_notebook_tab
 #: model:ir.model.fields,field_description:web_merge_notebook_tab.field_ir_ui_view_merge_notebook_tab__merge_tab_names
+#, fuzzy
 msgid "Merge Tab Names"
-msgstr ""
+msgstr "Fusionar nomes de lapela"
 
 #. module: web_merge_notebook_tab
 #: model:ir.model.fields,field_description:web_merge_notebook_tab.field_ir_ui_view_merge_notebook_tab__model_id
+#, fuzzy
 msgid "Model"
-msgstr ""
+msgstr "Modelo"
 
 #. module: web_merge_notebook_tab
 #: model:ir.model.fields,field_description:web_merge_notebook_tab.field_ir_ui_view_merge_notebook_tab__model
+#, fuzzy
 msgid "Model Name"
-msgstr ""
+msgstr "Nome do modelo"
 
 #. module: web_merge_notebook_tab
 #: model:ir.model.fields,help:web_merge_notebook_tab.field_ir_ui_view_merge_notebook_tab__tab_name_position
+#, fuzzy
 msgid ""
 "Name of the tab after which the new tab will be inserted. Let empty to "
 "position the tab first."
 msgstr ""
+"Nome da lapela despois da cal se inserirá a nova lapela. Déixeo baleiro para "
+"colocar a lapela en primeiro lugar."
 
 #. module: web_merge_notebook_tab
 #: model:ir.model.fields,field_description:web_merge_notebook_tab.field_ir_ui_view_merge_notebook_tab__tab_name
+#, fuzzy
 msgid "Tab Name"
-msgstr ""
+msgstr "Nome da lapela"
 
 #. module: web_merge_notebook_tab
 #. odoo-python
 #: code:addons/web_merge_notebook_tab/models/ir_ui_view_merge_notebook_tab.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Tab Name '%(position)s' is not available."
-msgstr ""
+msgstr "O nome de lapela '%(position)s' non está dispoñible."
 
 #. module: web_merge_notebook_tab
 #. odoo-python
 #: code:addons/web_merge_notebook_tab/models/ir_ui_view_merge_notebook_tab.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Tab Name '%(tab_name)s' is not available."
-msgstr ""
+msgstr "O nome de lapela '%(tab_name)s' non está dispoñible."
 
 #. module: web_merge_notebook_tab
 #: model:ir.model.fields,field_description:web_merge_notebook_tab.field_ir_ui_view_merge_notebook_tab__tab_name_position
+#, fuzzy
 msgid "Tab Name Position"
-msgstr ""
+msgstr "Posición do nome da lapela"
 
 #. module: web_merge_notebook_tab
 #: model:ir.model.fields,field_description:web_merge_notebook_tab.field_ir_ui_view_merge_notebook_tab__tab_names_available
+#, fuzzy
 msgid "Tab Names Available"
-msgstr ""
+msgstr "Nomes de lapela dispoñibles"
 
 #. module: web_merge_notebook_tab
 #: model:ir.model.fields,field_description:web_merge_notebook_tab.field_ir_ui_view_merge_notebook_tab__tab_string
+#, fuzzy
 msgid "Tab String"
-msgstr ""
+msgstr "Cadea da lapela"
 
 #. module: web_merge_notebook_tab
 #: model:ir.model.fields,help:web_merge_notebook_tab.field_ir_ui_view_merge_notebook_tab__tab_name
+#, fuzzy
 msgid ""
 "Technical field. 'name' field of the <page> element that will be inserted."
-msgstr ""
+msgstr "Campo técnico. Campo 'name' do elemento <page> que se inserirá."
 
 #. module: web_merge_notebook_tab
 #: model:ir.model.fields,help:web_merge_notebook_tab.field_ir_ui_view_merge_notebook_tab__tab_string
+#, fuzzy
 msgid ""
 "Text displayed in the header of the tab. 'string' field of the <page> "
 "element that will be inserted."
 msgstr ""
+"Texto mostrado na cabeceira da lapela. Campo 'string' do elemento <page> que "
+"se inserirá."
 
 #. module: web_merge_notebook_tab
 #: model:ir.model.fields,field_description:web_merge_notebook_tab.field_ir_ui_view_merge_notebook_tab__view_id
+#, fuzzy
 msgid "View"
-msgstr ""
+msgstr "Vista"
 
 #. module: web_merge_notebook_tab
 #: model:ir.model.fields,field_description:web_merge_notebook_tab.field_ir_ui_view_merge_notebook_tab__view_xml_id
+#, fuzzy
 msgid "View XML ID"
-msgstr ""
+msgstr "ID XML da vista"
