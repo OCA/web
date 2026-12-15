@@ -145,6 +145,18 @@ class TestBaseFieldLabelOverride(TransactionCase):
                 }
             )
 
+    def test_overridden_methods_keep_their_api_model_marker(self):
+        """fields_get() and get_views() are called through RPC without
+        record ids (@api.model). If an override forgets to redeclare
+        that decorator, odoo.api.call_kw misreads the first RPC
+        argument as `ids`, breaking every page that calls them (e.g.
+        Settings), with no error until it hits a real request. Guard
+        against a missing decorator without needing a full HTTP call.
+        """
+        partner = self.env["res.partner"]
+        self.assertEqual(getattr(partner.fields_get, "_api", None), "model")
+        self.assertEqual(getattr(partner.get_views, "_api", None), "model")
+
     def test_get_views_rewrites_hardcoded_view_string(self):
         """Many base/OCA views hardcode string="..." on a <field/>
         node, which otherwise always wins over fields_get(). get_views()

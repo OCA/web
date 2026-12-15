@@ -5,7 +5,7 @@ import logging
 
 from lxml import etree
 
-from odoo import models
+from odoo import api, models
 
 _logger = logging.getLogger(__name__)
 
@@ -40,6 +40,7 @@ class Base(models.AbstractModel):
             _logger.exception("Could not load custom field label overrides")
             return {}
 
+    @api.model
     def fields_get(self, allfields=None, attributes=None):
         """Apply the custom labels to the fields_get() result.
 
@@ -64,6 +65,8 @@ class Base(models.AbstractModel):
                 description["string"] = label
         return result
 
+    @api.model
+    @api.readonly
     def get_views(self, views, options=None):
         """Apply the custom labels to every compiled view's arch too.
 
