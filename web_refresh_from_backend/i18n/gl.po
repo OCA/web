@@ -6,93 +6,96 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 16:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: web_refresh_from_backend
 #. odoo-javascript
 #: code:addons/web_refresh_from_backend/static/src/views/form/form_controller_patch.esm.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "All unsaved changes will be lost! Continue?"
-msgstr ""
+msgstr "Todos os cambios sen gardar perderanse! Continuar?"
 
 #. module: web_refresh_from_backend
 #. odoo-javascript
 #: code:addons/web_refresh_from_backend/static/src/views/form/form_controller_patch.esm.js:0
 #: code:addons/web_refresh_from_backend/static/src/views/list/list_controller_patch.esm.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: web_refresh_from_backend
 #. odoo-javascript
 #: code:addons/web_refresh_from_backend/static/src/views/form/form_controller_patch.esm.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "Continue"
-msgstr ""
+msgstr "Continuar"
 
 #. module: web_refresh_from_backend
 #. odoo-javascript
 #: code:addons/web_refresh_from_backend/static/src/views/form/form_controller_patch.esm.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "Could not reload form. "
-msgstr ""
+msgstr "Non se puido recargar o formulario. "
 
 #. module: web_refresh_from_backend
 #. odoo-javascript
 #: code:addons/web_refresh_from_backend/static/src/views/kanban/kanban_controller_patch.esm.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "Could not reload kanban. "
-msgstr ""
+msgstr "Non se puido recargar o kanban. "
 
 #. module: web_refresh_from_backend
 #. odoo-javascript
 #: code:addons/web_refresh_from_backend/static/src/views/list/list_controller_patch.esm.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "Could not reload list. "
-msgstr ""
+msgstr "Non se puido recargar a lista. "
 
 #. module: web_refresh_from_backend
 #. odoo-javascript
 #: code:addons/web_refresh_from_backend/static/src/views/list/list_controller_patch.esm.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "Could not save record. "
-msgstr ""
+msgstr "Non se puido gardar o rexistro. "
 
 #. module: web_refresh_from_backend
 #. odoo-javascript
 #: code:addons/web_refresh_from_backend/static/src/views/form/form_controller_patch.esm.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "Form is being refreshed from backend"
-msgstr ""
+msgstr "O formulario estase actualizando desde o backend"
 
 #. module: web_refresh_from_backend
 #. odoo-javascript
 #: code:addons/web_refresh_from_backend/static/src/views/list/list_controller_patch.esm.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "List is being refreshed from backend"
-msgstr ""
+msgstr "A lista estase actualizando desde o backend"
 
 #. module: web_refresh_from_backend
 #. odoo-javascript
 #: code:addons/web_refresh_from_backend/static/src/views/list/list_controller_patch.esm.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "Save & Refresh"
-msgstr ""
+msgstr "Gardar e actualizar"
 
 #. module: web_refresh_from_backend
 #: model:ir.model,name:web_refresh_from_backend.model_res_users
+#, fuzzy
 msgid "User"
-msgstr ""
+msgstr "Usuario"
 
 #. module: web_refresh_from_backend
 #. odoo-javascript
 #: code:addons/web_refresh_from_backend/static/src/views/list/list_controller_patch.esm.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "You have unsaved edits. Save them before refreshing?"
-msgstr ""
+msgstr "Ten cambios sen gardar. Gárdaos antes de actualizar?"
