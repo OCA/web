@@ -11,18 +11,19 @@
 
 `colors` *dictionary*
 
-> A dictionary to link field value with a HTML color. This option has to
-> be used with field_color.
+> A dictionary to link field value with a HTML color. A Bootstrap theme
+> color name (`primary`, `secondary`, `success`, `info`, `warning`,
+> `danger`, `light`, `dark`) follows the light or dark theme; any other
+> value is used as a HTML color. This option has to be used with
+> field_color.
 
 `color_style` *string* (Default: `text`)
 
 > How the color is shown in the drop-down panel. `text` colors the
-> record's text. `bar` draws a thin accent bar on the left of the record
-> and leaves the text untouched. With `bar`, a Bootstrap theme color name
-> (`primary`, `secondary`, `success`, `info`, `warning`, `danger`,
-> `light`, `dark`) follows the light or dark theme; any other value is
-> used as a HTML color. This option has to be used with field_color and
-> colors.
+> record's text; a value without an entry in colors is shown in black.
+> `bar` draws a thin accent bar on the left of the record and leaves the
+> text untouched; a value without an entry in colors gets no bar. This
+> option has to be used with field_color and colors.
 
 `field_icon` *string*
 

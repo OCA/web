@@ -17,6 +17,7 @@
     "website": "https://github.com/OCA/web",
     "license": "AGPL-3",
     "depends": ["web"],
+    "demo": ["demo/res_partner_views.xml"],
     "assets": {
         "web.assets_backend": [
             (

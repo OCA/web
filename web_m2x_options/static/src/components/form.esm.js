@@ -332,11 +332,11 @@ const BOOTSTRAP_COLORS = new Set([
 ]);
 
 function colorStyle(style, color) {
+    const css = BOOTSTRAP_COLORS.has(color) ? `var(--${color})` : color;
     if (style === "bar") {
-        const css = BOOTSTRAP_COLORS.has(color) ? `var(--${color})` : color;
         return `box-shadow: inset 3px 0 0 ${css}`;
     }
-    return "color:" + color;
+    return "color:" + css;
 }
 
 patch(Many2XAutocomplete.prototype, {
@@ -353,6 +353,9 @@ patch(Many2XAutocomplete.prototype, {
             // More" and "Create" entries have none.
             const recordId = (option) => option.data?.record?.id;
             var value_ids = options.map(recordId).filter(Boolean);
+            if (!value_ids.length) {
+                return options;
+            }
             const objects = await this.orm.call(
                 this.props.resModel,
                 "search_read",
@@ -374,9 +377,16 @@ patch(Many2XAutocomplete.prototype, {
                     continue;
                 }
                 if (useColor) {
-                    // Find color with field value as key
-                    const color = this.colors[object[this.field_color]] || "black";
-                    option.style = colorStyle(this.props.fieldColorStyle, color);
+                    // Find color with field value as key. An unmapped value
+                    // keeps black text, but gets no bar: a black bar would
+                    // read as one more category.
+                    const color = this.colors[object[this.field_color]];
+                    if (color || this.props.fieldColorStyle !== "bar") {
+                        option.style = colorStyle(
+                            this.props.fieldColorStyle,
+                            color || "black"
+                        );
+                    }
                 }
                 if (useIcon) {
                     option.icon = icons[object[fieldIcon]];

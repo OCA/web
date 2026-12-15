@@ -23,6 +23,7 @@ class Partner extends models.Model {
         ],
     });
     parent_id = fields.Many2one({relation: "partner"});
+    tag_ids = fields.Many2many({relation: "partner"});
 
     _records = [
         {id: 1, name: "Acme", type: "contact"},
@@ -34,7 +35,7 @@ class Partner extends models.Model {
 
 defineModels([Partner]);
 
-async function suggestionIcons(options) {
+async function suggestionIcons(options, {field = "parent_id", widget = ""} = {}) {
     patchWithCleanup(session, {web_m2x_options: {}});
     await mountView({
         type: "form",
@@ -42,13 +43,15 @@ async function suggestionIcons(options) {
         resId: 4,
         arch: `
             <form>
-                <field name="parent_id" options="${options}"/>
+                <field name="${field}" ${widget && `widget="${widget}"`} options="${options}"/>
             </form>`,
     });
-    await contains(".o_field_many2one input").edit("Acme", {confirm: false});
+    await contains(`.o_field_widget[name='${field}'] input`).edit("Acme", {
+        confirm: false,
+    });
     await runAllTimers();
     const items = queryAll(
-        ".o_field_many2one .o-autocomplete--dropdown-item:not(.o_m2o_dropdown_option) .dropdown-item"
+        `.o_field_widget[name='${field}'] .o-autocomplete--dropdown-item:not(.o_m2o_dropdown_option) .dropdown-item`
     );
     expect(items).toHaveLength(3);
     return Object.fromEntries(
@@ -78,6 +81,18 @@ test("suggestions show no icon without field_icon", async () => {
     expect(icons).toEqual({
         Acme: null,
         "Acme Warehouse": null,
+        "Acme Misc": null,
+    });
+});
+
+test("many2many_tags suggestions show the icon mapped from field_icon", async () => {
+    const icons = await suggestionIcons(
+        "{'field_icon': 'type', 'icons': {'contact': 'fa-user', 'delivery': 'fa-truck'}}",
+        {field: "tag_ids", widget: "many2many_tags"}
+    );
+    expect(icons).toEqual({
+        Acme: ["fa-user", "fa-fw"],
+        "Acme Warehouse": ["fa-truck", "fa-fw"],
         "Acme Misc": null,
     });
 });

@@ -416,17 +416,18 @@ A string to define the field used to define color. This option has to
 be used with colors.</blockquote>
 <p><tt class="docutils literal">colors</tt> <em>dictionary</em></p>
 <blockquote>
-A dictionary to link field value with a HTML color. This option has
+A dictionary to link field value with a HTML color. A Bootstrap theme
+color name (<tt class="docutils literal">primary</tt>, <tt class="docutils literal">secondary</tt>, <tt class="docutils literal">success</tt>, <tt class="docutils literal">info</tt>,
+<tt class="docutils literal">warning</tt>, <tt class="docutils literal">danger</tt>, <tt class="docutils literal">light</tt>, <tt class="docutils literal">dark</tt>) follows the light or
+dark theme; any other value is used as a HTML color. This option has
 to be used with field_color.</blockquote>
 <p><tt class="docutils literal">color_style</tt> <em>string</em> (Default: <tt class="docutils literal">text</tt>)</p>
 <blockquote>
 How the color is shown in the drop-down panel. <tt class="docutils literal">text</tt> colors the
-record’s text. <tt class="docutils literal">bar</tt> draws a thin accent bar on the left of the
-record and leaves the text untouched. With <tt class="docutils literal">bar</tt>, a Bootstrap theme
-color name (<tt class="docutils literal">primary</tt>, <tt class="docutils literal">secondary</tt>, <tt class="docutils literal">success</tt>, <tt class="docutils literal">info</tt>,
-<tt class="docutils literal">warning</tt>, <tt class="docutils literal">danger</tt>, <tt class="docutils literal">light</tt>, <tt class="docutils literal">dark</tt>) follows the light or
-dark theme; any other value is used as a HTML color. This option has
-to be used with field_color and colors.</blockquote>
+record’s text; a value without an entry in colors is shown in black.
+<tt class="docutils literal">bar</tt> draws a thin accent bar on the left of the record and leaves
+the text untouched; a value without an entry in colors gets no bar.
+This option has to be used with field_color and colors.</blockquote>
 <p><tt class="docutils literal">field_icon</tt> <em>string</em></p>
 <blockquote>
 A string to define the field used to pick an icon. This option has to

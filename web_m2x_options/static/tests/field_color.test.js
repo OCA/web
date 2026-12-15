@@ -19,77 +19,54 @@ class Partner extends models.Model {
         selection: [
             ["contact", "Contact"],
             ["delivery", "Delivery"],
+            ["other", "Other"],
         ],
     });
     parent_id = fields.Many2one({relation: "partner"});
+    tag_ids = fields.Many2many({relation: "partner"});
 
     _records = [
         {id: 1, name: "Acme", type: "contact"},
         {id: 2, name: "Acme Warehouse", type: "delivery"},
-        {id: 3, name: "Jane", type: "contact", parent_id: 1},
+        {id: 3, name: "Acme Misc", type: "other"},
+        {id: 4, name: "Jane", type: "contact", parent_id: 1},
     ];
 }
 
 defineModels([Partner]);
 
-test("many2one dropdown suggestions are coloured by field_color", async () => {
+async function suggestionStyles(options, {field = "parent_id", widget = ""} = {}) {
     patchWithCleanup(session, {web_m2x_options: {}});
     await mountView({
         type: "form",
         resModel: "partner",
-        resId: 3,
+        resId: 4,
         arch: `
             <form>
-                <field name="parent_id" options="{
-                    'field_color': 'type',
-                    'colors': {'contact': 'green', 'delivery': 'blue'}
-                }"/>
+                <field name="${field}" ${widget && `widget="${widget}"`} options="${options}"/>
             </form>`,
     });
-    await contains(".o_field_many2one input").edit("Acme", {confirm: false});
-    await runAllTimers();
-
-    const items = queryAll(
-        ".o_field_many2one .o-autocomplete--dropdown-item:not(.o_m2o_dropdown_option) .dropdown-item"
-    );
-    expect(items).toHaveLength(2);
-    const styles = Object.fromEntries(
-        items.map((el) => [el.textContent.trim(), el.getAttribute("style")])
-    );
-    expect(styles).toEqual({
-        Acme: "color:green",
-        "Acme Warehouse": "color:blue",
+    await contains(`.o_field_widget[name='${field}'] input`).edit("Acme", {
+        confirm: false,
     });
-});
-
-async function suggestionStyles(options) {
-    patchWithCleanup(session, {web_m2x_options: {}});
-    await mountView({
-        type: "form",
-        resModel: "partner",
-        resId: 3,
-        arch: `
-            <form>
-                <field name="parent_id" options="${options}"/>
-            </form>`,
-    });
-    await contains(".o_field_many2one input").edit("Acme", {confirm: false});
     await runAllTimers();
     const items = queryAll(
-        ".o_field_many2one .o-autocomplete--dropdown-item:not(.o_m2o_dropdown_option) .dropdown-item"
+        `.o_field_widget[name='${field}'] .o-autocomplete--dropdown-item:not(.o_m2o_dropdown_option) .dropdown-item`
     );
+    expect(items).toHaveLength(3);
     return Object.fromEntries(
         items.map((el) => [el.textContent.trim(), el.getAttribute("style")])
     );
 }
 
-test("color_style 'text' keeps the default text colouring", async () => {
+test("many2one dropdown suggestions are coloured by field_color", async () => {
     const styles = await suggestionStyles(
-        "{'field_color': 'type', 'color_style': 'text', 'colors': {'contact': 'success', 'delivery': 'blue'}}"
+        "{'field_color': 'type', 'colors': {'contact': 'success', 'delivery': 'blue'}}"
     );
     expect(styles).toEqual({
-        Acme: "color:success",
+        Acme: "color:var(--success)",
         "Acme Warehouse": "color:blue",
+        "Acme Misc": "color:black",
     });
 });
 
@@ -100,10 +77,24 @@ test("color_style 'bar' draws a theme-aware left accent bar", async () => {
     expect(styles).toEqual({
         Acme: "box-shadow: inset 3px 0 0 var(--success)",
         "Acme Warehouse": "box-shadow: inset 3px 0 0 #123456",
+        // An unmapped value gets no bar rather than a black one
+        "Acme Misc": null,
     });
     // The theme variable must resolve, or the bar silently disappears.
     const acme = queryAll(".o-autocomplete--dropdown-item .dropdown-item").find(
         (el) => el.textContent.trim() === "Acme"
     );
     expect(getComputedStyle(acme).boxShadow).toMatch(/rgb/);
+});
+
+test("many2many_tags suggestions are coloured by field_color", async () => {
+    const styles = await suggestionStyles(
+        "{'field_color': 'type', 'color_style': 'bar', 'colors': {'contact': 'success', 'delivery': '#123456'}}",
+        {field: "tag_ids", widget: "many2many_tags"}
+    );
+    expect(styles).toEqual({
+        Acme: "box-shadow: inset 3px 0 0 var(--success)",
+        "Acme Warehouse": "box-shadow: inset 3px 0 0 #123456",
+        "Acme Misc": null,
+    });
 });

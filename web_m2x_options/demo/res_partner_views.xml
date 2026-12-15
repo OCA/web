@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Bemade Inc.
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_partner_form" model="ir.ui.view">
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form" />
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="m2x Options Demo" name="web_m2x_options_demo">
+                    <group>
+                        <group string="Many2one">
+                            <field
+                                name="parent_id"
+                                string="field_color"
+                                options="{'field_color': 'company_type', 'colors': {'company': 'primary', 'person': 'success'}}"
+                            />
+                            <field
+                                name="parent_id"
+                                string="color_style bar, field_icon"
+                                options="{'field_color': 'company_type', 'color_style': 'bar', 'colors': {'company': 'info'}, 'field_icon': 'company_type', 'icons': {'company': 'fa-building', 'person': 'fa-user'}}"
+                            />
+                        </group>
+                        <group string="Many2many tags">
+                            <field
+                                name="category_id"
+                                string="color_style bar, field_icon"
+                                widget="many2many_tags"
+                                options="{'field_color': 'color', 'color_style': 'bar', 'colors': {2: 'warning', 3: 'info', 4: 'success'}, 'field_icon': 'color', 'icons': {2: 'fa-truck', 3: 'fa-star', 4: 'fa-id-badge'}}"
+                            />
+                        </group>
+                    </group>
+                </page>
+            </notebook>
+        </field>
+    </record>
+</odoo>
