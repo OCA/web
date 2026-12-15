@@ -11,12 +11,12 @@ class Base(models.AbstractModel):
     def default_get(self, fields_list):
         res = super().default_get(fields_list)
         if self.env.user.has_group("base.group_user"):
-            vals = self._default_get_compute_restrictions_fields()
+            vals = self._default_get_compute_restrictions_fields(res)
             if vals:
                 res.update(vals)
         return res
 
-    def _default_get_compute_restrictions_fields(self):
+    def _default_get_compute_restrictions_fields(self, defaults):
         restrictions_ids = self.env["custom.field.restriction"]._get_ids_by_model(
             self._name
         )
@@ -24,7 +24,14 @@ class Base(models.AbstractModel):
         if not restrictions_ids:
             return values
 
-        for r in self.env["custom.field.restriction"].browse(restrictions_ids):
+        try:
+            record = self.new(defaults)
+        except (ValueError, TypeError):
+            # Some defaults may not be suitable to build a virtual record
+            # (e.g. unknown fields); fall back to group-only matching below.
+            record = None
+
+        for r in self.env["custom.field.restriction"].sudo().browse(restrictions_ids):
             if r.visibility_field_id:
                 field_name = r.visibility_field_id.name
                 values[field_name] = False
@@ -34,7 +41,12 @@ class Base(models.AbstractModel):
             if r.readonly_field_id:
                 field_name = r.readonly_field_id.name
                 values[field_name] = False
-            if r.group_ids:
+            if r.condition_domain and record is not None:
+                if record.filtered_domain(safe_eval(r.condition_domain)) and (
+                    r.group_ids & self.env.user.groups_id
+                ):
+                    values[field_name] = True
+            elif r.group_ids:
                 if r.group_ids & self.env.user.groups_id:
                     values[field_name] = True
         return values
@@ -44,7 +56,7 @@ class Base(models.AbstractModel):
         restrictions_ids = self.env["custom.field.restriction"]._get_ids_by_model(
             self._name
         )
-        for r in self.env["custom.field.restriction"].browse(restrictions_ids):
+        for r in self.env["custom.field.restriction"].sudo().browse(restrictions_ids):
             for record in self:
                 if r.visibility_field_id:
                     field_name = r.visibility_field_id.name

@@ -8,3 +8,7 @@ Select a field, add one or more group and enable flag "Required",
 
 If needed, set a condition for which the field should be required,
 invisible or readonly for users of those groups.
+
+This restriction only applies to the web client views (form/list):
+it does not block writes made through the ORM, the external API or
+data imports, including by users who belong to the restricted group.

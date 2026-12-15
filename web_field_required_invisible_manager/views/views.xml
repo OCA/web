@@ -113,7 +113,7 @@
                         >
                             <field
                                 name="invisible_model_id"
-                                required="context.get('show_invisible_form', False)"
+                                required="context.get('show_invisible_form', False) and not (context.get('show_required_form', False) or context.get('show_readonly_form', False))"
                             />
                             <field name="field_invisible" />
                             <field name="visibility_field_id" readonly="1" />
@@ -123,7 +123,7 @@
                         >
                             <field
                                 name="required_model_id"
-                                required="context.get('show_required_form', False)"
+                                required="context.get('show_required_form', False) and not (context.get('show_invisible_form', False) or context.get('show_readonly_form', False))"
                             />
                             <field name="default_required" readonly="1" />
                             <field name="required" readonly="default_required" />
@@ -134,7 +134,7 @@
                         >
                             <field
                                 name="readonly_model_id"
-                                required="context.get('show_readonly_form', False)"
+                                required="context.get('show_readonly_form', False) and not (context.get('show_required_form', False) or context.get('show_invisible_form', False))"
                             />
                             <field name="field_readonly" />
                             <field name="readonly_field_id" readonly="1" />

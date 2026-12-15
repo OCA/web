@@ -1,7 +1,8 @@
 # Copyright 2023 ooops404
 # Copyright 2025 Simone Rubino - PyTech
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl.html)
-from odoo import api, fields, models, tools
+from odoo import _, api, fields, models, tools
+from odoo.exceptions import ValidationError
 from odoo.tools.safe_eval import safe_eval
 
 
@@ -79,6 +80,24 @@ class CustomFieldRestriction(models.Model):
             )
         self.update(vals)
 
+    @api.constrains("required_model_id", "invisible_model_id", "readonly_model_id")
+    def _check_one_model_id(self):
+        for rec in self:
+            if (
+                len(
+                    rec.required_model_id
+                    + rec.invisible_model_id
+                    + rec.readonly_model_id
+                )
+                != 1
+            ):
+                raise ValidationError(
+                    _(
+                        "Choose exactly one of Model (required), "
+                        "Model (visibility) or Model (readonly)."
+                    )
+                )
+
     @api.depends("required_model_id", "invisible_model_id", "readonly_model_id")
     def _compute_model_name(self):
         for rec in self:
@@ -92,17 +111,18 @@ class CustomFieldRestriction(models.Model):
                 rec.model_name = rec.readonly_model_id.model
                 rec.field_readonly = True
 
-    @api.model
-    def create(self, vals):
-        rec = super().create(vals)
-        if rec.invisible_model_id and rec.field_invisible:
-            rec.create_restriction_field("visibility")
-        elif rec.readonly_model_id and rec.field_readonly:
-            rec.create_restriction_field("readonly")
-        elif rec.required_model_id and rec.required:
-            rec.create_restriction_field("required")
+    @api.model_create_multi
+    def create(self, vals_list):
+        records = super().create(vals_list)
+        for rec in records:
+            if rec.invisible_model_id and rec.field_invisible:
+                rec.create_restriction_field("visibility")
+            elif rec.readonly_model_id and rec.field_readonly:
+                rec.create_restriction_field("readonly")
+            elif rec.required_model_id and rec.required:
+                rec.create_restriction_field("required")
         self._clear_restriction_caches()
-        return rec
+        return records
 
     def write(self, vals):
         res = super().write(vals)
@@ -125,7 +145,7 @@ class CustomFieldRestriction(models.Model):
         # process-wide caches: they must be cleared whenever a restriction is
         # added, changed or removed, otherwise other users (or this one, on
         # a cached view) would keep seeing the previous restrictions.
-        self.clear_caches()
+        self.env.registry.clear_cache()
         self.env.registry.clear_cache("templates")
 
     def create_restriction_field(self, f_type):
