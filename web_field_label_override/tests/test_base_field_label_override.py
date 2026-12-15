@@ -1,6 +1,7 @@
 # Copyright 2026 Escodoo
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
+from lxml import etree
 from psycopg2 import IntegrityError
 
 from odoo.tests import tagged
@@ -21,11 +22,14 @@ class TestBaseFieldLabelOverride(TransactionCase):
         cls.partner_email_field_id = cls.env["ir.model.fields"].search(
             [("model", "=", "res.partner"), ("name", "=", "email")], limit=1
         )
+        cls.partner_website_field_id = cls.env["ir.model.fields"].search(
+            [("model", "=", "res.partner"), ("name", "=", "website")], limit=1
+        )
 
-    def _create_override(self, field, label, active=True):
+    def _create_override(self, field, label, active=True, model_id=None):
         return self.override_model.create(
             {
-                "model_id": self.partner_model_id,
+                "model_id": model_id or self.partner_model_id,
                 "field_id": field.id,
                 "label": label,
                 "active": active,
@@ -140,6 +144,76 @@ class TestBaseFieldLabelOverride(TransactionCase):
                     "label": False,
                 }
             )
+
+    def test_get_views_rewrites_hardcoded_view_string(self):
+        """Many base/OCA views hardcode string="..." on a <field/>
+        node, which otherwise always wins over fields_get(). get_views()
+        must rewrite it too, end to end."""
+        view = self.env["ir.ui.view"].create(
+            {
+                "name": "test_web_field_label_override_partner_form",
+                "model": "res.partner",
+                "arch": """
+                    <form>
+                        <field name="name"/>
+                        <field name="website" string="Website"/>
+                    </form>
+                """,
+            }
+        )
+        self._create_override(self.partner_website_field_id, "Link do Site")
+
+        result = self.env["res.partner"].get_views([(view.id, "form")])
+        arch = result["views"]["form"]["arch"]
+        self.assertIn('string="Link do Site"', arch)
+        self.assertNotIn('string="Website"', arch)
+
+    def test_get_views_without_overrides_leaves_arch_untouched(self):
+        """No active override: get_views() must not touch the arch at
+        all."""
+        view = self.env["ir.ui.view"].create(
+            {
+                "name": "test_web_field_label_override_partner_form_plain",
+                "model": "res.partner",
+                "arch": '<form><field name="website" string="Website"/></form>',
+            }
+        )
+
+        result = self.env["res.partner"].get_views([(view.id, "form")])
+        self.assertIn('string="Website"', result["views"]["form"]["arch"])
+
+    def test_arch_override_is_scoped_to_the_right_model(self):
+        """A one2many/many2many sub-view switches the model context:
+        an override for the parent model's field must not leak into
+        the nested comodel's field with the same technical name, and
+        vice versa."""
+        arch = (
+            "<form>"
+            '<field name="name"/>'
+            '<field name="category_id">'
+            "<list>"
+            '<field name="name"/>'
+            "</list>"
+            "</field>"
+            "</form>"
+        )
+        partner = self.env["res.partner"]
+
+        outer_only = partner._apply_label_overrides_to_arch(
+            arch, "res.partner", {("res.partner", "name"): "Nome do Contato"}
+        )
+        fields = etree.fromstring(outer_only.encode()).findall(".//field[@name='name']")
+        self.assertEqual(fields[0].get("string"), "Nome do Contato")
+        self.assertIsNone(fields[1].get("string"))
+
+        inner_only = partner._apply_label_overrides_to_arch(
+            arch,
+            "res.partner",
+            {("res.partner.category", "name"): "Nome da Marcação"},
+        )
+        fields = etree.fromstring(inner_only.encode()).findall(".//field[@name='name']")
+        self.assertIsNone(fields[0].get("string"))
+        self.assertEqual(fields[1].get("string"), "Nome da Marcação")
 
     def test_missing_override_model_falls_back_gracefully(self):
         """If, for any reason, the override model cannot be reached
