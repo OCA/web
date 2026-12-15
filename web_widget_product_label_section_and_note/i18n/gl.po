@@ -6,27 +6,29 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 16:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: web_widget_product_label_section_and_note
 #. odoo-javascript
 #: code:addons/web_widget_product_label_section_and_note/static/src/components/product_label_section_and_note_field/product_label_section_and_note_field.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Click or press enter to add a description"
-msgstr ""
+msgstr "Faga clic ou prema Intro para engadir unha descrición"
 
 #. module: web_widget_product_label_section_and_note
 #. odoo-javascript
 #: code:addons/web_widget_product_label_section_and_note/static/src/components/product_label_section_and_note_field/product_label_section_and_note_field.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Click to remove/add the product name from the description."
-msgstr ""
+msgstr "Faga clic para retirar/engadir o nome do produto da descrición."
 
 #. module: web_widget_product_label_section_and_note
 #. odoo-javascript
@@ -34,31 +36,31 @@ msgstr ""
 #: code:addons/web_widget_product_label_section_and_note/static/src/components/product_label_section_and_note_field/product_label_section_and_note_field.xml:0
 #: code:addons/web_widget_product_label_section_and_note/static/src/components/product_label_section_and_note_field/product_label_section_and_note_field.xml:0
 #: code:addons/web_widget_product_label_section_and_note/static/src/components/product_label_section_and_note_field/product_label_section_and_note_field.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Enter a description"
-msgstr ""
+msgstr "Engadir unha descrición"
 
 #. module: web_widget_product_label_section_and_note
 #. odoo-javascript
 #: code:addons/web_widget_product_label_section_and_note/static/src/components/product_label_section_and_note_field/product_label_section_and_note_field.xml:0
 #: code:addons/web_widget_product_label_section_and_note/static/src/components/product_label_section_and_note_field/product_label_section_and_note_field.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Internal link"
-msgstr ""
+msgstr "Ligazón interna"
 
 #. module: web_widget_product_label_section_and_note
 #. odoo-javascript
 #: code:addons/web_widget_product_label_section_and_note/static/src/components/product_label_section_and_note_field/product_label_section_and_note_field.xml:0
 #: code:addons/web_widget_product_label_section_and_note/static/src/components/product_label_section_and_note_field/product_label_section_and_note_field.xml:0
 #: code:addons/web_widget_product_label_section_and_note/static/src/components/product_label_section_and_note_field/product_label_section_and_note_field.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Scan barcode"
-msgstr ""
+msgstr "Escanear código de barras"
 
 #. module: web_widget_product_label_section_and_note
 #. odoo-javascript
 #: code:addons/web_widget_product_label_section_and_note/static/src/components/product_label_section_and_note_field/product_label_section_and_note_field.esm.js:0
 #: code:addons/web_widget_product_label_section_and_note/static/src/components/product_label_section_and_note_field/product_label_section_and_note_field.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Search a product"
-msgstr ""
+msgstr "Buscar un produto"
