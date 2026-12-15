@@ -1,0 +1,6 @@
+- [Ooops404](https://www.ooops404.com):
+  - Ilyas \<irazor147@gmail.com\>
+- [PyTech](https://www.pytech.it):
+  - Simone Rubino \<simone.rubino@pytech.it\>
+- [Escodoo](https://www.escodoo.com.br):
+  - Cristiano Mafra Junior \<cristiano.mafra@escodoo.com.br\>
