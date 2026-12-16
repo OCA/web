@@ -47,6 +47,8 @@ export const x2Many2DMatrixField = {
                 value: attrs.field_value,
                 x: attrs.field_x_axis,
                 y: attrs.field_y_axis,
+                xLink: attrs.field_x_axis_link,
+                yLink: attrs.field_y_axis_link,
             },
             isXClickable: exprToBoolean(attrs.x_axis_clickable),
             isYClickable: exprToBoolean(attrs.y_axis_clickable),

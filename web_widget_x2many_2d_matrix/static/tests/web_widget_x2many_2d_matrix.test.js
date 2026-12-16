@@ -2,8 +2,10 @@ import {
     contains,
     defineModels,
     fields,
+    mockService,
     models,
     mountView,
+    onRpc,
 } from "@web/../tests/web_test_helpers";
 import {describe, expect, test} from "@odoo/hoot";
 import {queryAll} from "@odoo/hoot-dom";
@@ -184,6 +186,63 @@ describe("X2Many2DMatrixRenderer", () => {
         </form>`,
         });
         expect(".o_form_uri").toHaveCount(2);
+    });
+
+    test("matrix axis can link to a many2one of its records", async () => {
+        onRpc("get_formview_action", ({model, args}) => {
+            expect.step(`get_formview_action ${model} ${args[0]}`);
+            return {
+                type: "ir.actions.act_window",
+                res_model: model,
+                res_id: args[0][0],
+            };
+        });
+        mockService("action", {
+            doAction(action) {
+                expect.step(`doAction ${action.res_model} ${action.res_id}`);
+            },
+        });
+        await mountView({
+            type: "form",
+            resModel: "main",
+            resId: 1,
+            arch: `
+        <form>
+            <field name="line_ids" widget="x2many_2d_matrix" field_x_axis="x" field_y_axis="value_char" field_value="value_float" field_y_axis_link="value_many2one" y_axis_clickable="True">
+                <list>
+                    <field name="x" />
+                    <field name="value_char" />
+                    <field name="value_float" />
+                    <field name="value_many2one" />
+                </list>
+            </field>
+        </form>`,
+        });
+        expect("tbody a.o_form_uri").toHaveCount(4);
+        expect("tbody a.o_form_uri:first").toHaveAttribute("href", "/odoo/m-main/1");
+        expect("thead a.o_form_uri").toHaveCount(0);
+        await contains("tbody a.o_form_uri:first").click();
+        expect.verifySteps(["get_formview_action main 1", "doAction main 1"]);
+    });
+
+    test("matrix axis link needs the axis to be clickable", async () => {
+        await mountView({
+            type: "form",
+            resModel: "main",
+            resId: 1,
+            arch: `
+        <form>
+            <field name="line_ids" widget="x2many_2d_matrix" field_x_axis="x" field_y_axis="value_char" field_value="value_float" field_y_axis_link="value_many2one">
+                <list>
+                    <field name="x" />
+                    <field name="value_char" />
+                    <field name="value_float" />
+                    <field name="value_many2one" />
+                </list>
+            </field>
+        </form>`,
+        });
+        expect(".o_form_uri").toHaveCount(0);
     });
 
     test("matrix totals are updated correctly after several edits", async () => {

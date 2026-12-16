@@ -1,7 +1,3 @@
-.. image:: https://odoo-community.org/readme-banner-image
-   :target: https://odoo-community.org/get-involved?utm_source=readme
-   :alt: Odoo Community Association
-
 ===========================
 2D matrix for x2many fields
 ===========================
@@ -17,7 +13,7 @@
 .. |badge1| image:: https://img.shields.io/badge/maturity-Production%2FStable-green.png
     :target: https://odoo-community.org/page/development-status
     :alt: Production/Stable
-.. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fweb-lightgray.png?logo=github
@@ -104,6 +100,29 @@ values as links to the record in question
 
 y_axis_clickable If the y axis field is a many2one field, render the
 values as links to the record in question
+
+field_x_axis_link Name of a many2one field of the records. Together with
+x_axis_clickable, each column header becomes a link to the record of
+that field. Use it when the x axis field is not a many2one field, for
+example a text
+
+field_y_axis_link The same for the rows, together with y_axis_clickable.
+For example, if each row shows a text like "Project - Task" and the
+records have a ``task_id`` field, this makes each row name a link to its
+task:
+
+.. code:: xml
+
+   <field name="line_ids" widget="x2many_2d_matrix" field_x_axis="date" field_y_axis="name" field_value="hours" field_y_axis_link="task_id" y_axis_clickable="1">
+       <list>
+           <field name="date"/>
+           <field name="name"/>
+           <field name="hours"/>
+           <field name="task_id"/>
+       </list>
+   </field>
+
+The link field must also be inside the ``list`` node
 
 For the value field, you can set any attributes you'd set in a normal
 list view, ie if your value field is a many2one field and you want to
