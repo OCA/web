@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_base_field_label_override_list" model="ir.ui.view">
+        <field name="name">base.field.label.override.list</field>
+        <field name="model">base.field.label.override</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="model_id" />
+                <field name="field_id" />
+                <field name="label" />
+                <field name="active" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_base_field_label_override_form" model="ir.ui.view">
+        <field name="name">base.field.label.override.form</field>
+        <field name="model">base.field.label.override</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="model_id" />
+                        <field
+                            name="field_id"
+                            domain="[('model_id', '=', model_id)]"
+                            options="{'no_create': True}"
+                        />
+                        <field name="label" />
+                        <field name="active" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_base_field_label_override" model="ir.actions.act_window">
+        <field name="name">Custom Field Labels</field>
+        <field name="res_model">base.field.label.override</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_base_field_label_override"
+        name="Custom Field Labels"
+        parent="base.menu_custom"
+        action="action_base_field_label_override"
+        groups="base.group_system"
+        sequence="50"
+    />
+</odoo>
