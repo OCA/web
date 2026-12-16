@@ -40,7 +40,7 @@ patch(SwitchCompanyMenu.prototype, "SwitchAllCompanyMenu", {
             browser.clearTimeout(this.toggleTimer);
             this.toggleTimer = browser.setTimeout(() => {
                 this.companyService.setCompanies(
-                    "loginto",
+                    "toggle",
                     ...this.state.companiesToToggle
                 );
             }, this.constructor.toggleDelay);
