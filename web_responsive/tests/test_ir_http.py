@@ -14,6 +14,10 @@ class TestIrHttp(HttpCase):
         self.assertIsNotNone(apps_menu)
         self.assertTrue("search_type" in apps_menu)
         self.assertTrue("theme" in apps_menu)
+        self.assertEqual(
+            apps_menu.get("is_redirect_home"),
+            self.env.ref("base.user_admin").is_redirect_home,
+        )
 
     def _find_session_info(self, line_items):
         key = "odoo.__session_info__ = "
@@ -24,6 +28,7 @@ class TestIrHttp(HttpCase):
         return match.group(1)
 
     def test_session_info(self):
+        self.env.ref("base.user_admin").is_redirect_home = True
         self.authenticate("admin", "admin")
         r = self.url_open("/web")
         self.assertEqual(r.status_code, 200)
