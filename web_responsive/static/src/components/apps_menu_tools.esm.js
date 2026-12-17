@@ -78,3 +78,36 @@ export function collectRootMenuItems(memo, menu) {
     }
     return memo;
 }
+
+/**
+ * Stable identifier for an app menu item across reloads.
+ *
+ * @param {Object} app
+ * @returns {String}
+ */
+export function getAppKey(app) {
+    return app.xmlid || String(app.id);
+}
+
+/**
+ * Return apps sorted according to the user's saved order; unranked apps come last
+ * in their original order.
+ *
+ * @param {Object[]} apps
+ * @param {String[]} appOrder
+ * @returns {Object[]}
+ */
+export function sortApps(apps, appOrder) {
+    if (!Array.isArray(appOrder) || !appOrder.length) {
+        return apps;
+    }
+    const rank = new Map(appOrder.map((key, index) => [key, index]));
+    return apps
+        .map((app, index) => ({app, index}))
+        .sort((a, b) => {
+            const ra = rank.get(getAppKey(a.app)) ?? rank.size + a.index;
+            const rb = rank.get(getAppKey(b.app)) ?? rank.size + b.index;
+            return ra - rb;
+        })
+        .map(({app}) => app);
+}
