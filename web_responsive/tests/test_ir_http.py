@@ -14,6 +14,7 @@ class TestIrHttp(HttpCase):
         self.assertIsNotNone(apps_menu)
         self.assertTrue("search_type" in apps_menu)
         self.assertTrue("theme" in apps_menu)
+        self.assertTrue("order" in apps_menu)
 
     def _find_session_info(self, line_items):
         key = "odoo.__session_info__ = "
@@ -24,6 +25,12 @@ class TestIrHttp(HttpCase):
         return match.group(1)
 
     def test_session_info(self):
+        admin = self.env.ref("base.user_admin")
+        expected_order = {
+            "desktop": ["base.menu_administration", "base.menu_management"],
+            "mobile": [],
+        }
+        admin.apps_menu_order = expected_order
         self.authenticate("admin", "admin")
         r = self.url_open("/web")
         self.assertEqual(r.status_code, 200)
@@ -32,4 +39,6 @@ class TestIrHttp(HttpCase):
         self.assertTrue(bool(line_items))
         session_info_str = self._find_session_info(line_items)
         self.assertIsInstance(session_info_str, str)
-        self._test_session_info(json.loads(session_info_str))
+        session_info = json.loads(session_info_str)
+        self._test_session_info(session_info)
+        self.assertEqual(session_info["apps_menu"]["order"], expected_order)

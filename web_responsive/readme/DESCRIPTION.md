@@ -13,6 +13,10 @@ their profile settings.
 
   ![image](../static/img/appmenu.gif)
 
+- Users can personalize their app icon order using drag-and-drop, with distinct saved layouts for desktop and mobile devices.
+
+    ![image](../static/img/drag-drop.gif)
+
 - Quick menu search inside the app menu
 
   ![image](../static/img/appsearch.gif)
