@@ -16,6 +16,7 @@
         <!-- The kanban dropdown is replaced with the odoo default one
         as the default one took physical place in the DOM -->
         <xpath expr="//Dropdown" position="replace">
+            <t t-set="apps" t-value="getOrderedApps(apps)" />
             <t t-if="this.ui.isSmall">
                 <t t-call="web.NavBar.AppsMenu.Sidebar" />
             </t>
@@ -50,7 +51,7 @@
             </button>
             <div t-if="state.open" class="app-menu-container">
                 <t t-slot="search_bar" />
-                <div class="o-app-menu-list">
+                <div class="o-app-menu-list" t-ref="appMenuList">
                     <t t-slot="default" />
                 </div>
             </div>
