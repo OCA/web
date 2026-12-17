@@ -25,5 +25,8 @@
                 "web_refresher/static/src/xml/control_panel.xml",
             ),
         ],
+        "web.assets_unit_tests": [
+            "web_refresher/static/tests/**/*",
+        ],
     },
 }
