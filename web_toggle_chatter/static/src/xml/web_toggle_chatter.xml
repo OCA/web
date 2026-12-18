@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <!--
+        A dedicated slot, called right after "control-panel-navigation-additional":
+        some views (e.g. the settings form) already fill that slot, and a second
+        definition of it would replace their content.
+    -->
+    <t t-inherit="web.ControlPanel" t-inherit-mode="extension">
+        <xpath
+            expr="//t[@t-call-slot='control-panel-navigation-additional']"
+            position="after"
+        >
+            <t t-call-slot="web-toggle-chatter" />
+        </xpath>
+    </t>
+
+    <t t-inherit="web.FormView" t-inherit-mode="extension">
+        <xpath expr="//Layout" position="inside">
+            <t t-set-slot="web-toggle-chatter">
+                <button
+                    class="btn btn-secondary o_web_toggle_chatter_btn"
+                    t-att-class="{active: !this.chatterToggle.hidden}"
+                    type="button"
+                    t-att-title="this.chatterToggleTitle"
+                    t-att-aria-label="this.chatterToggleTitle"
+                    t-att-aria-pressed="this.chatterToggle.hidden ? 'false' : 'true'"
+                    t-on-click="() => this.onToggleChatter()"
+                >
+                    <i class="oi" data-icon="forum" />
+                </button>
+            </t>
+        </xpath>
+    </t>
+</templates>
