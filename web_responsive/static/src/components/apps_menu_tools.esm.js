@@ -4,6 +4,7 @@
  * Copyright 2021 ITerra - Sergey Shebanin
  * Copyright 2023 Onestein - Anjeel Haria
  * Copyright 2023 Taras Shabaranskyi
+ * Copyright 2026 Rooteam
  * License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl). */
 
 export function getWebIconData(menu) {
@@ -79,4 +80,16 @@ export function collectRootMenuItems(memo, menu) {
         memo.push(menuCopy);
     }
     return memo;
+}
+
+/**
+ * Whether a click on a menu link is for the menu service to handle, rather
+ * than for the browser to follow the link: only an ordinary left click, so
+ * that a modified or middle click still opens the link in a new tab.
+ *
+ * @param {MouseEvent} ev
+ * @returns {Boolean}
+ */
+export function isPlainLeftClick(ev) {
+    return ev.button === 0 && !(ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey);
 }
