@@ -2,6 +2,7 @@
 /* Copyright 2018 Tecnativa - Jairo Llopis
  * Copyright 2021 ITerra - Sergey Shebanin
  * Copyright 2023 Onestein - Anjeel Haria
+ * Copyright 2026 Rooteam
  * License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl). */
 
 import {NavBar} from "@web/webclient/navbar/navbar";
@@ -250,6 +251,23 @@ export class AppsMenuSearchBar extends Component {
      */
     _menuInfo(key) {
         return this._searchableMenus[key];
+    }
+
+    /**
+     * Open the menu through the menu service instead of letting the link
+     * change the URL hash: Odoo asks for confirmation before running a server
+     * action loaded from the URL. A modified or middle click keeps the link's
+     * default, so that it can still open in a new tab.
+     *
+     * @param {MouseEvent} ev
+     * @param {Object} menu
+     */
+    _onSearchResultClick(ev, menu) {
+        if (ev.button !== 0 || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) {
+            return;
+        }
+        ev.preventDefault();
+        this.menuService.selectMenu(menu.id);
     }
 
     /**

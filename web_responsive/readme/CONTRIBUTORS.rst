@@ -9,3 +9,4 @@
 * Iván Todorovich <ivan.todorovich@gmail.com>
 * Sergey Shebanin <sergey@shebanin.ru>
 * David Vidal <david.vidal@tecnativa.com>
+* Levy Grunwald (`Rooteam <https://rooteam.net>`_)
