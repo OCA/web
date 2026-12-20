@@ -6,7 +6,7 @@
  * Copyright 2023 Taras Shabaranskyi
  * License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl). */
 
-import {Component, onWillStart, useState} from "@odoo/owl";
+import {Component, useState} from "@odoo/owl";
 import {useBus, useService} from "@web/core/utils/hooks";
 import {AppMenuItem} from "@web_responsive/components/apps_menu_item/apps_menu_item.esm";
 import {AppsMenuSearchBar} from "@web_responsive/components/menu_searchbar/searchbar.esm";
@@ -28,15 +28,11 @@ patch(WebClient.prototype, {
             document.body.classList.toggle("o_apps_menu_opened", state);
         });
         this.user = user;
-        onWillStart(async () => {
-            const is_redirect_home = await this.orm.searchRead(
-                "res.users",
-                [["id", "=", this.user.userId]],
-                ["is_redirect_home"]
-            );
-            user.updateContext({
-                is_redirect_to_home: is_redirect_home[0]?.is_redirect_home,
-            });
+        // Read it from the session info instead of doing an RPC on startup:
+        // if the RPC fails (e.g. the session is locked by auth_timeout), the
+        // web client is destroyed before it can show the lock screen.
+        user.updateContext({
+            is_redirect_to_home: Boolean(session.apps_menu?.is_redirect_home),
         });
         this.redirect = false;
     },
