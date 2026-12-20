@@ -73,6 +73,48 @@ QUnit.test("can be opened and closed", async (assert) => {
     assert.containsNone(target, ".o-app-menu-list");
 });
 
+QUnit.test(
+    "app tile uses menu selection only for an ordinary click",
+    async (assert) => {
+        baseConfig.serverData.menus[1].actionID = 42;
+        const env = await makeTestEnv(baseConfig);
+        patchWithCleanup(env.services.menu, {
+            selectMenu(menu) {
+                assert.step(menu.xmlid);
+            },
+        });
+        await mount(NavBar, target, {env});
+        await click(target, "button.o_grid_apps_menu__button");
+        await nextTick();
+        const tile = target.querySelector('.o-app-menu-item[data-menu-xmlid="menu_1"]');
+        assert.strictEqual(tile.getAttribute("href"), "#menu_id=1&action=42");
+
+        for (const [type, modifiers, shouldPrevent] of [
+            ["click", {}, true],
+            ["click", {ctrlKey: true}, false],
+            ["click", {metaKey: true}, false],
+            ["auxclick", {button: 1}, false],
+        ]) {
+            const event = new MouseEvent(type, {
+                bubbles: true,
+                cancelable: true,
+                ...modifiers,
+            });
+            target.addEventListener(
+                type,
+                (ev) => {
+                    assert.strictEqual(ev.defaultPrevented, shouldPrevent);
+                    // Don't navigate away from the test page.
+                    ev.preventDefault();
+                },
+                {once: true}
+            );
+            tile.dispatchEvent(event);
+            assert.verifySteps(shouldPrevent ? ["menu_1"] : []);
+        }
+    }
+);
+
 QUnit.test("can be active", async (assert) => {
     const env = await makeTestEnv(baseConfig);
     await mount(NavBar, target, {env});

@@ -3,12 +3,14 @@
  * Copyright 2021 ITerra - Sergey Shebanin
  * Copyright 2023 Onestein - Anjeel Haria
  * Copyright 2023 Taras Shabaranskyi
+ * Copyright 2026 Rooteam
  * License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl). */
 
 import {Component, onPatched, onWillPatch, useRef, useState} from "@odoo/owl";
 import {
     collectRootMenuItems,
     collectSubMenuItems,
+    isPlainLeftClick,
 } from "@web_responsive/components/apps_menu_tools.esm";
 import {useAutofocus, useService} from "@web/core/utils/hooks";
 import {debounce} from "@web/core/utils/timing";
@@ -153,6 +155,23 @@ export class AppsMenuCanonicalSearchBar extends Component {
         } else if (code === "End") {
             this.state.offset = this.totalItemsCount - 1;
         }
+    }
+
+    /**
+     * Open the menu through the menu service, as the app tiles do, instead of
+     * letting the link change the URL hash: Odoo asks for confirmation before
+     * running a server action loaded from the URL.
+     *
+     * @param {MouseEvent} ev
+     * @param {Object} menu
+     * @private
+     */
+    _onMenuClick(ev, menu) {
+        if (!isPlainLeftClick(ev)) {
+            return;
+        }
+        ev.preventDefault();
+        this.menuService.selectMenu(menu.id);
     }
 
     /**

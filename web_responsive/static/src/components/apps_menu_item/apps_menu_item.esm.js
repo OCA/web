@@ -3,10 +3,14 @@
  * Copyright 2021 ITerra - Sergey Shebanin
  * Copyright 2023 Onestein - Anjeel Haria
  * Copyright 2023 Taras Shabaranskyi
+ * Copyright 2026 Rooteam
  * License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl). */
 
 import {Component, onWillUpdateProps} from "@odoo/owl";
-import {getWebIconData} from "@web_responsive/components/apps_menu_tools.esm";
+import {
+    getWebIconData,
+    isPlainLeftClick,
+} from "@web_responsive/components/apps_menu_tools.esm";
 
 export class AppMenuItem extends Component {
     setup() {
@@ -32,7 +36,12 @@ export class AppMenuItem extends Component {
         this.webIconData = getWebIconData(nextProps.app);
     }
 
-    onClick() {
+    onClick(ev) {
+        if (!isPlainLeftClick(ev)) {
+            return;
+        }
+        // Let the menu service navigate without also triggering a hash change.
+        ev.preventDefault();
         if (typeof this.props.onClick === "function") {
             this.props.onClick(this.props.app);
         }
