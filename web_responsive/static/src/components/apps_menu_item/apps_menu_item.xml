@@ -11,7 +11,7 @@
             role="button"
             t-att-data-menu-xmlid="this.props.app.xmlid"
             t-att-href="this.props.href"
-            t-on-click="this.onClick"
+            t-on-click.prevent="this.onClick"
             draggable="false"
         >
             <div
