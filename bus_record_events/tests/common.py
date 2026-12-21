@@ -10,6 +10,7 @@ class BusRecordEventFake(models.Model):
 
     name = fields.Char()
     user_id = fields.Many2one("res.users", string="User")
+    parent_id = fields.Many2one("bus.record.event.fake")
 
 
 class TestBusRecordEventsCase:

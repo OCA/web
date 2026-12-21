@@ -117,6 +117,35 @@ class TestBusRecordEvents(TestBusRecordEventsCase, TransactionCase):
         self.assertEqual(data["id"], record.id)
         self.assertEqual(data["name"], "Updated Name")
 
+    def test_write_many2one_without_access_to_value(self):
+        """Writing a many2one to a record the user cannot read sends its name."""
+        self.env["ir.rule"].create(
+            {
+                "name": "Fake Model Rule",
+                "model_id": self.env["ir.model"]._get("bus.record.event.fake").id,
+                "domain_force": "[('user_id', '=', user.id)]",
+                "groups": [(4, self.env.ref("base.group_user").id)],
+            }
+        )
+        record = self.Model.with_user(self.user_1).create(
+            {"name": "User 1 Record", "user_id": self.user_1.id}
+        )
+        parent = self.Model.create({"name": "User 2 Record", "user_id": self.user_2.id})
+        self.env.cr.precommit.run()  # trigger the creation of bus.bus records
+
+        bus = self.env["bus.bus"]
+        last_id = bus.search([], order="id desc", limit=1).id or 0
+
+        self.env.invalidate_all()
+        record.write({"parent_id": parent.id})
+        self.env.cr.precommit.run()  # trigger the creation of bus.bus records
+
+        notifications = bus.search([("id", ">", last_id)])
+        channel_name = f"record_events:bus.record.event.fake:{record.id}"
+        relevant_notif = self._get_relevant_notification(notifications, channel_name)
+        data = json.loads(relevant_notif.message)["payload"]["data"]
+        self.assertEqual(data["parent_id"], [parent.id, "User 2 Record"])
+
     def test_unlink_notification(self):
         """Test that deleting a record sends a notification."""
         record = self.Model.with_user(self.user_1).create({"name": "Test Unlink"})

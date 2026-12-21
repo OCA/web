@@ -152,7 +152,9 @@ class BusRecordEventMixin(models.AbstractModel):
 
         cache = {}
         for comodel, ids in ids_by_comodel.items():
-            recs = records.env[comodel].browse(list(ids)).exists()
+            # Same as Many2one.convert_to_read: whoever reads the record sees
+            # the names of its many2one values, readable or not.
+            recs = records.env[comodel].sudo().browse(list(ids)).exists()
             for rec in recs:
                 cache[(comodel, rec.id)] = rec.display_name
         return cache
@@ -179,7 +181,7 @@ class BusRecordEventMixin(models.AbstractModel):
                 if cached is not None:
                     res[key] = (value, cached)
                 else:
-                    related_record = record.env[field.comodel_name].browse(value)
+                    related_record = record.env[field.comodel_name].sudo().browse(value)
                     res[key] = (
                         related_record.id if related_record.exists() else None,
                         related_record.display_name,
