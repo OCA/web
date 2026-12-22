@@ -1,23 +1,32 @@
 <templates xml:space="preserve">
     <t t-name="web_editor_class_selector.CssSelector">
-        <Dropdown>
+        <Dropdown
+            state="this.dropdown"
+            menuClass="'o_css_selector_menu'"
+            menuRef="this.menuRef"
+            focusToggleOnClosed="false"
+        >
             <button
+                t-ref="this.cssSelector"
                 class="btn btn-light"
-                t-att-title="props.title"
-                t-att-disabled="props.isDisabled"
+                t-att-title="this.props.title"
+                name="css_selector"
+                t-att-disabled="this.props.isDisabled"
             >
-                <span class="px-1" t-esc="state.displayName" />
+                <span class="px-1" t-out="this.state.displayName" />
             </button>
             <t t-set-slot="content">
-                <t t-foreach="items" t-as="item" t-key="item_index">
-                    <DropdownItem
-                        class="item.class_name"
-                        onSelected="() => this.onSelected(item)"
-                        t-on-pointerdown.prevent="() => {}"
-                    >
-                        <t t-esc="item.name" />
-                    </DropdownItem>
-                </t>
+                <div data-prevent-closing-overlay="true">
+                    <t t-foreach="this.items" t-as="item" t-key="item_index">
+                        <DropdownItem
+                            attrs="{ class: item.class_name }"
+                            onSelected="() => this.onSelected(item)"
+                            t-on-pointerdown.prevent="() => {}"
+                        >
+                            <t t-out="item.name" />
+                        </DropdownItem>
+                    </t>
+                </div>
             </t>
         </Dropdown>
     </t>

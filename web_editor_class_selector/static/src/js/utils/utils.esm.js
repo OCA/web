@@ -1,10 +1,6 @@
 import {closestElement} from "@html_editor/utils/dom_traversal";
-import {formatsSpecs} from "@html_editor/utils/formatting";
 
-// This function is called in the getEditorConfig method of the Wysiwyg class
-// It generates the new formatsSpecs object with the custom CSS class
-export function createCustomCssFormats(custom_class_css) {
-    const newformatsSpecs = {};
+export function createCustomCssFormatSpecs(custom_class_css) {
     const class_names = custom_class_css.map((customCss) => customCss.class_name);
     const removeCustomClass = (node) => {
         for (const class_name of class_names) {
@@ -14,9 +10,10 @@ export function createCustomCssFormats(custom_class_css) {
             }
         }
     };
-    for (const customCss of custom_class_css) {
+    return custom_class_css.map((customCss) => {
         const className = customCss.class_name;
-        newformatsSpecs[className] = {
+        return {
+            id: className,
             tagName: "span",
             isFormatted: (node) => closestElement(node).classList.contains(className),
             isTag: (node) =>
@@ -29,6 +26,5 @@ export function createCustomCssFormats(custom_class_css) {
             addNeutralStyle: (node) => removeCustomClass(node),
             removeStyle: (node) => removeCustomClass(node),
         };
-    }
-    Object.assign(formatsSpecs, newformatsSpecs);
+    });
 }

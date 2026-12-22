@@ -1,10 +1,10 @@
+import {READ, withSequence} from "@html_editor/utils/resource";
 import {CssSelector} from "./css_selector.esm";
 import {Plugin} from "@html_editor/plugin";
 import {_t} from "@web/core/l10n/translation";
-import {reactive} from "@odoo/owl";
 import {closestElement} from "@html_editor/utils/dom_traversal";
 import {isVisibleTextNode} from "@html_editor/utils/dom_info";
-import {withSequence} from "@html_editor/utils/resource";
+import {proxy} from "@odoo/owl";
 
 export class CssSelectorPlugin extends Plugin {
     static id = "css_selector_plugin";
@@ -12,33 +12,38 @@ export class CssSelectorPlugin extends Plugin {
     resources = {
         toolbar_groups: [withSequence(60, {id: "css-selector"})],
         toolbar_items: [
-            {
+            withSequence(10, {
                 id: "css-selector",
                 groupId: "css-selector",
+                namespaces: ["compact", "expanded", "text", "table"],
                 description: _t("Custom CSS"),
                 Component: CssSelector,
                 props: {
                     getItems: () => this.custom_class_css,
                     getDisplay: () => this.custom_css,
                     onSelected: (item) => {
-                        this.dependencies.format.formatSelection(item.class_name, {
+                        this.dependencies.format.requestFormat(item.class_name, {
                             formatProps: {className: item.class_name},
                             applyStyle: true,
                         });
                         this.updateCustomCssSelectorParams();
                     },
                 },
-            },
+            }),
         ],
-        /** Handlers */
-        selectionchange_handlers: [this.updateCustomCssSelectorParams.bind(this)],
-        post_undo_handlers: [this.updateCustomCssSelectorParams.bind(this)],
-        post_redo_handlers: [this.updateCustomCssSelectorParams.bind(this)],
+        on_selectionchange_handlers: withSequence(
+            READ,
+            this.updateCustomCssSelectorParams.bind(this)
+        ),
+        on_history_commit_undone_handlers:
+            this.updateCustomCssSelectorParams.bind(this),
+        on_history_commit_redone_handlers:
+            this.updateCustomCssSelectorParams.bind(this),
     };
 
     setup() {
-        this.custom_css = reactive({displayName: this.defaultCustomCssName});
-        this.custom_class_css = this.config.custom_class_css;
+        this.custom_css = proxy({displayName: this.defaultCustomCssName});
+        this.custom_class_css = this.config.custom_class_css || [];
     }
     updateCustomCssSelectorParams() {
         this.custom_css.displayName = this.customCssName;

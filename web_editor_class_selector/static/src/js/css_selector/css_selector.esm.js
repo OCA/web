@@ -1,27 +1,32 @@
-import {Component, useState} from "@odoo/owl";
+import {Component, proxy, signal, t, useProps} from "@odoo/owl";
+import {
+    useDropdownAutoVisibility,
+    useToolbarDropdownFocus,
+} from "@html_editor/toolbar_dropdown_hook";
 import {Dropdown} from "@web/core/dropdown/dropdown";
 import {DropdownItem} from "@web/core/dropdown/dropdown_item";
 import {toolbarButtonProps} from "@html_editor/main/toolbar/toolbar";
+import {useDropdownState} from "@web/core/dropdown/dropdown_hooks";
 
 export class CssSelector extends Component {
     static template = "web_editor_class_selector.CssSelector";
-    static props = {
+    props = useProps({
         ...toolbarButtonProps,
-        // These props are passed by the Toolbar component.
-        // We override them to be optional because the Toolbar might pass
-        // undefined values (e.g., if a button has no description).
-        title: {type: [String, Function], optional: true},
-        getSelection: {type: Function, optional: true},
-        isDisabled: {type: [Function, Boolean], optional: true},
-        getItems: Function,
-        getDisplay: Function,
-        onSelected: Function,
-    };
+        getItems: t.function(),
+        getDisplay: t.function(),
+        onSelected: t.function(),
+    });
     static components = {Dropdown, DropdownItem};
+
+    cssSelector = signal.ref();
 
     setup() {
         this.items = this.props.getItems();
-        this.state = useState(this.props.getDisplay());
+        this.state = proxy(this.props.getDisplay());
+        this.menuRef = signal.ref();
+        this.dropdown = useDropdownState();
+        useDropdownAutoVisibility(this.env.overlayState, this.menuRef);
+        useToolbarDropdownFocus(this.dropdown, this.cssSelector);
     }
 
     onSelected(item) {
