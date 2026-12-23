@@ -169,6 +169,9 @@ Contributors
 - Phuc Tran Thanh <phuc@trobz.com>
 - Sylvain LE GAL <https://twitter.com/legalsylvain>
 - Jurgis Pralgauskis <jurgis@versada.eu>
+- `Komit <https://komit-consulting.com>`__:
+
+  - Vang Nguyen Phu
 
 Other credits
 -------------
