@@ -17,8 +17,8 @@ class IrHttp(models.AbstractModel):
         )
         result.update(
             {
-                "manifest_theme_color": icp.get_param("pwa.manifest.theme_color"),
-                "manifest_short_name": icp.get_param("pwa.manifest.short_name", "Odoo"),
+                "manifest_theme_color": icp.get_str("pwa.manifest.theme_color"),
+                "manifest_short_name": icp.get_str("pwa.manifest.short_name", "Odoo"),
                 "manifest_apple_touch_icon": pwa_icon_attachment.url
                 if pwa_icon_attachment
                 else "/web/static/img/odoo-icon-ios.png",

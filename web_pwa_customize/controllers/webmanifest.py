@@ -54,13 +54,13 @@ class WebManifest(WebManifest):
         icp = request.env["ir.config_parameter"].sudo()
 
         # Override with custom values
-        manifest["short_name"] = icp.get_param(
+        manifest["short_name"] = icp.get_str(
             "pwa.manifest.short_name", manifest.get("short_name", "Odoo")
         )
-        manifest["background_color"] = icp.get_param(
+        manifest["background_color"] = icp.get_str(
             "pwa.manifest.background_color", "#714B67"
         )
-        manifest["theme_color"] = icp.get_param("pwa.manifest.theme_color", "#714B67")
+        manifest["theme_color"] = icp.get_str("pwa.manifest.theme_color", "#714B67")
 
         # Handle custom icons
         pwa_icon = request.env["ir.attachment"].sudo()._get_pwa_icon()
