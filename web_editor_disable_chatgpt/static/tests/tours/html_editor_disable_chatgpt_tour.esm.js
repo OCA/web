@@ -2,6 +2,7 @@
 
 import {registry} from "@web/core/registry";
 import {scroll} from "@web/../tests/utils";
+import {stepUtils} from "@web_tour/tour_service/tour_utils";
 
 registry.category("web_tour.tours").add("html_editor_disable_chatgpt_tour", {
     url: "/odoo/res.partner/3",
@@ -69,10 +70,6 @@ registry.category("web_tour.tours").add("html_editor_disable_chatgpt_tour", {
                 }
             },
         },
-        {
-            content: "Discard changes",
-            trigger: ".o_form_button_cancel",
-            run: "click",
-        },
+        ...stepUtils.discardForm(),
     ],
 });
