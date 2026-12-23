@@ -1,2 +1,3 @@
 - Zina Rasoamanana \<<zina.rasoamanana@acsone.eu>\>
 - Samir Guesmi \<<samir.guesmi@acsone.eu>\>
+- Dhiren Narola \<<hello@dhirennarola.com>\>
