@@ -21,3 +21,16 @@ class TestResUsers(BaseCommon):
         record.action_id = False
         record.is_redirect_home = True
         self.assertTrue(record.is_redirect_home)
+
+    def test_apps_menu_order_self_access(self):
+        record = new_test_user(self.env, login="apporder@mail.com")
+        self.assertFalse(record.apps_menu_order)
+        order = {
+            "desktop": ["base.menu_administration", "base.menu_management"],
+            "mobile": [],
+        }
+        record.with_user(record).write({"apps_menu_order": order})
+        saved_order = record.with_user(record).read(["apps_menu_order"])[0][
+            "apps_menu_order"
+        ]
+        self.assertEqual(saved_order, order)

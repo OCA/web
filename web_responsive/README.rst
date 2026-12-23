@@ -1,7 +1,3 @@
-.. image:: https://odoo-community.org/readme-banner-image
-   :target: https://odoo-community.org/get-involved?utm_source=readme
-   :alt: Odoo Community Association
-
 ==============
 Web Responsive
 ==============
@@ -17,7 +13,7 @@ Web Responsive
 .. |badge1| image:: https://img.shields.io/badge/maturity-Production%2FStable-green.png
     :target: https://odoo-community.org/page/development-status
     :alt: Production/Stable
-.. |badge2| image:: https://img.shields.io/badge/license-LGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/licence-LGPL--3-blue.png
     :target: http://www.gnu.org/licenses/lgpl-3.0-standalone.html
     :alt: License: LGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fweb-lightgray.png?logo=github
@@ -46,32 +42,37 @@ This module adds responsiveness to web backend.
 
   |image1|
 
-- Quick menu search inside the app menu
+- Users can personalize their app icon order using drag-and-drop, with
+  distinct saved layouts for desktops and mobile devices.
 
   |image2|
 
-- Sticky header & footer in list view
+- Quick menu search inside the app menu
 
   |image3|
 
-- Sticky statusbar in form view
+- Sticky header & footer in list view
 
   |image4|
 
-- Bigger checkboxes in list view
+- Sticky statusbar in form view
 
   |image5|
+
+- Bigger checkboxes in list view
+
+  |image6|
 
 **Features for mobile**: \* View type picker dropdown displays
 comfortably
 
 - Control panel buttons use icons to save space.
 
-  |image6|
+  |image7|
 
 - Followers and send button is displayed on mobile. Avatar is hidden.
 
-  |image7|
+  |image8|
 
 - Big inputs on form in edit mode
 
@@ -86,36 +87,37 @@ comfortably
   be more intuitive or accessible by fingers of one hand. F.x. Alt + S
   for Save
 
-  |image8|
+  |image9|
 
 - Autofocus on search menu box when opening the app menu
 
-  |image9|
+  |image10|
 
 - When the chatter is on the side part, the document viewer fills that
   part for side-by-side reading instead of full screen. You can still
   put it on full width preview clicking on the new maximize button.
 
-  |image10|
+  |image11|
 
 - When the user chooses to send a public message the color of the
   composer is different from the one when the message is an internal
   log.
 
-  |image11|
+  |image12|
 
 .. |image| image:: https://raw.githubusercontent.com/OCA/web/18.0/web_responsive/static/img/redirecthome.gif
 .. |image1| image:: https://raw.githubusercontent.com/OCA/web/18.0/web_responsive/static/img/appmenu.gif
-.. |image2| image:: https://raw.githubusercontent.com/OCA/web/18.0/web_responsive/static/img/appsearch.gif
-.. |image3| image:: https://raw.githubusercontent.com/OCA/web/18.0/web_responsive/static/img/listview.gif
-.. |image4| image:: https://raw.githubusercontent.com/OCA/web/18.0/web_responsive/static/img/formview.gif
-.. |image5| image:: https://raw.githubusercontent.com/OCA/web/18.0/web_responsive/static/img/listview.gif
-.. |image6| image:: https://raw.githubusercontent.com/OCA/web/18.0/web_responsive/static/img/form_buttons.gif
-.. |image7| image:: https://raw.githubusercontent.com/OCA/web/18.0/web_responsive/static/img/chatter.png
-.. |image8| image:: https://raw.githubusercontent.com/OCA/web/18.0/web_responsive/static/img/shortcuts.gif
-.. |image9| image:: https://raw.githubusercontent.com/OCA/web/18.0/web_responsive/static/img/appsearch.gif
-.. |image10| image:: https://raw.githubusercontent.com/OCA/web/18.0/web_responsive/static/img/document_viewer.gif
-.. |image11| image:: https://raw.githubusercontent.com/OCA/web/18.0/web_responsive/static/img/chatter-colors.png
+.. |image2| image:: https://raw.githubusercontent.com/OCA/web/18.0/web_responsive/static/img/drag-drop.gif
+.. |image3| image:: https://raw.githubusercontent.com/OCA/web/18.0/web_responsive/static/img/appsearch.gif
+.. |image4| image:: https://raw.githubusercontent.com/OCA/web/18.0/web_responsive/static/img/listview.gif
+.. |image5| image:: https://raw.githubusercontent.com/OCA/web/18.0/web_responsive/static/img/formview.gif
+.. |image6| image:: https://raw.githubusercontent.com/OCA/web/18.0/web_responsive/static/img/listview.gif
+.. |image7| image:: https://raw.githubusercontent.com/OCA/web/18.0/web_responsive/static/img/form_buttons.gif
+.. |image8| image:: https://raw.githubusercontent.com/OCA/web/18.0/web_responsive/static/img/chatter.png
+.. |image9| image:: https://raw.githubusercontent.com/OCA/web/18.0/web_responsive/static/img/shortcuts.gif
+.. |image10| image:: https://raw.githubusercontent.com/OCA/web/18.0/web_responsive/static/img/appsearch.gif
+.. |image11| image:: https://raw.githubusercontent.com/OCA/web/18.0/web_responsive/static/img/document_viewer.gif
+.. |image12| image:: https://raw.githubusercontent.com/OCA/web/18.0/web_responsive/static/img/chatter-colors.png
 
 **Table of contents**
 
@@ -187,6 +189,10 @@ Contributors
 - Angel Patel <patelangel1414@gmail.com>
 
 - Mohamed Alkobrosli <malkobrosly@kencove.com>
+
+- `CIT-Services <https://cit-services.eu/>`__:
+
+  - Linto Antony <l.antony@cit-services.eu>
 
 Maintainers
 -----------

@@ -24,6 +24,11 @@ class ResUsers(models.Model):
         default="milk",
         required=True,
     )
+    apps_menu_order = fields.Json(
+        string="Apps Icon Order",
+        copy=False,
+        help="The apps menu order saved separately for desktop and mobile layouts.",
+    )
     is_redirect_home = fields.Boolean(
         string="Redirect to Home",
         help="Redirect to dashboard after signing in",
@@ -31,6 +36,14 @@ class ResUsers(models.Model):
         store=True,
         readonly=False,
     )
+
+    @property
+    def SELF_READABLE_FIELDS(self):
+        return super().SELF_READABLE_FIELDS + ["apps_menu_order"]
+
+    @property
+    def SELF_WRITEABLE_FIELDS(self):
+        return super().SELF_WRITEABLE_FIELDS + ["apps_menu_order"]
 
     @api.depends("action_id")
     def _compute_redirect_home(self):
