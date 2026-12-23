@@ -1,10 +1,9 @@
 # Copyright 2019 Alexandre Díaz <dev@redneboa.es>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
-import base64
 import re
 from colorsys import hls_to_rgb, rgb_to_hls
 
-from odoo import api, fields, models, tools
+from odoo import api, fields, models
 from odoo.http import request
 
 from odoo.addons.base.models.assetsbundle import CompileError, ScssStylesheetAsset
@@ -198,7 +197,7 @@ class ResCompany(models.Model):
             active_company_id = int(
                 request.httprequest.cookies.get("cids", "").split("-")[0]
             )
-        except Exception:
+        except (ValueError, AttributeError, RuntimeError):
             active_company_id = False
         return (
             self.env.user.company_ids.filtered(lambda c: c.id == active_company_id)
@@ -212,7 +211,7 @@ class ResCompany(models.Model):
         return self._compile_theme_color(self.color_navbar_bg)
 
     @api.model
-    @tools.ormcache("color")
+    @api.ormcache("color")
     def _compile_theme_color(self, color):
         scss_asset = ScssStylesheetAsset(
             "web_company_color.company_color_assets", url=URL_BASE
@@ -272,12 +271,11 @@ class ResCompany(models.Model):
                 "web_company_color.company_color_assets", url=custom_url
             )
             compiled_CSS = SCSS_asset.compile(record._scss_generate_content())
-            datas = base64.b64encode(compiled_CSS.encode("utf-8"))
             custom_attachment = IrAttachmentObj.sudo().search(
                 [("url", "=", custom_url), ("company_id", "=", record.id)]
             )
             values = {
-                "datas": datas,
+                "raw": compiled_CSS.encode("utf-8"),
                 "url": custom_url,
                 "name": custom_url,
                 "company_id": record.id,
@@ -288,4 +286,4 @@ class ResCompany(models.Model):
                 custom_attachment.sudo().write(values)
             else:
                 IrAttachmentObj.sudo().create(values)
-        self.env.registry.clear_cache()
+        self.env.transaction.invalidate_ormcache()
