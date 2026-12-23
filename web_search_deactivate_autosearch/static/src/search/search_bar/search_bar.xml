@@ -7,21 +7,22 @@
         owl="1"
     >
         <xpath expr="//SearchBarMenu" position="after">
-            <div
-                class="form-check d-flex align-items-center ms-2"
-                style="margin-top:auto;margin-bottom:auto;"
-            >
-                <input
-                    id="autosearch_input"
-                    class="form-check-input"
-                    type="checkbox"
-                    t-on-change="this.toggleAutoSearch"
-                    t-att-checked="this.autosearch"
-                />
-                <label
-                    for="autosearch_input"
-                    class="form-check-label fw-bold ms-2"
-                >Auto search</label>
+            <!-- The search bar removes the left padding of its direct children,
+                 so .form-check needs a wrapper to keep room for the checkbox. -->
+            <div class="d-flex align-items-center ms-2">
+                <div class="form-check m-0">
+                    <input
+                        id="autosearch_input"
+                        class="form-check-input"
+                        type="checkbox"
+                        t-on-change="this.toggleAutoSearch"
+                        t-att-checked="this.autosearch"
+                    />
+                    <label
+                        for="autosearch_input"
+                        class="form-check-label fw-bold"
+                    >Auto search</label>
+                </div>
             </div>
         </xpath>
     </t>
