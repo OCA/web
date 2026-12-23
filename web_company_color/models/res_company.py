@@ -20,6 +20,10 @@ class ResCompany(models.Model):
     def _get_scss_template(self):
         return """
         .o_main_navbar {
+          /* Odoo 20 colours the navbar entries, also the systray ones, with these */
+          --NavBar-entry-backgroundColor: #{%(color_navbar_bg)s};
+          --NavBar-entry-backgroundColor--hover: #{%(color_navbar_bg_hover)s};
+          --NavBar-entry-backgroundColor--focus: #{%(color_navbar_bg_hover)s};
           background: %(color_navbar_bg)s !important;
           background-color: %(color_navbar_bg)s !important;
           border-bottom: 1px solid %(color_navbar_border_bottom)s !important;
