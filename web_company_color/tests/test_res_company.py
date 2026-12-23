@@ -35,7 +35,7 @@ class TestResCompany(common.TransactionCase):
         )
 
     def test_unlink_removes_scss_attachment(self):
-        if "stock.warehouse" in self.env:
+        if "stock.warehouse" in self.env:  # pragma: no cover
             self.skipTest("Companies with a warehouse can't be deleted")
         company = self.env["res.company"].create({"name": "Unlink SCSS Company"})
         url = company.scss_get_url()
