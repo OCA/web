@@ -30,6 +30,7 @@
                         <a
                             t-attf-class="search-item__link"
                             t-att-href="menu.path"
+                            t-on-click.prevent="() => this._selectMenu(menu)"
                             t-att-data-menu-id="menu.id"
                             t-att-data-action-id="menu.actionID"
                             t-on-click="(ev) => this._onSearchItemClick(ev, menu)"
@@ -65,6 +66,7 @@
                         <a
                             t-attf-class="search-item__link"
                             t-att-href="menu.path"
+                            t-on-click.prevent="() => this._selectMenu(menu)"
                             t-att-data-menu-id="menu.id"
                             t-att-data-action-id="menu.actionID"
                             t-on-click="(ev) => this._onSearchItemClick(ev, menu)"

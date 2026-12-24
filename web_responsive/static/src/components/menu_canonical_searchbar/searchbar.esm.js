@@ -139,6 +139,9 @@ export class AppsMenuCanonicalSearchBar extends Component {
         state.rootItems = fuzzyLookup(query, this.rootMenuItems, searchField);
         state.subItems = fuzzyLookup(query, this.subMenuItems, searchField);
     }
+    async _selectMenu(menu) {
+        await this.menuService.selectMenu(menu.id);
+    }
 
     _onKeyDown(ev) {
         const code = ev.code;
