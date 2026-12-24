@@ -104,8 +104,13 @@
                 t-att-class="isCurrent ? 'alert-primary fw-bold' : 'btn btn-light border-0'"
                 t-att-title="'Switch to ' + company.name"
                 t-on-click="() => this.logIntoCompany(company.id)"
+                t-att-style="'background-color: ' + company.menu_background_color"
             >
-        <span class="company_label" t-esc="company.name" />
+        <span
+                    class="company_label"
+                    t-esc="company.name"
+                    t-att-style="'color: ' + company.menu_font_color"
+                />
     </div>
 
   </DropdownItem>

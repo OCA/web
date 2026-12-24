@@ -19,6 +19,9 @@
             "/web_responsive_company/static/src/xml/web_responsive_company.xml",
         ],
     },
+    "data": [
+        "views/view_res_company.xml",
+    ],
     "demo": [
         "demo/res_groups.xml",
         "demo/res_company.xml",
