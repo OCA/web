@@ -41,22 +41,20 @@ It is usefull only if you have an Odoo Instance, with a lot of companies.
 .. contents::
    :local:
 
-Installation
-============
+Configuration
+=============
 
-If the OCA module ``res_company_code`` (OCA module present in the
-multi-company repository) is installed, the search will be done
-also on the company codes.
+Optionally, you can set an alternative background and font color
+on your company.
 
-Ref : https://github.com/OCA/multi-company/tree/16.0/res_company_code
-
+.. figure:: https://raw.githubusercontent.com/OCA/web/16.0/web_responsive_company/static/description/res_company_form.png
 
 Usage
 =====
 
 * Click on the current company name
 
-* The list of the companies are now displayed with the logo and the code (if defined), and there are ordered by complete name. (code and name)
+* The list of the companies are now displayed with the logo.
 
 .. figure:: https://raw.githubusercontent.com/OCA/web/16.0/web_responsive_company/static/description/company_menu.png
 
@@ -64,13 +62,17 @@ Usage
 
 .. figure:: https://raw.githubusercontent.com/OCA/web/16.0/web_responsive_company/static/description/company_menu_fuzzy_search.png
 
+* If colors are configured :
+
+.. figure:: https://raw.githubusercontent.com/OCA/web/16.0/web_responsive_company/static/description/company_menu_with_color.png
+
 Other features :
 - a new access key is available on 'Y' to display company menu.
 - navigate with keyboard 'Arrow down', 'Arrow up' and 'Tab'
 - toggle company off/on with 'Space' and log in with 'Enter'
 - escape fullscreen with 'Escape'
 - selected companies have a check mark
-- logged in company has a green check mark and a green border 
+- logged in company has a green check mark and a green border
 
 Known issues / Roadmap
 ======================

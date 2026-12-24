@@ -1,0 +1,44 @@
+<?xml version="1.0" ?>
+<!--
+    Copyright 2026-Today: Sylvain LE GAL - GRAP (http://www.grap.coop)
+    License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
+-->
+<odoo>
+    <record id="view_company_form" model="ir.ui.view">
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form" />
+        <field name="arch" type="xml">
+            <field name="website" position="after">
+                <field name="menu_background_color" widget="color" />
+                <field name="menu_font_color" widget="color" />
+            </field>
+        </field>
+    </record>
+
+    <record id="view_company_tree" model="ir.ui.view">
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_tree" />
+        <field name="arch" type="xml">
+            <field name="name" position="before">
+                <!-- Note:
+                colors fields are readonly because edit those fields
+                in tree view generate UX error.
+                (reorder companies)
+                -->
+                <field
+                    name="menu_background_color"
+                    widget="color"
+                    optional="hide"
+                    readonly="1"
+                />
+                <field
+                    name="menu_font_color"
+                    widget="color"
+                    optional="hide"
+                    readonly="1"
+                />
+            </field>
+        </field>
+    </record>
+
+</odoo>

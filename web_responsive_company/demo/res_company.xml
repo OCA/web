@@ -18,6 +18,8 @@
 
     <record id="company_grap" model="res.company">
         <field name="name">GRAP</field>
+        <field name="menu_background_color">#CCF</field>
+        <field name="menu_font_color">#000</field>
         <field name="user_ids" eval="[(4, ref('base.user_admin'))]" />
         <field
             name="logo"
