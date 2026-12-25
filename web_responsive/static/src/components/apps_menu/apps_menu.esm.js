@@ -1,4 +1,4 @@
-/* global document, location, window */
+/* global document */
 
 /* Copyright 2018 Tecnativa - Jairo Llopis
  * Copyright 2021 ITerra - Sergey Shebanin
@@ -14,6 +14,7 @@ import {NavBar} from "@web/webclient/navbar/navbar";
 import {WebClient} from "@web/webclient/webclient";
 import {browser} from "@web/core/browser/browser";
 import {patch} from "@web/core/utils/patch";
+import {pick} from "@web/core/utils/objects";
 import {router} from "@web/core/browser/router";
 import {session} from "@web/session";
 import {useHotkey} from "@web/core/hotkeys/hotkey_hook";
@@ -51,12 +52,19 @@ export class AppsMenu extends Component {
         this.state = useState({open: false});
         this.theme = session.apps_menu.theme || "milk";
         this.menuService = useService("menu");
-        browser.localStorage.setItem("redirect_menuId", "");
+        this.actionService = useService("action");
+        // URLs of the running action and of the home menu that hides it
+        this.actionUrl = null;
+        this.homeUrl = null;
         if (user.context.is_redirect_to_home) {
-            this.router = router;
-            const menuId = Number(this.router.current.menu_id || 0);
+            const menuId = Number(router.current.menu_id || 0);
             this.state = useState({open: menuId === 0});
         }
+        // Restore the URL before the action service updates the history, so that
+        // the browser's back button returns to the action the user comes from.
+        useBus(this.env.bus, "CLEAR-UNCOMMITTED-CHANGES", () =>
+            this._restoreActionUrl()
+        );
         useBus(this.env.bus, "ACTION_MANAGER:UI-UPDATED", () => {
             this.setOpenState(false);
         });
@@ -65,7 +73,48 @@ export class AppsMenu extends Component {
 
     setOpenState(open_state) {
         this.state.open = open_state;
+        if (open_state) {
+            this._setHomeUrl();
+        } else {
+            this._restoreActionUrl();
+        }
         this.env.bus.trigger("APPS_MENU:STATE_CHANGED", open_state);
+    }
+
+    /**
+     * Expose the home URL while the menu is open, so that refreshing the page
+     * displays the home menu instead of reloading the action behind it.
+     * The router state is left untouched: that action is still running.
+     */
+    _setHomeUrl() {
+        if (
+            !user.context.is_redirect_to_home ||
+            !this.actionService.currentController ||
+            this.actionUrl
+        ) {
+            return;
+        }
+        this.actionUrl = browser.location.href;
+        this._replaceUrl(
+            browser.location.origin +
+                router.stateToUrl(pick(router.current, "debug", "lang"))
+        );
+        this.homeUrl = browser.location.href;
+    }
+
+    _restoreActionUrl() {
+        // The URL differs from the home one if the user navigated meanwhile, e.g.
+        // with the browser's back button: it must not be overridden in that case.
+        if (this.actionUrl && browser.location.href === this.homeUrl) {
+            this._replaceUrl(this.actionUrl);
+        }
+        this.actionUrl = null;
+        this.homeUrl = null;
+    }
+
+    _replaceUrl(url) {
+        // Keep the history state, the router needs it to navigate back and forward
+        browser.history.replaceState(browser.history.state, "", url);
     }
 
     /**
@@ -132,29 +181,10 @@ export class AppsMenu extends Component {
     }
 
     onMenuClick() {
-        if (!user.context.is_redirect_to_home) {
-            this.setOpenState(!this.state.open);
-        } else {
-            const redirect_menuId =
-                browser.localStorage.getItem("redirect_menuId") || "";
-            if (!redirect_menuId) {
-                this.setOpenState(true);
-            } else {
-                this.setOpenState(!this.state.open);
-            }
-            const {href, hash} = location;
-            const menuId = this.router.current.menu_id;
-            if (menuId && menuId !== redirect_menuId) {
-                browser.localStorage.setItem(
-                    "redirect_menuId",
-                    this.router.current.menu_id
-                );
-            }
-
-            if (href.includes(hash)) {
-                window.history.replaceState(null, "", href.replace(hash, ""));
-            }
-        }
+        // Without any action behind it, closing the home menu shows a blank page
+        const keepOpen =
+            user.context.is_redirect_to_home && !this.actionService.currentController;
+        this.setOpenState(keepOpen || !this.state.open);
     }
 }
 
