@@ -6,6 +6,7 @@ import {
     mountView,
 } from "@web/../tests/web_test_helpers";
 import {expect, test} from "@odoo/hoot";
+import {browser} from "@web/core/browser/browser";
 
 class Partner extends models.Model {
     name = fields.Char();
@@ -53,9 +54,10 @@ test("Button in the control panel when the chatter is beside the form", async ()
         resId: 1,
     });
     expect(".o_control_panel_navigation .o_web_toggle_chatter_btn").toBeVisible();
-    expect(".o_web_toggle_chatter_btn").toHaveClass("active");
+    expect(".o_web_toggle_chatter_btn").not.toHaveClass("active");
+    expect(".o_web_toggle_chatter_btn").toHaveAttribute("aria-pressed", "false");
     expect(".o_web_toggle_chatter_btn").toHaveAttribute("title", "Hide chatter");
-    expect(".o_web_toggle_chatter_btn .oi").toHaveAttribute("data-icon", "forum");
+    expect(".o_web_toggle_chatter_btn .oi").toHaveAttribute("data-icon", "close");
 });
 
 test("The button hides and shows the chatter", async () => {
@@ -69,10 +71,27 @@ test("The button hides and shows the chatter", async () => {
 
     await contains(".o_web_toggle_chatter_btn").click();
     expect(".o-mail-Form-chatter").not.toBeVisible();
-    expect(".o_web_toggle_chatter_btn").not.toHaveClass("active");
+    expect(".o_web_toggle_chatter_btn").toHaveClass("active");
+    expect(".o_web_toggle_chatter_btn").toHaveAttribute("aria-pressed", "true");
     expect(".o_web_toggle_chatter_btn").toHaveAttribute("title", "Show chatter");
+    expect(".o_web_toggle_chatter_btn .oi").toHaveAttribute("data-icon", "forum");
+    expect(browser.localStorage.getItem("web_toggle_chatter.hidden")).toBe("true");
 
     await contains(".o_web_toggle_chatter_btn").click();
     expect(".o-mail-Form-chatter").toBeVisible();
+    expect(".o_web_toggle_chatter_btn").not.toHaveClass("active");
+    expect(browser.localStorage.getItem("web_toggle_chatter.hidden")).toBe("false");
+});
+
+test("The chatter stays hidden when a form view is opened again", async () => {
+    browser.localStorage.setItem("web_toggle_chatter.hidden", "true");
+    await mountView({
+        resModel: "partner",
+        type: "form",
+        arch: formArch(asideChatter),
+        resId: 1,
+    });
+    expect(".o-mail-Form-chatter").not.toBeVisible();
+    expect(".o_web_toggle_chatter_btn").toBeVisible();
     expect(".o_web_toggle_chatter_btn").toHaveClass("active");
 });

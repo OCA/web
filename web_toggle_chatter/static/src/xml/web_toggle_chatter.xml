@@ -19,14 +19,17 @@
             <t t-set-slot="web-toggle-chatter">
                 <button
                     class="btn btn-secondary o_web_toggle_chatter_btn"
-                    t-att-class="{active: !this.chatterToggle.hidden}"
+                    t-att-class="{active: this.chatterToggle.hidden}"
                     type="button"
                     t-att-title="this.chatterToggleTitle"
                     t-att-aria-label="this.chatterToggleTitle"
-                    t-att-aria-pressed="this.chatterToggle.hidden ? 'false' : 'true'"
+                    t-att-aria-pressed="this.chatterToggle.hidden ? 'true' : 'false'"
                     t-on-click="() => this.onToggleChatter()"
                 >
-                    <i class="oi" data-icon="forum" />
+                    <i
+                        class="oi"
+                        t-att-data-icon="this.chatterToggle.hidden ? 'forum' : 'close'"
+                    />
                 </button>
             </t>
         </xpath>
