@@ -1,0 +1,13 @@
+// The button only makes sense for a chatter beside the form: below XXL, or
+// with an attachment preview, the chatter goes under the form.
+.o_web_toggle_chatter_btn {
+    display: none;
+}
+
+.o_web_toggle_chatter:has(.o-mail-Form-chatter.o-aside) .o_web_toggle_chatter_btn {
+    display: inline-block;
+}
+
+.o_web_toggle_chatter_hidden .o-mail-Form-chatter.o-aside {
+    display: none !important;
+}
