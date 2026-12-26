@@ -1,0 +1,36 @@
+/*
+-    Copyright 2025 Camptocamp SA (https://www.camptocamp.com).
+-    License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+*/
+
+/*
+    Odoo 20 no longer has the "o_field_product_label_section_and_note_cell"
+    class. The line description is now the "account_label_text" widget
+    (invoices) or "sol_label_text" widget (sales orders), and the text of
+    sections and notes is a plain text field. All of them sit in the list of
+    the section and note one2many.
+*/
+.o_section_and_note_list_view .o_data_cell {
+    .o_field_account_label_text,
+    .o_field_sol_label_text,
+    .o_field_text {
+        /* Read mode: grow naturally up to 10em, then scroll. */
+        &:not(:has(textarea)) {
+            max-height: 10em;
+            overflow-y: auto;
+        }
+
+        /* Edit mode: make the textarea itself the scrollable area. */
+        textarea {
+            max-height: 10em !important;
+            resize: none;
+            overflow-y: auto;
+        }
+
+        /* Print the full description without clipping or scrollbars. */
+        @include media-only(print) {
+            max-height: none;
+            overflow-y: visible;
+        }
+    }
+}
