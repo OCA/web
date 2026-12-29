@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    Copyright 2019 Alexandre Díaz
+    License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
+-->
+<odoo>
+    <!-- Workarround to use custom assets bundle
+        This specific 't-call-assets' xmlid will be handled in a 'special' way
+        The priority keeps the theme color when another module replaces it
+    -->
+    <template
+        id="webclient_bootstrap"
+        name="web_company_color assets"
+        inherit_id="web.webclient_bootstrap"
+        priority="99"
+    >
+        <xpath expr="//t[@t-set='head']">
+            <t t-call-assets="web_company_color.company_color_assets" />
+        </xpath>
+        <!-- Keep the original tag when the company has no color -->
+        <xpath expr="//meta[@name='theme-color']" position="replace">
+            <t
+                t-set="company_theme_color"
+                t-value="request.env['res.company']._get_web_company_color_active_company()._get_theme_color()"
+            />
+            <t t-if="not company_theme_color">$0</t>
+            <t t-else="">
+                <meta name="theme-color" t-att-content="company_theme_color" />
+            </t>
+        </xpath>
+    </template>
+</odoo>
