@@ -1,6 +1,6 @@
+import {_t} from "@web/core/l10n/translation";
 import {markup} from "@odoo/owl";
 import {registry} from "@web/core/registry";
-import {_t} from "@web/core/l10n/translation";
 
 const NOTIFICATION_TYPES = ["warning", "danger", "success", "info"];
 
@@ -54,7 +54,10 @@ export const webNotificationService = {
         }
 
         bus_service.subscribe("web_notify", (payload) => {
-            displayWebNotification(payload);
+            const filters = registry.category("web_notify_filters").getAll();
+            if (filters.every((filter) => filter(payload))) {
+                displayWebNotification(payload);
+            }
         });
         bus_service.start();
     },

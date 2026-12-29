@@ -15,7 +15,8 @@
         "web.assets_backend": [
             "web_notify/static/src/js/services/*.js",
             "web_notify/static/src/scss/web_notify.scss",
-        ]
+        ],
+        "web.assets_unit_tests": ["web_notify/static/tests/**/*.test.js"],
     },
     "demo": ["views/res_users_demo.xml"],
     "installable": True,
