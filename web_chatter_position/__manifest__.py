@@ -1,12 +1,14 @@
 # Copyright 2022 Hynsys Technologies
 # Copyright 2024 Alitec Pte Ltd
 # Copyright 2026 ForgeFlow S.L. (https://www.forgeflow.com)
+# Copyright 2026 Camptocamp SA (https://www.camptocamp.com)
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
 {
     "name": "Chatter Position",
-    "summary": "Add an option to change the chatter position",
-    "version": "20.0.1.0.0",
+    "summary": "Configurable chatter position with draggable splitter"
+    " and PDF preview toggle",
+    "version": "20.0.2.0.0",
     "author": "Hynsys Technologies, Camptocamp, Alitec Pte Ltd,"
     " Odoo Community Association (OCA)",
     "maintainers": ["trisdoan"],
