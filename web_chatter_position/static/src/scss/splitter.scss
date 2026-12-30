@@ -1,0 +1,639 @@
+//
+// Copyright 2026 Camptocamp SA (https://www.camptocamp.com).
+// License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+//
+// Mise en page web_chatter_position — reprise du layout stable "optimized" de
+// web_form_fullwidth_chatter pour le mode auto.
+//
+// Le chatter (.o-mail-Form-chatter) et le preview PDF (.o_attachment_preview)
+// sont des ENFANTS DIRECTS de .o_form_renderer (siblings de .o_form_sheet_bg).
+//
+// LES 3 MODES :
+//
+//   auto   -> plein ecran, DYNAMIQUE (le layout "optimized").
+//              - SANS apercu PDF : .o_form_sheet_bg (GAUCHE) | splitter vertical
+//                | .o-mail-Form-chatter (DROITE), en FLEX row.
+//              - AVEC apercu PDF : CSS GRID. colonne 1 = sheet (haut) + chatter
+//                (bas, empiles, scroll interne) ; colonne 2 = splitter ;
+//                colonne 3 = preview PDF (fixe, pleine hauteur).
+//              Repli en colonne unique native (form, chatter, preview empiles,
+//              splitter masque) sous le breakpoint responsive.
+//
+//   bottom -> TOUJOURS le layout "en bas" : form pleine largeur en haut, puis
+//              chatter | splitter horizontal | preview cote a cote en dessous.
+//
+//   sided  -> natif Odoo o-aside : on ne touche RIEN (le compiler ne neutralise
+//              pas le chatter, aucune regle SCSS ici). Le chatter reste visible.
+
+$o_wcp-handle-width: 8px;
+$o_wcp-auto-default-ratio: 0.65;
+$o_wcp-bottom-default-ratio: 0.5;
+
+// Breakpoint de repli du mode auto. En dessous, le split a deux colonnes etrangle
+// le form : on revient a la colonne unique native.
+$o_wcp-auto-min-width: 1200px;
+
+// ============================================================================
+// Plein largeur partage (auto + bottom). sided garde la largeur native.
+// ============================================================================
+
+body.o_wcp_auto,
+body.o_wcp_bottom,
+body.o_wcp_sided {
+    .o_form_view .o_form_renderer,
+    .o_form_view .o_form_sheet_bg,
+    .o_form_view .o_form_sheet {
+        max-width: none !important;
+    }
+}
+
+// ============================================================================
+// MODE AUTO = layout "optimized".
+// ============================================================================
+
+body.o_wcp_auto {
+    .o_action_manager .o_content .o_form_renderer,
+    .o_action_manager .o_content .o_form_sheet_bg,
+    .o_content .o_form_sheet {
+        max-width: none !important;
+    }
+
+    // Le renderer : une rangee flex pleine hauteur. On garde la hauteur native ;
+    // les colonnes scrollent en interne, pas la page.
+    .o_action_manager .o_content .o_form_renderer {
+        --o_wcp_auto_ratio: #{$o_wcp-auto-default-ratio};
+        --o_wcp_auto_handle: #{$o_wcp-handle-width};
+        --o_wcp_auto_left_width: calc(
+            var(--o_wcp_auto_form_ratio, #{$o_wcp-auto-default-ratio}) *
+                100% - var(--o_wcp_auto_handle) / 2
+        );
+        --o_wcp_auto_right_width: calc(
+            (1 - var(--o_wcp_auto_form_ratio, #{$o_wcp-auto-default-ratio})) *
+                100% - var(--o_wcp_auto_handle) / 2
+        );
+
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: stretch;
+        overflow: hidden;
+
+        // COLONNE GAUCHE = le form sheet. Scroll interne, pleine hauteur.
+        > .o_form_sheet_bg {
+            order: 1;
+            flex: 0 0 var(--o_wcp_auto_left_width);
+            width: var(--o_wcp_auto_left_width);
+            max-width: var(--o_wcp_auto_left_width);
+            height: 100%;
+            overflow: auto;
+        }
+
+        // La poignee de splitter, pleine hauteur, entre les deux colonnes.
+        > .o_wcp_splitter.o_wcp_vertical {
+            order: 2;
+            flex: 0 0 var(--o_wcp_auto_handle);
+            width: var(--o_wcp_auto_handle);
+            align-self: stretch;
+            cursor: col-resize;
+            background: transparent;
+            position: relative;
+            z-index: 10;
+
+            &::before {
+                content: "";
+                position: absolute;
+                inset: 0 auto 0 50%;
+                transform: translateX(-50%);
+                width: 2px;
+                background: var(--border-color, #dee2e6);
+                transition:
+                    width 0.15s ease,
+                    background 0.15s ease;
+            }
+
+            &:hover::before {
+                width: 4px;
+                background: var(--primary, #714b67);
+            }
+        }
+    }
+
+    // --- Sans preview : sheet (gauche) | splitter | chatter (droite) --------
+    .o_action_manager .o_content .o_form_renderer:not(:has(> .o_attachment_preview)) {
+        > .o-mail-Form-chatter {
+            order: 3;
+            flex: 0 0 var(--o_wcp_auto_right_width);
+            width: var(--o_wcp_auto_right_width);
+            max-width: var(--o_wcp_auto_right_width);
+            height: 100%;
+            overflow: auto;
+            margin-top: 0 !important;
+
+            &.o-aside {
+                flex: 0 0 var(--o_wcp_auto_right_width);
+                width: var(--o_wcp_auto_right_width);
+                max-width: var(--o_wcp_auto_right_width);
+            }
+
+            .o-mail-Chatter {
+                max-width: none !important;
+                width: 100%;
+            }
+        }
+    }
+
+    // --- Avec un preview PDF ------------------------------------------------
+    // CSS grid : viewport pleine hauteur, deux colonnes qui scrollent.
+    //   colonne 1 (rangees 1+2) = sheet (haut) puis chatter (bas), une seule
+    //                             zone de scroll interne, pleine hauteur ;
+    //   colonne 2 (rangees 1-2) = la poignee de splitter ;
+    //   colonne 3 (rangees 1-2) = le preview PDF, fixe, pleine hauteur.
+    .o_action_manager .o_content .o_form_renderer:has(> .o_attachment_preview) {
+        display: grid !important;
+        flex-wrap: nowrap !important;
+        grid-template-columns:
+            var(--o_wcp_auto_left_width)
+            var(--o_wcp_auto_handle)
+            var(--o_wcp_auto_right_width);
+        grid-template-rows: auto 1fr;
+        height: 100%;
+        overflow: hidden;
+
+        > .o_form_sheet_bg {
+            grid-column: 1;
+            grid-row: 1;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-height: 0;
+            overflow: auto;
+        }
+
+        > .o-mail-Form-chatter {
+            grid-column: 1;
+            grid-row: 2;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-height: 0;
+            overflow: auto;
+            margin-top: 0 !important;
+
+            &.o-aside {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+
+            .o-mail-Chatter {
+                max-width: none !important;
+                width: 100%;
+            }
+        }
+
+        > .o_wcp_splitter.o_wcp_vertical {
+            grid-column: 2;
+            grid-row: 1 / -1;
+        }
+
+        > .o_attachment_preview {
+            grid-column: 3;
+            grid-row: 1 / -1;
+            width: 100% !important;
+            max-width: 100% !important;
+            height: 100%;
+            min-height: 0;
+            overflow: hidden;
+        }
+    }
+
+    // Le viewer PDF doit remplir la hauteur de .o_attachment_preview. Le wrapper
+    // interne (.o-mail-Attachment) et son iframe n'heritent pas de la hauteur :
+    // sans ca, le PDF se reduit a un mince bandeau.
+    .o_action_manager .o_content .o_form_renderer > .o_attachment_preview {
+        display: flex !important;
+        flex-direction: column;
+
+        > .o-mail-Attachment {
+            flex: 1 1 auto !important;
+            min-height: 0 !important;
+            display: flex !important;
+            flex-direction: column;
+        }
+
+        .o-mail-Attachment iframe,
+        .o-mail-Attachment .o-mail-AttachmentViewer,
+        .o-mail-Attachment canvas {
+            flex: 1 1 auto !important;
+            min-height: 0 !important;
+            width: 100% !important;
+        }
+    }
+}
+
+// --- Repli responsive du mode auto -------------------------------------------
+// Sous le seuil, le split a deux colonnes etrangle le form. On revient au layout
+// natif en colonne unique (form, chatter, preview empiles) avec le scroll
+// vertical natif. Le splitter est masque ; son ratio est conserve.
+@media (max-width: #{$o_wcp-auto-min-width - 1px}) {
+    body.o_wcp_auto {
+        .o_action_manager .o_content .o_form_renderer,
+        .o_action_manager .o_content .o_form_renderer:has(> .o_attachment_preview) {
+            display: block !important;
+            grid-template-columns: none !important;
+            grid-template-rows: none !important;
+            overflow: auto !important;
+        }
+
+        .o_action_manager .o_content .o_form_renderer > .o_form_sheet_bg,
+        .o_action_manager .o_content .o_form_renderer > .o-mail-Form-chatter {
+            grid-column: auto !important;
+            grid-row: auto !important;
+            flex: none !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            height: auto !important;
+            max-height: none !important;
+            overflow: visible !important;
+        }
+
+        // Le preview a besoin d'une hauteur DEFINIE pour que l'iframe la
+        // remplisse ; height:auto l'ecrase en mince bandeau.
+        .o_action_manager .o_content .o_form_renderer > .o_attachment_preview {
+            grid-column: auto !important;
+            grid-row: auto !important;
+            flex: none !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            height: 85vh !important;
+            min-height: 85vh !important;
+            max-height: none !important;
+            overflow: hidden !important;
+        }
+
+        .o_action_manager .o_content .o_form_renderer > .o_wcp_splitter.o_wcp_vertical {
+            display: none !important;
+        }
+    }
+}
+
+// ============================================================================
+// MODE SIDED ("A droite") = meme disposition que AUTO, mais STRICT.
+//   - SANS apercu : form (GAUCHE) | splitter vertical | chatter (DROITE).
+//   - AVEC apercu : colonne GAUCHE = [form en haut / chatter en dessous] |
+//                   splitter vertical | apercu PDF (DROITE), en CSS grid.
+// Difference avec auto : AUCUN repli responsive (pas de media query). Le layout
+// reste identique quelle que soit la largeur (scroll horizontal si trop etroit).
+// ============================================================================
+
+body.o_wcp_sided {
+    .o_action_manager .o_content .o_form_renderer,
+    .o_action_manager .o_content .o_form_sheet_bg,
+    .o_content .o_form_sheet {
+        max-width: none !important;
+    }
+
+    .o_action_manager .o_content .o_form_renderer {
+        --o_wcp_auto_ratio: #{$o_wcp-auto-default-ratio};
+        --o_wcp_auto_handle: #{$o_wcp-handle-width};
+        --o_wcp_auto_left_width: calc(
+            var(--o_wcp_auto_form_ratio, #{$o_wcp-auto-default-ratio}) *
+                100% - var(--o_wcp_auto_handle) / 2
+        );
+        --o_wcp_auto_right_width: calc(
+            (1 - var(--o_wcp_auto_form_ratio, #{$o_wcp-auto-default-ratio})) *
+                100% - var(--o_wcp_auto_handle) / 2
+        );
+
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: stretch;
+        overflow: hidden;
+
+        > .o_form_sheet_bg {
+            order: 1;
+            flex: 0 0 var(--o_wcp_auto_left_width);
+            width: var(--o_wcp_auto_left_width);
+            max-width: var(--o_wcp_auto_left_width);
+            height: 100%;
+            overflow: auto;
+        }
+
+        > .o_wcp_splitter.o_wcp_vertical {
+            order: 2;
+            flex: 0 0 var(--o_wcp_auto_handle);
+            width: var(--o_wcp_auto_handle);
+            align-self: stretch;
+            cursor: col-resize;
+            background: transparent;
+            position: relative;
+            z-index: 10;
+
+            &::before {
+                content: "";
+                position: absolute;
+                inset: 0 auto 0 50%;
+                transform: translateX(-50%);
+                width: 2px;
+                background: var(--border-color, #dee2e6);
+                transition:
+                    width 0.15s ease,
+                    background 0.15s ease;
+            }
+
+            &:hover::before {
+                width: 4px;
+                background: var(--primary, #714b67);
+            }
+        }
+    }
+
+    // --- Sans preview : sheet (gauche) | splitter | chatter (droite) --------
+    .o_action_manager .o_content .o_form_renderer:not(:has(> .o_attachment_preview)) {
+        > .o-mail-Form-chatter {
+            order: 3;
+            flex: 0 0 var(--o_wcp_auto_right_width);
+            width: var(--o_wcp_auto_right_width);
+            max-width: var(--o_wcp_auto_right_width);
+            height: 100%;
+            overflow: auto;
+            margin-top: 0 !important;
+
+            &.o-aside {
+                flex: 0 0 var(--o_wcp_auto_right_width);
+                width: var(--o_wcp_auto_right_width);
+                max-width: var(--o_wcp_auto_right_width);
+            }
+
+            .o-mail-Chatter {
+                max-width: none !important;
+                width: 100%;
+            }
+        }
+    }
+
+    // --- Avec un preview PDF : grid (sheet+chatter gauche | splitter | PDF) --
+    .o_action_manager .o_content .o_form_renderer:has(> .o_attachment_preview) {
+        display: grid !important;
+        flex-wrap: nowrap !important;
+        grid-template-columns:
+            var(--o_wcp_auto_left_width)
+            var(--o_wcp_auto_handle)
+            var(--o_wcp_auto_right_width);
+        grid-template-rows: auto 1fr;
+        height: 100%;
+        overflow: hidden;
+
+        > .o_form_sheet_bg {
+            grid-column: 1;
+            grid-row: 1;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-height: 0;
+            overflow: auto;
+        }
+
+        > .o-mail-Form-chatter {
+            grid-column: 1;
+            grid-row: 2;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-height: 0;
+            overflow: auto;
+            margin-top: 0 !important;
+
+            &.o-aside {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+
+            .o-mail-Chatter {
+                max-width: none !important;
+                width: 100%;
+            }
+        }
+
+        > .o_wcp_splitter.o_wcp_vertical {
+            grid-column: 2;
+            grid-row: 1 / -1;
+        }
+
+        > .o_attachment_preview {
+            grid-column: 3;
+            grid-row: 1 / -1;
+            width: 100% !important;
+            max-width: 100% !important;
+            height: 100%;
+            min-height: 0;
+            overflow: hidden;
+        }
+    }
+
+    // Le viewer PDF doit remplir la hauteur de .o_attachment_preview.
+    .o_action_manager .o_content .o_form_renderer > .o_attachment_preview {
+        display: flex !important;
+        flex-direction: column;
+
+        > .o-mail-Attachment {
+            flex: 1 1 auto !important;
+            min-height: 0 !important;
+            display: flex !important;
+            flex-direction: column;
+        }
+
+        .o-mail-Attachment iframe,
+        .o-mail-Attachment .o-mail-AttachmentViewer,
+        .o-mail-Attachment canvas {
+            flex: 1 1 auto !important;
+            min-height: 0 !important;
+            width: 100% !important;
+        }
+    }
+}
+
+// ============================================================================
+// MODE BOTTOM : toujours le layout "en bas" (code stable, ne pas casser).
+// ============================================================================
+
+body.o_wcp_bottom {
+    .o_form_view .o_form_renderer {
+        display: flex !important;
+        flex-direction: row;
+        flex-wrap: wrap !important;
+        align-content: flex-start;
+        align-items: stretch;
+
+        > .o_form_sheet_bg {
+            order: 1;
+            flex: 0 0 100% !important;
+            max-width: 100% !important;
+            width: 100% !important;
+        }
+
+        > .o-mail-Form-chatter {
+            order: 2;
+            flex: 0 0 100%;
+            max-width: 100%;
+            width: 100%;
+            margin-top: 0 !important;
+
+            &.o-aside {
+                flex: 0 0 100%;
+                max-width: 100%;
+                width: 100%;
+            }
+        }
+    }
+
+    // Avec un PDF preview : chatter | splitter | preview sur la rangee basse.
+    .o_form_view .o_form_renderer:has(> .o_attachment_preview) {
+        --o_wcp_bottom_handle: #{$o_wcp-handle-width};
+        --o_wcp_bottom_chatter_width: calc(
+            var(--o_wcp_bottom_chatter_ratio, #{$o_wcp-bottom-default-ratio}) *
+                100% - var(--o_wcp_bottom_handle) / 2
+        );
+        --o_wcp_bottom_preview_width: calc(
+            (1 - var(--o_wcp_bottom_chatter_ratio, #{$o_wcp-bottom-default-ratio})) *
+                100% - var(--o_wcp_bottom_handle) / 2
+        );
+
+        > .o-mail-Form-chatter {
+            order: 2;
+            flex: 0 0 var(--o_wcp_bottom_chatter_width);
+            max-width: var(--o_wcp_bottom_chatter_width);
+            width: var(--o_wcp_bottom_chatter_width);
+            min-width: 0;
+            overflow: hidden;
+
+            .o-mail-Chatter {
+                max-width: none !important;
+                width: 100%;
+            }
+        }
+
+        > .o_wcp_splitter.o_wcp_horizontal {
+            order: 3;
+            flex: 0 0 var(--o_wcp_bottom_handle);
+            width: var(--o_wcp_bottom_handle);
+            min-width: var(--o_wcp_bottom_handle);
+            align-self: stretch;
+            cursor: col-resize;
+            position: relative;
+            background: transparent;
+            z-index: 10;
+
+            &::before {
+                content: "";
+                position: absolute;
+                inset: 0 auto 0 50%;
+                transform: translateX(-50%);
+                width: 2px;
+                background: var(--border-color, #dee2e6);
+                transition:
+                    width 0.15s ease,
+                    background 0.15s ease;
+            }
+
+            &:hover::before {
+                width: 4px;
+                background: var(--primary, #714b67);
+            }
+        }
+
+        > .o_attachment_preview {
+            order: 4;
+            flex: 0 0 var(--o_wcp_bottom_preview_width);
+            max-width: var(--o_wcp_bottom_preview_width);
+            width: var(--o_wcp_bottom_preview_width);
+            min-width: 0;
+            height: auto;
+            min-height: 70vh;
+        }
+    }
+
+    // L'utilisateur a masque le preview : le chatter prend toute la rangee basse.
+    &.o_wcp_hide_preview {
+        .o_form_view .o_form_renderer > .o_attachment_preview,
+        .o_form_view .o_form_renderer > .o_wcp_splitter.o_wcp_horizontal {
+            display: none !important;
+        }
+        .o_form_view .o_form_renderer > .o-mail-Form-chatter {
+            flex-basis: 100% !important;
+            max-width: 100% !important;
+            width: 100% !important;
+        }
+    }
+}
+
+// --- Repli responsive du mode bottom -----------------------------------------
+// Spec : si la fenetre est trop petite, l'apercu PDF disparait et le chatter
+// prend toute la rangee basse (pleine largeur). Le splitter horizontal est
+// masque. Meme breakpoint que le repli du mode auto.
+@media (max-width: #{$o_wcp-auto-min-width - 1px}) {
+    body.o_wcp_bottom {
+        .o_form_view .o_form_renderer:has(> .o_attachment_preview) {
+            > .o_attachment_preview,
+            > .o_wcp_splitter.o_wcp_horizontal {
+                display: none !important;
+            }
+
+            > .o-mail-Form-chatter {
+                flex: 0 0 100% !important;
+                max-width: 100% !important;
+                width: 100% !important;
+            }
+        }
+    }
+}
+
+// ============================================================================
+// Etats de redimensionnement (commun).
+// ============================================================================
+
+body.o_wcp_resizing {
+    user-select: none !important;
+
+    &.o_wcp_resize_col {
+        cursor: col-resize !important;
+    }
+
+    iframe {
+        pointer-events: none !important;
+    }
+}
+
+// ============================================================================
+// Reset dialog : les vues form dans un dialog (ex. Preferences) doivent garder
+// leur layout natif. Nos regles peuvent les atteindre via .o_content imbrique :
+// on les neutralise explicitement dans .modal / .o_dialog / overlay.
+// ============================================================================
+
+body.o_wcp_auto .o-overlay-container .o_form_renderer,
+body.o_wcp_auto .modal .o_form_renderer,
+body.o_wcp_auto .o_dialog .o_form_renderer,
+body.o_wcp_bottom .o-overlay-container .o_form_renderer,
+body.o_wcp_bottom .modal .o_form_renderer,
+body.o_wcp_bottom .o_dialog .o_form_renderer,
+body.o_wcp_sided .o-overlay-container .o_form_renderer,
+body.o_wcp_sided .modal .o_form_renderer,
+body.o_wcp_sided .o_dialog .o_form_renderer {
+    display: block !important;
+    grid-template-columns: none !important;
+    grid-template-rows: none !important;
+    overflow: visible !important;
+
+    > .o_form_sheet_bg,
+    > .o-mail-Form-chatter,
+    > .o_attachment_preview {
+        grid-column: auto !important;
+        grid-row: auto !important;
+        flex: initial !important;
+        width: auto !important;
+        max-width: none !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+    }
+
+    > .o_wcp_splitter {
+        display: none !important;
+    }
+}

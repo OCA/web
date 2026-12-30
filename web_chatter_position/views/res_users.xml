@@ -6,6 +6,10 @@
         <field name="arch" type="xml">
             <field name="signature" position="before">
                 <field name="chatter_position" widget="radio" />
+                <field
+                    name="chatter_hide_attachment_preview"
+                    invisible="chatter_position != 'bottom'"
+                />
             </field>
         </field>
     </record>

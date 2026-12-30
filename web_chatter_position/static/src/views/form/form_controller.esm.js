@@ -1,46 +1,47 @@
 /*
     Copyright 2026 ForgeFlow S.L. (https://www.forgeflow.com).
+    Copyright 2026 Camptocamp SA (https://www.camptocamp.com).
     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
 */
-import {onMounted, onPatched, proxy, useListener} from "@odoo/owl";
+
+// Odoo 20 — pilote la pose des splitters selon le mode courant.
+//
+// Les deux splitters operent sur .o_form_renderer (le chatter et le preview y
+// sont des enfants directs, siblings de .o_form_sheet_bg).
+//
+//   auto   -> splitter VERTICAL (colonne gauche | colonne droite). Le repli en
+//             colonne unique sous le breakpoint responsive est PUREMENT CSS
+//             (media query dans splitter.scss) : le handle reste pose mais le
+//             SCSS le masque. On installe donc le splitter a toutes les largeurs.
+//   bottom -> splitter HORIZONTAL (chatter | PDF), gere par le splitter via
+//             MutationObserver (le preview PDF est monte async).
+//   sided  -> splitter VERTICAL (comme auto), mais STRICT : aucun repli
+//             responsive (le SCSS n'a pas de media query pour sided).
+
+import {onMounted, onPatched, onWillUnmount} from "@odoo/owl";
 import {FormController} from "@web/views/form/form_controller";
 import {SIZES} from "@web/core/ui/ui_utils";
-import {browser} from "@web/core/browser/browser";
 import {patch} from "@web/core/utils/patch";
+import {user} from "@web/core/user";
+import {wcpSetupSplitter} from "@web_chatter_position/js/splitter.esm";
+
+/** Ordre de bascule du bouton de position du chatter. */
+const WCP_CYCLE = ["auto", "bottom", "sided"];
 
 patch(FormController.prototype, {
     setup() {
         super.setup(...arguments);
-        this.chatterPositionState = proxy({
-            currentPosition: odoo.web_chatter_position || "auto",
-        });
+        this._wcpSplitterTeardown = null;
 
         onMounted(() => {
-            this.moveChatter();
+            this._wcpApplyLayout();
         });
-
-        useListener(browser, "resize", () => {
-            if (this.chatterPositionState.currentPosition === "bottom") {
-                const rootEl = this.rootRef();
-                const formSheetBg = rootEl?.querySelector(".o_form_sheet_bg");
-                if (formSheetBg) {
-                    this._moveChatter(formSheetBg);
-                    rootEl.style.overflowX = "hidden";
-                    rootEl.style.overflowY = "auto";
-                }
-            }
-        });
-
         onPatched(() => {
-            this.moveChatter();
+            this._wcpApplyLayout();
         });
-    },
-
-    onClickChangePosition() {
-        const newPosition =
-            this.chatterPositionState.currentPosition === "bottom" ? "sided" : "bottom";
-        this.chatterPositionState.currentPosition = newPosition;
-        this.moveChatter();
+        onWillUnmount(() => {
+            this._wcpTeardownSplitter();
+        });
     },
 
     get isChatterToggleVisible() {
@@ -57,68 +58,65 @@ patch(FormController.prototype, {
         return Boolean(xmlDoc.querySelector("chatter"));
     },
 
-    moveChatter() {
-        if (
-            this.ui.size < SIZES.XXL ||
-            this.chatterPositionState.currentPosition === "auto"
-        ) {
-            return;
-        }
-        const rootEl = this.rootRef();
-        if (!rootEl) {
-            return;
-        }
-        const formSheetBg = rootEl.querySelector(".o_form_sheet_bg");
-        if (!formSheetBg) return;
-        const formRenderer = formSheetBg.parentElement;
-        if (!formRenderer) return;
+    /** Bascule la preference de position du chatter et recharge la page. */
+    async onClickChangePosition() {
+        const current = odoo.web_chatter_position || "auto";
+        const idx = WCP_CYCLE.indexOf(current);
+        const next = WCP_CYCLE[(idx + 1 + WCP_CYCLE.length) % WCP_CYCLE.length];
+        await this.orm.write("res.users", [user.userId], {
+            chatter_position: next,
+        });
+        window.location.reload();
+    },
 
-        if (this.chatterPositionState.currentPosition === "bottom") {
-            this._moveChatter(formSheetBg);
-        } else if (this.chatterPositionState.currentPosition === "sided") {
-            this._moveChatter(formRenderer);
+    /** Resout l'element .o_form_renderer depuis la racine de la vue compilee. */
+    _wcpRendererEl() {
+        // RootRef est un signal ref en v20 : l'appeler comme une fonction.
+        let root = null;
+        try {
+            const ref = this.rootRef;
+            if (typeof ref === "function") {
+                root = ref();
+            } else if (ref && ref.el) {
+                root = ref.el;
+            }
+        } catch {
+            root = null;
+        }
+        if (!root) {
+            return null;
+        }
+        return root.classList.contains("o_form_renderer")
+            ? root
+            : root.querySelector(".o_form_renderer");
+    },
+
+    _wcpApplyLayout() {
+        const renderer = this._wcpRendererEl();
+        if (!renderer) {
+            return;
+        }
+
+        const position = odoo.web_chatter_position || "auto";
+
+        if (position === "auto" || position === "bottom" || position === "sided") {
+            // (Re)installer le splitter si pas deja pose. wcpSetupSplitter est
+            // idempotent (il verifie la presence du handle avant d'inserer).
+            // sided utilise le meme splitter vertical qu'auto (layout identique,
+            // juste STRICT cote SCSS, sans repli responsive).
+            if (!this._wcpSplitterTeardown) {
+                const resModel = this.model?.root?.resModel || "";
+                this._wcpSplitterTeardown = wcpSetupSplitter(renderer, resModel);
+            }
+        } else {
+            this._wcpTeardownSplitter();
         }
     },
 
-    _moveChatter(target) {
-        const rootEl = this.rootRef();
-        if (!target || !rootEl) {
-            return;
-        }
-        const currentChatter = rootEl.querySelector(".o-mail-Form-chatter");
-        if (!currentChatter) {
-            return;
-        }
-        target.appendChild(currentChatter);
-
-        if (this.chatterPositionState.currentPosition === "bottom") {
-            currentChatter.classList.remove("o-aside", "w-print-100");
-            currentChatter.classList.add(
-                "o-isInFormSheetBg",
-                "mt-4",
-                "mt-md-0",
-                "w-auto"
-            );
-            const formSheetBg = rootEl.querySelector(".o_form_sheet_bg");
-            if (formSheetBg) {
-                formSheetBg.classList.add("o_fullwidth");
-            }
-            rootEl.style.overflowX = "hidden";
-            rootEl.style.overflowY = "auto";
-        } else {
-            currentChatter.classList.remove(
-                "o-isInFormSheetBg",
-                "mt-4",
-                "mt-md-0",
-                "w-auto"
-            );
-            currentChatter.classList.add("o-aside", "w-print-100");
-            const formSheetBg = rootEl.querySelector(".o_form_sheet_bg");
-            if (formSheetBg) {
-                formSheetBg.classList.remove("o_fullwidth");
-            }
-            rootEl.style.overflowX = "";
-            rootEl.style.overflowY = "";
+    _wcpTeardownSplitter() {
+        if (this._wcpSplitterTeardown) {
+            this._wcpSplitterTeardown();
+            this._wcpSplitterTeardown = null;
         }
     },
 });

@@ -6,6 +6,9 @@
                 odoo.web_chatter_position = "<t
                 t-out="request.env.user.chatter_position"
             />";
+                odoo.web_chatter_hide_attachment_preview = <t
+                t-out="'true' if request.env.user.chatter_hide_attachment_preview else 'false'"
+            />;
             </script>
         </t>
     </template>

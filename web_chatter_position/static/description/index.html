@@ -376,9 +376,23 @@ ul.auto-toc {
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
 <p><a class="reference external image-reference" href="https://odoo-community.org/page/development-status"><img alt="Beta" src="https://img.shields.io/badge/maturity-Beta-yellow.png" /></a> <a class="reference external image-reference" href="http://www.gnu.org/licenses/lgpl-3.0-standalone.html"><img alt="License: LGPL-3" src="https://img.shields.io/badge/license-LGPL--3-blue.png" /></a> <a class="reference external image-reference" href="https://github.com/OCA/web/tree/20.0/web_chatter_position"><img alt="OCA/web" src="https://img.shields.io/badge/github-OCA%2Fweb-lightgray.png?logo=github" /></a> <a class="reference external image-reference" href="https://translation.odoo-community.org/projects/web-20-0/web-20-0-web_chatter_position"><img alt="Translate me on Weblate" src="https://img.shields.io/badge/weblate-Translate%20me-F47D42.png" /></a> <a class="reference external image-reference" href="https://runboat.odoo-community.org/builds?repo=OCA/web&amp;target_branch=20.0"><img alt="Try me on Runboat" src="https://img.shields.io/badge/runboat-Try%20me-875A7B.png" /></a></p>
 <p>Configurable chatter position from the user preferences.</p>
-<p>Supports Both Community &amp; Enterprise Edition.</p>
-<p>Extends the functionality of the web client to get full width in the
-form view sheet.</p>
+<p>Supports both Community &amp; Enterprise Edition.</p>
+<p>The chatter can be displayed in three layouts, each spreading the form
+view over the full width of the window:</p>
+<ul class="simple">
+<li><strong>Automatic</strong>: the form and the chatter sit side by side with a
+draggable splitter. When a PDF attachment preview is shown, the
+chatter moves below the form on the left and the preview takes the
+right column. The layout falls back to a stacked, single-column view
+on narrow screens.</li>
+<li><strong>Bottom</strong>: the form takes the full width on top, with the chatter and
+the PDF preview laid out side by side below it, separated by a
+draggable splitter. The preview can be hidden so the chatter uses the
+whole bottom row.</li>
+<li><strong>Sided</strong>: like Automatic but strict, the layout never collapses to a
+single column regardless of the window width.</li>
+</ul>
+<p>The splitter position is remembered per layout and per model.</p>
 <p><strong>Table of contents</strong></p>
 <div class="contents local topic" id="contents">
 <ul class="simple">
@@ -395,7 +409,13 @@ form view sheet.</p>
 <div class="section" id="usage">
 <h2><a class="toc-backref" href="#toc-entry-1">Usage</a></h2>
 <p>#. There’s a <strong>Chatter Position</strong> option in <strong>User Preferences</strong>, where
-you can choose between <tt class="docutils literal">auto</tt>, <tt class="docutils literal">bottom</tt> and <tt class="docutils literal">sided</tt>.</p>
+you can choose between <tt class="docutils literal">Automatic</tt>, <tt class="docutils literal">Bottom</tt> and <tt class="docutils literal">Sided</tt>. #. When
+<strong>Bottom</strong> is selected, an extra <strong>Hide PDF preview</strong> option lets you
+collapse the attachment preview so the chatter takes the full bottom
+row. #. Drag the splitter between the form and the chatter (or the PDF
+preview) to resize the columns. The position is saved per layout and per
+model. #. A quick toggle button is also available in the form view
+control panel to cycle through the positions.</p>
 </div>
 <div class="section" id="bug-tracker">
 <h2><a class="toc-backref" href="#toc-entry-2">Bug Tracker</a></h2>
@@ -422,6 +442,7 @@ If you spotted it first, help us to smash it by providing a detailed and welcome
 <li>Juan Miguel Sánchez Arce &lt;<a class="reference external" href="mailto:juan.sanchez&#64;camptocamp.com">juan.sanchez&#64;camptocamp.com</a>&gt;</li>
 <li><a class="reference external" href="https://www.camptocamp.com">Camptocamp</a><ul>
 <li>Iván Todorovich &lt;<a class="reference external" href="mailto:ivan.todorovich&#64;camptocamp.com">ivan.todorovich&#64;camptocamp.com</a>&gt;</li>
+<li>Olivier Marie &lt;<a class="reference external" href="mailto:olivier.marie&#64;camptocamp.com">olivier.marie&#64;camptocamp.com</a>&gt;</li>
 </ul>
 </li>
 <li><a class="reference external" href="http://www.alitec.sg">Alitec Pte Ltd</a><ul>
