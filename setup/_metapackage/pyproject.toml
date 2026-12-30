@@ -1,6 +1,6 @@
 [project]
 name = "odoo-addons-oca-web"
-version = "18.0.20261209.0"
+version = "18.0.20261230.0"
 dependencies = [
     "odoo-addon-web_action_conditionable==18.0.*",
     "odoo-addon-web_calendar_slot_duration==18.0.*",
@@ -68,6 +68,7 @@ dependencies = [
     "odoo-addon-web_widget_popover==18.0.*",
     "odoo-addon-web_widget_product_label_section_and_note_full_label==18.0.*",
     "odoo-addon-web_widget_product_label_section_and_note_name_visibility==18.0.*",
+    "odoo-addon-web_widget_remaining_days_exact_date==18.0.*",
     "odoo-addon-web_widget_url_advanced==18.0.*",
     "odoo-addon-web_widget_x2many_2d_matrix==18.0.*",
 ]
