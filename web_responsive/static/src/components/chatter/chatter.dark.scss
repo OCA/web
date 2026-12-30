@@ -1,0 +1,8 @@
+/* License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl). */
+
+// Same clue as in web_responsive.scss for a public message, on a dark background
+.o-mail-Chatter-top:has(.o-mail-Chatter-sendMessage.active) {
+    .o-mail-Composer {
+        background-color: darken($o-brand-primary, 25%);
+    }
+}
