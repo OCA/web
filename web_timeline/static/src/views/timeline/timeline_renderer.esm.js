@@ -17,7 +17,59 @@ import {loadBundle} from "@web/core/assets";
 import {renderToString} from "@web/core/utils/render";
 import {useService} from "@web/core/utils/hooks";
 
-const {DateTime} = luxon;
+const {DateTime, Settings} = luxon;
+
+/**
+ * Build the vis-timeline `format` option so that month and weekday names of the
+ * date axis are in the given locale. Vis relies on its bundled moment.js, whose
+ * locale is independent of the Odoo user language and only ships a few locales.
+ * Patterns, numbers and week numbering are left to the vis defaults.
+ *
+ * @param {String} [locale] BCP 47 locale; the browser one is used if not set
+ * @returns {Object}
+ */
+export function getAxisFormat(locale) {
+    const {minorLabels, majorLabels} = vis.timeline.TimeStep.FORMAT;
+    const intl = {calendar: "gregory", numberingSystem: "latn"};
+    const options = {zone: "utc", outputCalendar: "gregory", numberingSystem: "latn"};
+    try {
+        options.locale = new Intl.DateTimeFormat(locale, intl).resolvedOptions().locale;
+    } catch {
+        // A custom Odoo language code may not be a valid Intl locale
+        options.locale = new Intl.DateTimeFormat([], intl).resolvedOptions().locale;
+    }
+    const format = (date, pattern) => {
+        // Same calendar day as displayed by vis, whatever the timezone is
+        const day = DateTime.fromObject(
+            {year: date.year(), month: date.month() + 1, day: date.date()},
+            options
+        );
+        const localized = pattern.replace(/ddd|MMMM?/g, (token) => {
+            let name = day.toLocaleString(
+                token === "ddd"
+                    ? {weekday: "short"}
+                    : {month: token === "MMM" ? "short" : "long"}
+            );
+            if (token === "MMMM" && pattern.includes("D")) {
+                // Month names can be inflected next to a day ("leden", "1 ledna"),
+                // but some locales (e.g. Japanese) only return a number here
+                const inflected = day.toFormat("MMMM");
+                name = /^\d+$/.test(inflected) ? name : inflected;
+            }
+            return `[${name}]`;
+        });
+        // Moment uses its ISO format if the pattern is empty
+        return pattern && date.format(localized);
+    };
+    return {
+        // Like vis, skip the first day of a month if it doesn't start a week
+        minorLabels: (date, scale) =>
+            scale === "week" && date.date() === 1 && date.weekday() !== 0
+                ? ""
+                : format(date, minorLabels[scale]),
+        majorLabels: (date, scale) => format(date, majorLabels[scale]),
+    };
+}
 
 export class TimelineRenderer extends Component {
     setup() {
@@ -215,6 +267,10 @@ export class TimelineRenderer extends Component {
                 whiteList: this.getXSSWhiteList(),
             },
         };
+        if (!this.options.format) {
+            // Odoo sets the luxon default locale from the user language
+            this.options.format = getAxisFormat(Settings.defaultLocale);
+        }
         this.timeline = new vis.Timeline(this.canvasRef.el, {}, this.options);
         this.timeline.on("click", this.on_timeline_click.bind(this));
         if (!this.options.onUpdate) {
