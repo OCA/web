@@ -10,6 +10,10 @@
 
 // Sticky Header & Footer in List View
 .o_list_view {
+    .o_list_renderer {
+        --ListRenderer-tfoot-bg-color: #{$o-webclient-background-color};
+    }
+
     .o_list_table {
         thead {
             box-shadow: 0 1px 0 0 var(--ListRenderer-thead-border-end-color);
@@ -19,7 +23,7 @@
             position: sticky;
             bottom: 0;
             z-index: 2;
-            background-color: var(--ListRenderer-thead-bg-color);
+            background-color: var(--ListRenderer-tfoot-bg-color);
             box-shadow: 0 -1px 0 -1px var(--ListRenderer-thead-border-end-color);
         }
     }
