@@ -29,64 +29,45 @@ const {DateTime, Settings} = luxon;
  * @returns {Object}
  */
 export function getAxisFormat(locale) {
-    let locales = [];
+    const {minorLabels, majorLabels} = vis.timeline.TimeStep.FORMAT;
+    const intl = {calendar: "gregory", numberingSystem: "latn"};
+    const options = {zone: "utc", outputCalendar: "gregory", numberingSystem: "latn"};
     try {
-        locales = Intl.getCanonicalLocales(locale);
-    } catch (error) {
-        // A custom Odoo language code may not be a valid Intl locale.
-        if (!(error instanceof RangeError)) {
-            throw error;
-        }
+        options.locale = new Intl.DateTimeFormat(locale, intl).resolvedOptions().locale;
+    } catch {
+        // A custom Odoo language code may not be a valid Intl locale
+        options.locale = new Intl.DateTimeFormat([], intl).resolvedOptions().locale;
     }
-    const getFormatter = (options) =>
-        new Intl.DateTimeFormat(locales, {
-            ...options,
-            calendar: "gregory",
-            numberingSystem: "latn",
-            timeZone: "UTC",
-        });
-    const weekdayShort = getFormatter({weekday: "short"});
-    const monthShort = getFormatter({month: "short"});
-    const monthLong = getFormatter({month: "long"});
-    const dayMonthLong = getFormatter({day: "numeric", month: "long"});
-
-    // Many languages inflect the month name next to a day ("leden", "1. ledna")
-    const getMonthWithDay = (day) => {
-        const {value} = dayMonthLong
-            .formatToParts(day)
-            .find((part) => part.type === "month");
-        // Some locales (e.g. Japanese) only return the month number here
-        return /^\d+$/.test(value) ? monthLong.format(day) : value;
-    };
-    const formatDate = (date, pattern) => {
+    const format = (date, pattern) => {
         // Same calendar day as displayed by vis, whatever the timezone is
-        const day = new Date(0);
-        day.setUTCFullYear(date.year(), date.month(), date.date());
-        const hasDay = /\bD\b/.test(pattern);
-        return pattern.replace(/[A-Za-z]+/g, (token) => {
-            switch (token) {
-                case "ddd":
-                    return weekdayShort.format(day);
-                case "MMM":
-                    return monthShort.format(day);
-                case "MMMM":
-                    return hasDay ? getMonthWithDay(day) : monthLong.format(day);
-                default:
-                    return date.format(token);
+        const day = DateTime.fromObject(
+            {year: date.year(), month: date.month() + 1, day: date.date()},
+            options
+        );
+        const localized = pattern.replace(/ddd|MMMM?/g, (token) => {
+            let name = day.toLocaleString(
+                token === "ddd"
+                    ? {weekday: "short"}
+                    : {month: token === "MMM" ? "short" : "long"}
+            );
+            if (token === "MMMM" && pattern.includes("D")) {
+                // Month names can be inflected next to a day ("leden", "1 ledna"),
+                // but some locales (e.g. Japanese) only return a number here
+                const inflected = day.toFormat("MMMM");
+                name = /^\d+$/.test(inflected) ? name : inflected;
             }
+            return `[${name}]`;
         });
+        // Moment uses its ISO format if the pattern is empty
+        return pattern && date.format(localized);
     };
     return {
-        minorLabels: (date, scale) => {
-            // Same rule as vis: no label on the first day of a month if it isn't
-            // the start of a week.
-            if (scale === "week" && date.date() === 1 && date.weekday() !== 0) {
-                return "";
-            }
-            return formatDate(date, vis.timeline.TimeStep.FORMAT.minorLabels[scale]);
-        },
-        majorLabels: (date, scale) =>
-            formatDate(date, vis.timeline.TimeStep.FORMAT.majorLabels[scale]),
+        // Like vis, skip the first day of a month if it doesn't start a week
+        minorLabels: (date, scale) =>
+            scale === "week" && date.date() === 1 && date.weekday() !== 0
+                ? ""
+                : format(date, minorLabels[scale]),
+        majorLabels: (date, scale) => format(date, majorLabels[scale]),
     };
 }
 

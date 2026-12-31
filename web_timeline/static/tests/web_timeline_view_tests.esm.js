@@ -280,13 +280,22 @@ QUnit.module("Views", (hooks) => {
         });
     });
 
-    QUnit.test("Date axis handles a nonstandard Odoo language code", async (assert) => {
-        await withLocales("en-US", "en", () => {
+    QUnit.test("Date axis preserves Japanese month suffix", async (assert) => {
+        await withLocales("ja-JP", "en", () => {
             const date = vis.moment(new Date(2024, 0, 1, 13, 5));
-            const expected = getAxisFormat(undefined).majorLabels(date, "day");
+            const format = getAxisFormat(Settings.defaultLocale);
+            assert.strictEqual(format.minorLabels(date, "month"), "1月");
+            assert.strictEqual(format.majorLabels(date, "second"), "1 1月 13:05");
+        });
+    });
+
+    QUnit.test("Date axis handles a nonstandard Odoo language code", async (assert) => {
+        await withLocales("invalid_locale", "en", () => {
+            const date = vis.moment(new Date(2024, 0, 1, 13, 5));
             assert.strictEqual(
-                getAxisFormat("invalid_locale").majorLabels(date, "day"),
-                expected
+                getAxisFormat(Settings.defaultLocale).majorLabels(date, "day"),
+                getAxisFormat(undefined).majorLabels(date, "day"),
+                "the browser language is used"
             );
         });
     });
