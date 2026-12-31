@@ -17,7 +17,78 @@ import {loadBundle} from "@web/core/assets";
 import {renderToString} from "@web/core/utils/render";
 import {useService} from "@web/core/utils/hooks";
 
-const {DateTime} = luxon;
+const {DateTime, Settings} = luxon;
+
+/**
+ * Build the vis-timeline `format` option so that month and weekday names of the
+ * date axis are in the given locale. Vis relies on its bundled moment.js, whose
+ * locale is independent of the Odoo user language and only ships a few locales.
+ * Patterns, numbers and week numbering are left to the vis defaults.
+ *
+ * @param {String} [locale] BCP 47 locale; the browser one is used if not set
+ * @returns {Object}
+ */
+export function getAxisFormat(locale) {
+    let locales = [];
+    try {
+        locales = Intl.getCanonicalLocales(locale);
+    } catch (error) {
+        // A custom Odoo language code may not be a valid Intl locale.
+        if (!(error instanceof RangeError)) {
+            throw error;
+        }
+    }
+    const getFormatter = (options) =>
+        new Intl.DateTimeFormat(locales, {
+            ...options,
+            calendar: "gregory",
+            numberingSystem: "latn",
+            timeZone: "UTC",
+        });
+    const weekdayShort = getFormatter({weekday: "short"});
+    const monthShort = getFormatter({month: "short"});
+    const monthLong = getFormatter({month: "long"});
+    const dayMonthLong = getFormatter({day: "numeric", month: "long"});
+
+    // Many languages inflect the month name next to a day ("leden", "1. ledna")
+    const getMonthWithDay = (day) => {
+        const {value} = dayMonthLong
+            .formatToParts(day)
+            .find((part) => part.type === "month");
+        // Some locales (e.g. Japanese) only return the month number here
+        return /^\d+$/.test(value) ? monthLong.format(day) : value;
+    };
+    const formatDate = (date, pattern) => {
+        // Same calendar day as displayed by vis, whatever the timezone is
+        const day = new Date(0);
+        day.setUTCFullYear(date.year(), date.month(), date.date());
+        const hasDay = /\bD\b/.test(pattern);
+        return pattern.replace(/[A-Za-z]+/g, (token) => {
+            switch (token) {
+                case "ddd":
+                    return weekdayShort.format(day);
+                case "MMM":
+                    return monthShort.format(day);
+                case "MMMM":
+                    return hasDay ? getMonthWithDay(day) : monthLong.format(day);
+                default:
+                    return date.format(token);
+            }
+        });
+    };
+    return {
+        minorLabels: (date, scale) => {
+            // Same rule as vis: no label on the first day of a month if it isn't
+            // the start of a week.
+            if (scale === "week" && date.date() === 1 && date.weekday() !== 0) {
+                return "";
+            }
+            return formatDate(date, vis.timeline.TimeStep.FORMAT.minorLabels[scale]);
+        },
+        majorLabels: (date, scale) =>
+            formatDate(date, vis.timeline.TimeStep.FORMAT.majorLabels[scale]),
+    };
+}
 
 export class TimelineRenderer extends Component {
     setup() {
@@ -215,6 +286,10 @@ export class TimelineRenderer extends Component {
                 whiteList: this.getXSSWhiteList(),
             },
         };
+        if (!this.options.format) {
+            // Odoo sets the luxon default locale from the user language
+            this.options.format = getAxisFormat(Settings.defaultLocale);
+        }
         this.timeline = new vis.Timeline(this.canvasRef.el, {}, this.options);
         this.timeline.on("click", this.on_timeline_click.bind(this));
         if (!this.options.onUpdate) {
