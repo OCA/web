@@ -74,10 +74,42 @@ export class Refresher extends Component {
     }
 
     /**
+     * The search model evaluates the domain of the active filters once and
+     * caches it, so filters depending on the current date (context_today)
+     * keep the day the view was opened. Drop that cache to evaluate them
+     * again.
+     *
+     * @returns {Boolean} whether the evaluated domain changed
+     * @private
+     */
+    _recomputeSearchDomain() {
+        const {searchModel} = this.props;
+        // A form shows its record whatever the domain is: reloading it from
+        // the search model would go back to the record the view was opened
+        // with and drop its unsaved changes
+        if (
+            this.env.config.viewType === "form" ||
+            !searchModel ||
+            typeof searchModel._reset !== "function"
+        ) {
+            return false;
+        }
+        const previousDomain = JSON.stringify(searchModel.domain);
+        searchModel._reset();
+        return JSON.stringify(searchModel.domain) !== previousDomain;
+    }
+
+    /**
      * @returns {Promise<Boolean>}
      */
     async refresh() {
-        let updated = await this._pagerRefresh();
+        let updated = false;
+        // Reloading through the pager keeps the current page, but also the
+        // domain the records were loaded with: reload from the search model,
+        // as when a filter changes, when that domain is outdated.
+        if (!this._recomputeSearchDomain()) {
+            updated = await this._pagerRefresh();
+        }
         if (!updated) {
             updated = this._searchModelRefresh();
         }
