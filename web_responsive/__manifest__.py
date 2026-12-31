@@ -58,6 +58,9 @@
             "/web_responsive/static/tests/apps_menu_tests.esm.js",
             "/web_responsive/static/tests/apps_menu_search_tests.esm.js",
         ],
+        "web.assets_unit_tests": [
+            "/web_responsive/static/tests/apps_menu_order.test.js",
+        ],
     },
     "sequence": 1,
 }

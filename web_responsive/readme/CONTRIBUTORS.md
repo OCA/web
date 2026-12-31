@@ -23,3 +23,7 @@
 - Angel Patel \<<patelangel1414@gmail.com>\>
 
 - Mohamed Alkobrosli \<<malkobrosly@kencove.com>\>
+
+- [CIT-Services](https://cit-services.eu/):
+  - Linto Antony \<<l.antony@cit-services.eu>\>
+

@@ -37,6 +37,14 @@
     height: -moz-available;
     height: max-content;
 
+    // The shared sortable hook follows the pointer by moving this element.
+    // Remove hover transitions while it is being positioned to keep it under
+    // the pointer instead of easing behind it.
+    &.o_dragged {
+        transition: none !important;
+        transform: none !important;
+    }
+
     &__name {
         display: -webkit-box;
         -webkit-line-clamp: 3;
@@ -72,5 +80,13 @@
         box-shadow: 0 6px 12px -8px transparentize($app-menu-text-color, 0.6);
         background-color: var(--app-menu-hover-background) !important;
         backdrop-filter: blur(2px);
+    }
+}
+
+@media (pointer: coarse) {
+    // Preserve the pointer stream after a long press. Native touch panning
+    // otherwise cancels it before the sortable hook can start the drag.
+    .o-app-menu-item__icon {
+        touch-action: none;
     }
 }
