@@ -1,0 +1,70 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* web_theme_classic
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+"PO-Revision-Date: 2026-12-16 00:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: web_theme_classic
+#. odoo-javascript
+#: code:addons/web_theme_classic/static/src/js/switch_theme.esm.js:0
+#, fuzzy
+msgid "Classic Theme"
+msgstr "Tema clásico"
+
+#. module: web_theme_classic
+#: model:ir.model.fields,field_description:web_theme_classic.field_res_users__persistent_classic_theme
+#, fuzzy
+msgid "Classic Theme Persistent"
+msgstr "Tema clásico persistente"
+
+#. module: web_theme_classic
+#: model:ir.model,name:web_theme_classic.model_ir_http
+#, fuzzy
+msgid "HTTP Routing"
+msgstr "Enrutamento HTTP"
+
+#. module: web_theme_classic
+#: model:ir.model.fields,field_description:web_theme_classic.field_res_users_settings__persistent_classic_theme
+#, fuzzy
+msgid "Persistent Classic Theme"
+msgstr "Tema clásico persistente"
+
+#. module: web_theme_classic
+#: model:ir.model.fields,help:web_theme_classic.field_res_users__persistent_classic_theme
+#, fuzzy
+msgid ""
+"This enables Classic Theme on this user's account across all devices. \n"
+" Disabling it will will alow you to to use the toggle in the user burger menu in the navbar to enable Classic Mode on a specific session/device \n"
+"The toggle is not visible while Persistent Classic Theme is enabled"
+msgstr ""
+"Isto activa o Tema clásico na conta deste usuario en todos os dispositivos. "
+"\n"
+" Desactivalo permitirache usar o botón de alternancia do menú de usuario na "
+"barra de navegación para activar o Modo clásico nunha sesión/dispositivo "
+"concreto \n"
+"O botón de alternancia non está visible mentres o Tema clásico persistente "
+"está activado"
+
+#. module: web_theme_classic
+#: model:ir.model,name:web_theme_classic.model_res_users
+#, fuzzy
+msgid "User"
+msgstr "Usuario"
+
+#. module: web_theme_classic
+#: model:ir.model,name:web_theme_classic.model_res_users_settings
+#, fuzzy
+msgid "User Settings"
+msgstr "Axustes de usuario"

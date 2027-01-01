@@ -1,0 +1,289 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* web_quick_start_screen
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+"PO-Revision-Date: 2026-12-16 00:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: web_quick_start_screen
+#: model_terms:quick.start.screen.action,description:web_quick_start_screen.quick_start_screen_action_contacts
+#, fuzzy
+msgid "<span>Browse <b>contacts</b></span>"
+msgstr "<span>Explorar <b>contactos</b></span>"
+
+#. module: web_quick_start_screen
+#: model_terms:quick.start.screen.action,description:web_quick_start_screen.quick_start_screen_action_config_actions
+#, fuzzy
+msgid "<span>Configure this <b>screen actions</b></span>"
+msgstr "<span>Configurar <b>accións de pantalla</b></span>"
+
+#. module: web_quick_start_screen
+#: model_terms:quick.start.screen.action,description:web_quick_start_screen.quick_start_screen_action_access_rights
+#, fuzzy
+msgid "<span>Explore <b>access rights</b></span>"
+msgstr "<span>Ver <b>dereitos de acceso</b></span>"
+
+#. module: web_quick_start_screen
+#: model:quick.start.screen.action,name:web_quick_start_screen.quick_start_screen_action_access_rights
+#, fuzzy
+msgid "Access rights"
+msgstr "Dereitos de acceso"
+
+#. module: web_quick_start_screen
+#: model:ir.model.fields,field_description:web_quick_start_screen.field_quick_start_screen__action_ids
+#, fuzzy
+msgid "Action"
+msgstr "Acción"
+
+#. module: web_quick_start_screen
+#: model:ir.model.fields,field_description:web_quick_start_screen.field_quick_start_screen_action__action_ref_id
+#, fuzzy
+msgid "Action Ref"
+msgstr "Referencia de acción"
+
+#. module: web_quick_start_screen
+#: model:ir.model,name:web_quick_start_screen.model_quick_start_screen_action
+#, fuzzy
+msgid "Actions to be launched from a quick start screen"
+msgstr "Accións que se lanzarán desde unha pantalla de inicio rápido"
+
+#. module: web_quick_start_screen
+#: model:ir.model.fields,field_description:web_quick_start_screen.field_quick_start_screen_action__active
+#, fuzzy
+msgid "Active"
+msgstr "Activo"
+
+#. module: web_quick_start_screen
+#: model:ir.model.fields,help:web_quick_start_screen.field_quick_start_screen_action__context
+#, fuzzy
+msgid ""
+"Add extra context if needed. You can use `ref('<xml_id>')` and it will "
+"beevaluated. You can also use `datetime` and `context_today` in the same "
+"way`ir.filters` do."
+msgstr ""
+"Engada contexto adicional se é necesario. Pode utilizar `ref('<xml_id>')` e "
+"será avaliado. Tamén pode utilizar `datetime` e `context_today` do mesmo "
+"xeito que se fai en `ir.filters`."
+
+#. module: web_quick_start_screen
+#: model:ir.model.fields,help:web_quick_start_screen.field_quick_start_screen_action__domain
+#, fuzzy
+msgid ""
+"Add extra domain if needed. You can use `ref('<xml_id>')` and it will "
+"beevaluated. You can also use `datetime` and `context_today` in the same "
+"way`ir.filters` do."
+msgstr ""
+"Engada un dominio adicional se é necesario. Pode utilizar `ref('<xml_id>')` "
+"e será avaliado. Tamén pode utilizar `datetime` e `context_today` do mesmo "
+"xeito que se fai en `ir.filters`."
+
+#. module: web_quick_start_screen
+#: model:ir.model.fields,help:web_quick_start_screen.field_quick_start_screen_action__color
+#, fuzzy
+msgid "Choose the icon color"
+msgstr "Escolla a cor da icona"
+
+#. module: web_quick_start_screen
+#: model:ir.model.fields,field_description:web_quick_start_screen.field_quick_start_screen_action__color
+#, fuzzy
+msgid "Color"
+msgstr "Cor"
+
+#. module: web_quick_start_screen
+#: model:quick.start.screen.action,name:web_quick_start_screen.quick_start_screen_action_config_actions
+#, fuzzy
+msgid "Configure screen actions"
+msgstr "Configurar accións de pantalla"
+
+#. module: web_quick_start_screen
+#: model:quick.start.screen.action,name:web_quick_start_screen.quick_start_screen_action_contacts
+#, fuzzy
+msgid "Contacts"
+msgstr "Contactos"
+
+#. module: web_quick_start_screen
+#: model:ir.model.fields,field_description:web_quick_start_screen.field_quick_start_screen_action__context
+#, fuzzy
+msgid "Context"
+msgstr "Contexto"
+
+#. module: web_quick_start_screen
+#: model:ir.model.fields,field_description:web_quick_start_screen.field_quick_start_screen__create_uid
+#: model:ir.model.fields,field_description:web_quick_start_screen.field_quick_start_screen_action__create_uid
+#, fuzzy
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: web_quick_start_screen
+#: model:ir.model.fields,field_description:web_quick_start_screen.field_quick_start_screen__create_date
+#: model:ir.model.fields,field_description:web_quick_start_screen.field_quick_start_screen_action__create_date
+#, fuzzy
+msgid "Created on"
+msgstr "Creado o"
+
+#. module: web_quick_start_screen
+#: model:quick.start.screen,name:web_quick_start_screen.quick_start_screen_demo
+#, fuzzy
+msgid "Demo start screen"
+msgstr "Pantalla de inicio de demostración"
+
+#. module: web_quick_start_screen
+#: model:ir.model.fields,field_description:web_quick_start_screen.field_quick_start_screen_action__description
+#, fuzzy
+msgid "Description"
+msgstr "Descrición"
+
+#. module: web_quick_start_screen
+#: model:ir.model.fields,field_description:web_quick_start_screen.field_quick_start_screen__display_name
+#: model:ir.model.fields,field_description:web_quick_start_screen.field_quick_start_screen_action__display_name
+#, fuzzy
+msgid "Display Name"
+msgstr "Nome para mostrar"
+
+#. module: web_quick_start_screen
+#: model:ir.model.fields,field_description:web_quick_start_screen.field_quick_start_screen_action__domain
+#, fuzzy
+msgid "Domain"
+msgstr "Dominio"
+
+#. module: web_quick_start_screen
+#: model_terms:ir.ui.view,arch_db:web_quick_start_screen.quick_start_screen_list_view
+#, fuzzy
+msgid "Go to the start screen"
+msgstr "Ir á pantalla de inicio"
+
+#. module: web_quick_start_screen
+#: model:ir.model.fields,field_description:web_quick_start_screen.field_quick_start_screen__id
+#: model:ir.model.fields,field_description:web_quick_start_screen.field_quick_start_screen_action__id
+#, fuzzy
+msgid "ID"
+msgstr "ID"
+
+#. module: web_quick_start_screen
+#: model:ir.model.fields,field_description:web_quick_start_screen.field_quick_start_screen_action__icon_name
+#, fuzzy
+msgid "Icon Name"
+msgstr "Nome da icona"
+
+#. module: web_quick_start_screen
+#: model:ir.model.fields,help:web_quick_start_screen.field_quick_start_screen_action__icon_name
+#, fuzzy
+msgid "Just set the Font Awesome icon name. e.g.: fa-truck"
+msgstr "Só ten que establecer o nome da icona de Font Awesome: p.ex.: fa-truck"
+
+#. module: web_quick_start_screen
+#: model:ir.model.fields,field_description:web_quick_start_screen.field_quick_start_screen__write_uid
+#: model:ir.model.fields,field_description:web_quick_start_screen.field_quick_start_screen_action__write_uid
+#, fuzzy
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: web_quick_start_screen
+#: model:ir.model.fields,field_description:web_quick_start_screen.field_quick_start_screen__write_date
+#: model:ir.model.fields,field_description:web_quick_start_screen.field_quick_start_screen_action__write_date
+#, fuzzy
+msgid "Last Updated on"
+msgstr "Última actualización o"
+
+#. module: web_quick_start_screen
+#: model:ir.model.fields,field_description:web_quick_start_screen.field_quick_start_screen__name
+#: model:ir.model.fields,field_description:web_quick_start_screen.field_quick_start_screen_action__name
+#, fuzzy
+msgid "Name"
+msgstr "Nome"
+
+#. module: web_quick_start_screen
+#: model:ir.actions.server,name:web_quick_start_screen.start_screen_action
+#: model:ir.model.fields,field_description:web_quick_start_screen.field_res_users__quick_start_screen_id
+#: model:res.groups,name:web_quick_start_screen.group_quick_start_screen
+#, fuzzy
+msgid "Quick Start Screen"
+msgstr "Pantalla de inicio rápido"
+
+#. module: web_quick_start_screen
+#: model:ir.actions.act_window,name:web_quick_start_screen.quick_start_screen_action_action
+#: model:ir.ui.menu,name:web_quick_start_screen.menu_quick_start_screen_action
+#, fuzzy
+msgid "Quick Start Screen Actions"
+msgstr "Accións da pantalla de inicio rápido"
+
+#. module: web_quick_start_screen
+#: model:ir.actions.act_window,name:web_quick_start_screen.start_screen_action_config
+#: model:ir.ui.menu,name:web_quick_start_screen.menu_quick_start_screen_action_config
+#, fuzzy
+msgid "Quick Start Screens"
+msgstr "Pantallas de inicio rápido"
+
+#. module: web_quick_start_screen
+#: model:ir.model,name:web_quick_start_screen.model_quick_start_screen
+#, fuzzy
+msgid "Quick action selection screen"
+msgstr "Pantalla de selección rápida de accións"
+
+#. module: web_quick_start_screen
+#: model:ir.model.fields,field_description:web_quick_start_screen.field_quick_start_screen_action__sequence
+#, fuzzy
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: web_quick_start_screen
+#. odoo-python
+#: code:addons/web_quick_start_screen/models/quick_start_screen.py:0
+#: model:ir.ui.menu,name:web_quick_start_screen.menu_start
+#: model:ir.ui.menu,name:web_quick_start_screen.menu_start_screen
+#, fuzzy
+msgid "Start"
+msgstr "Iniciar"
+
+#. module: web_quick_start_screen
+#: model:ir.model.fields,field_description:web_quick_start_screen.field_quick_start_screen_action__image
+#, fuzzy
+msgid "Start screen icon"
+msgstr "Icona da pantalla de inicio"
+
+#. module: web_quick_start_screen
+#: model:ir.model,name:web_quick_start_screen.model_res_users
+#, fuzzy
+msgid "User"
+msgstr "Usuario"
+
+#. module: web_quick_start_screen
+#: model:ir.model.fields.selection,name:web_quick_start_screen.selection__quick_start_screen_action__action_ref_id__ir_actions_act_url
+#, fuzzy
+msgid "ir.actions.act_url"
+msgstr "ir.actions.act_url"
+
+#. module: web_quick_start_screen
+#: model:ir.model.fields.selection,name:web_quick_start_screen.selection__quick_start_screen_action__action_ref_id__ir_actions_act_window
+#, fuzzy
+msgid "ir.actions.act_window"
+msgstr "ir.actions.act_window"
+
+#. module: web_quick_start_screen
+#: model:ir.model.fields.selection,name:web_quick_start_screen.selection__quick_start_screen_action__action_ref_id__ir_actions_client
+#, fuzzy
+msgid "ir.actions.client"
+msgstr "ir.actions.client"
+
+#. module: web_quick_start_screen
+#: model:ir.model.fields.selection,name:web_quick_start_screen.selection__quick_start_screen_action__action_ref_id__ir_actions_report
+#, fuzzy
+msgid "ir.actions.report"
+msgstr "ir.actions.report"
+
+#. module: web_quick_start_screen
+#: model:ir.model.fields.selection,name:web_quick_start_screen.selection__quick_start_screen_action__action_ref_id__ir_actions_server
+#, fuzzy
+msgid "ir.actions.server"
+msgstr "ir.actions.server"

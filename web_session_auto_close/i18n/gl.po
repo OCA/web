@@ -1,0 +1,29 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* web_session_auto_close
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+"PO-Revision-Date: 2026-12-16 00:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: web_session_auto_close
+#: model:ir.model,name:web_session_auto_close.model_res_config_settings
+#, fuzzy
+msgid "Config Settings"
+msgstr "Axustes de configuración"
+
+#. module: web_session_auto_close
+#: model:ir.model.fields,field_description:web_session_auto_close.field_res_config_settings__session_auto_close_timeout
+#, fuzzy
+msgid "Session Auto-Close Timeout (seconds)"
+msgstr "Tempo de peche automático da sesión (segundos)"

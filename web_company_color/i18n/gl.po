@@ -1,0 +1,145 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* web_company_color
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+"PO-Revision-Date: 2026-12-16 00:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: web_company_color
+#: model_terms:ir.ui.view,arch_db:web_company_color.view_company_form
+#, fuzzy
+msgid ""
+"<span class=\"fa fa-info fa-2x me-2\"/>\n"
+"                        In order for the changes to take effect, please refresh\n"
+"                        the page."
+msgstr ""
+"<span class=\"fa fa-info fa-2x me-2\"/>\n"
+"                        Para que os cambios produzan efecto, actualice\n"
+"                        a páxina."
+
+#. module: web_company_color
+#: model_terms:ir.ui.view,arch_db:web_company_color.view_company_form
+#, fuzzy
+msgid "Are you sure you want to reset all colors to Odoo defaults?"
+msgstr ""
+"Está seguro de que desexa restablecer todas as cores aos valores "
+"predeterminados de Odoo?"
+
+#. module: web_company_color
+#: model:ir.model.fields,field_description:web_company_color.field_res_company__color_button_bg
+#, fuzzy
+msgid "Button Background Color"
+msgstr "Cor do fondo do botón"
+
+#. module: web_company_color
+#: model:ir.model.fields,field_description:web_company_color.field_res_company__color_button_bg_hover
+#, fuzzy
+msgid "Button Background Color Hover"
+msgstr "Cor de fondo do botón ao pasar o rato"
+
+#. module: web_company_color
+#: model:ir.model.fields,field_description:web_company_color.field_res_company__color_button_text
+#, fuzzy
+msgid "Button Text Color"
+msgstr "Cor do texto do botón"
+
+#. module: web_company_color
+#: model_terms:ir.ui.view,arch_db:web_company_color.view_company_form
+#, fuzzy
+msgid "Colors"
+msgstr "Cores"
+
+#. module: web_company_color
+#: model:ir.model,name:web_company_color.model_res_company
+#, fuzzy
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: web_company_color
+#: model:ir.model.fields,field_description:web_company_color.field_res_company__company_colors
+#, fuzzy
+msgid "Company Colors"
+msgstr "Cores da empresa"
+
+#. module: web_company_color
+#: model_terms:ir.ui.view,arch_db:web_company_color.view_company_form
+#, fuzzy
+msgid "Company Styles"
+msgstr "Estilos da empresa"
+
+#. module: web_company_color
+#: model_terms:ir.ui.view,arch_db:web_company_color.view_company_form
+#, fuzzy
+msgid "Compute colors from logo"
+msgstr "Calcular cores a partir do logotipo"
+
+#. module: web_company_color
+#: model:ir.model.fields,field_description:web_company_color.field_res_company__color_link_text
+#, fuzzy
+msgid "Link Text Color"
+msgstr "Cor do texto da ligazón"
+
+#. module: web_company_color
+#: model:ir.model.fields,field_description:web_company_color.field_res_company__color_link_text_hover
+#, fuzzy
+msgid "Link Text Color Hover"
+msgstr "Cor do texto da ligazón ao pasar o rato"
+
+#. module: web_company_color
+#: model:ir.model.fields,field_description:web_company_color.field_res_company__color_navbar_bg
+#, fuzzy
+msgid "Navbar Background Color"
+msgstr "Cor de fondo da barra de navegación"
+
+#. module: web_company_color
+#: model:ir.model.fields,field_description:web_company_color.field_res_company__color_navbar_bg_hover
+#, fuzzy
+msgid "Navbar Background Color Hover"
+msgstr "Desprazamento da cor de fondo da barra de navegación"
+
+#. module: web_company_color
+#: model:ir.model.fields,field_description:web_company_color.field_res_company__color_navbar_border_bottom
+#, fuzzy
+msgid "Navbar Bottom Border Color"
+msgstr "Cor do bordo inferior da barra de navegación"
+
+#. module: web_company_color
+#: model:ir.model.fields,field_description:web_company_color.field_res_company__color_navbar_text
+#, fuzzy
+msgid "Navbar Text Color"
+msgstr "Cor do texto da barra de navegación"
+
+#. module: web_company_color
+#: model:ir.model,name:web_company_color.model_ir_qweb
+#, fuzzy
+msgid "Qweb"
+msgstr "Qweb"
+
+#. module: web_company_color
+#: model_terms:ir.ui.view,arch_db:web_company_color.view_company_form
+#, fuzzy
+msgid "Reset colors"
+msgstr "Restablecer cores"
+
+#. module: web_company_color
+#: model:ir.model.fields,field_description:web_company_color.field_res_company__scss_modif_timestamp
+#, fuzzy
+msgid "SCSS Modif. Timestamp"
+msgstr "SCSS Modif. Marca de tempo"
+
+#. module: web_company_color
+#: model:ir.model.fields,field_description:web_company_color.field_res_company__color_submenu_text
+#, fuzzy
+msgid "Submenu Text Color"
+msgstr "Cor do texto dos submenús"

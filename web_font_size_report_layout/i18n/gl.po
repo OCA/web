@@ -1,0 +1,112 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* web_font_size_report_layout
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+"PO-Revision-Date: 2026-12-16 00:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: web_font_size_report_layout
+#: model:ir.model.fields.selection,name:web_font_size_report_layout.selection__res_company__report_font_size__10
+#, fuzzy
+msgid "10 pt"
+msgstr "10 pt"
+
+#. module: web_font_size_report_layout
+#: model:ir.model.fields.selection,name:web_font_size_report_layout.selection__res_company__report_font_size__11
+#, fuzzy
+msgid "11 pt"
+msgstr "11 pt"
+
+#. module: web_font_size_report_layout
+#: model:ir.model.fields.selection,name:web_font_size_report_layout.selection__res_company__report_font_size__12
+#, fuzzy
+msgid "12 pt"
+msgstr "12 pt"
+
+#. module: web_font_size_report_layout
+#: model:ir.model.fields.selection,name:web_font_size_report_layout.selection__res_company__report_font_size__13
+#, fuzzy
+msgid "13 pt"
+msgstr "13 pt"
+
+#. module: web_font_size_report_layout
+#: model:ir.model.fields.selection,name:web_font_size_report_layout.selection__res_company__report_font_size__14
+#, fuzzy
+msgid "14 pt"
+msgstr "14 pt"
+
+#. module: web_font_size_report_layout
+#: model:ir.model.fields.selection,name:web_font_size_report_layout.selection__res_company__report_font_size__9
+#, fuzzy
+msgid "9 pt"
+msgstr "9 pt"
+
+#. module: web_font_size_report_layout
+#: model:ir.model.fields,help:web_font_size_report_layout.field_base_document_layout__report_font_size
+#: model:ir.model.fields,help:web_font_size_report_layout.field_res_company__report_font_size
+#, fuzzy
+msgid ""
+"Base font size for PDF content (in points), applied on the external report "
+"layout."
+msgstr ""
+"Tamaño de letra base para o contido PDF (en puntos), aplicado no deseño do "
+"informe externo."
+
+#. module: web_font_size_report_layout
+#: model:ir.model,name:web_font_size_report_layout.model_res_company
+#, fuzzy
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: web_font_size_report_layout
+#: model:ir.model,name:web_font_size_report_layout.model_base_document_layout
+#, fuzzy
+msgid "Company Document Layout"
+msgstr "Deseño de documentos da empresa"
+
+#. module: web_font_size_report_layout
+#: model:ir.model.fields,field_description:web_font_size_report_layout.field_base_document_layout__report_font_size
+#, fuzzy
+msgid "Font size"
+msgstr "Tamaño da fonte"
+
+#. module: web_font_size_report_layout
+#: model:ir.model.fields,field_description:web_font_size_report_layout.field_res_company__report_font_size
+#, fuzzy
+msgid "Report font size"
+msgstr "Tamaño de letra do informe"
+
+#. module: web_font_size_report_layout
+#: model_terms:ir.ui.view,arch_db:web_font_size_report_layout.styles_company_report_global_fontsize
+#, fuzzy
+msgid ""
+"body, .o_report_layout, .page,\n"
+"            .o_report_layout *, .page *,\n"
+"            table, td, th, p, li, span, div  {\n"
+"                font-size:"
+msgstr ""
+"body, .o_report_layout, .page,\n"
+"            .o_report_layout *, .page *,\n"
+"            table, td, th, p, li, span, div {\n"
+"                font-size:"
+
+#. module: web_font_size_report_layout
+#: model_terms:ir.ui.view,arch_db:web_font_size_report_layout.styles_company_report_global_fontsize
+msgid ""
+"pt !important;\n"
+"            }\n"
+"            .o_report_layout h1, .page h1 { font-size: 1.6em !important; }\n"
+"            .o_report_layout h2, .page h2 { font-size: 1.3em !important; }\n"
+"            .o_report_layout h3, .page h3 { font-size: 1.15em !important; }"
+msgstr ""

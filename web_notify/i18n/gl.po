@@ -1,0 +1,138 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* web_notify
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+"PO-Revision-Date: 2026-12-16 00:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: web_notify
+#. odoo-python
+#: code:addons/web_notify/models/res_users.py:0
+#, fuzzy
+msgid "Danger"
+msgstr "Perigo"
+
+#. module: web_notify
+#. odoo-python
+#: code:addons/web_notify/models/res_users.py:0
+#, fuzzy
+msgid "Default"
+msgstr "Predeterminado"
+
+#. module: web_notify
+#. odoo-python
+#: code:addons/web_notify/models/res_users.py:0
+#, fuzzy
+msgid "Information"
+msgstr "Información"
+
+#. module: web_notify
+#: model:ir.model.fields,field_description:web_notify.field_res_users__notify_danger_channel_name
+#, fuzzy
+msgid "Notify Danger Channel Name"
+msgstr "Nome da canle de notificación de perigo"
+
+#. module: web_notify
+#: model:ir.model.fields,field_description:web_notify.field_res_users__notify_default_channel_name
+#, fuzzy
+msgid "Notify Default Channel Name"
+msgstr "Nome da canle de notificación predeterminada"
+
+#. module: web_notify
+#: model:ir.model.fields,field_description:web_notify.field_res_users__notify_info_channel_name
+#, fuzzy
+msgid "Notify Info Channel Name"
+msgstr "Nome da canle de notificación de información"
+
+#. module: web_notify
+#: model:ir.model.fields,field_description:web_notify.field_res_users__notify_success_channel_name
+#, fuzzy
+msgid "Notify Success Channel Name"
+msgstr "Nome da canle de notificación de éxito"
+
+#. module: web_notify
+#: model:ir.model.fields,field_description:web_notify.field_res_users__notify_warning_channel_name
+#, fuzzy
+msgid "Notify Warning Channel Name"
+msgstr "Nome da canle de notificación de advertencia"
+
+#. module: web_notify
+#. odoo-javascript
+#: code:addons/web_notify/static/src/js/services/notification_services.esm.js:0
+#, fuzzy
+msgid "Open"
+msgstr "Aberto"
+
+#. module: web_notify
+#. odoo-python
+#: code:addons/web_notify/models/res_users.py:0
+#, fuzzy
+msgid "Sending a notification to another user is forbidden."
+msgstr "Está prohibido enviar unha notificación a outro usuario."
+
+#. module: web_notify
+#. odoo-python
+#: code:addons/web_notify/models/res_users.py:0
+#, fuzzy
+msgid "Success"
+msgstr "Éxito"
+
+#. module: web_notify
+#: model_terms:ir.ui.view,arch_db:web_notify.view_users_form_simple_modif_inherit
+#, fuzzy
+msgid "Test danger notification"
+msgstr "Notificación de perigo de proba"
+
+#. module: web_notify
+#: model_terms:ir.ui.view,arch_db:web_notify.view_users_form_simple_modif_inherit
+#, fuzzy
+msgid "Test default notification"
+msgstr "Probar notificación predeterminada"
+
+#. module: web_notify
+#: model_terms:ir.ui.view,arch_db:web_notify.view_users_form_simple_modif_inherit
+#, fuzzy
+msgid "Test info notification"
+msgstr "Notificación de información de proba"
+
+#. module: web_notify
+#: model_terms:ir.ui.view,arch_db:web_notify.view_users_form_simple_modif_inherit
+#, fuzzy
+msgid "Test success notification"
+msgstr "Notificación de éxito de proba"
+
+#. module: web_notify
+#: model_terms:ir.ui.view,arch_db:web_notify.view_users_form_simple_modif_inherit
+#, fuzzy
+msgid "Test warning notification"
+msgstr "Notificación de advertencia de proba"
+
+#. module: web_notify
+#: model_terms:ir.ui.view,arch_db:web_notify.view_users_form_simple_modif_inherit
+#, fuzzy
+msgid "Test web notify"
+msgstr "Notificación web de proba"
+
+#. module: web_notify
+#: model:ir.model,name:web_notify.model_res_users
+#, fuzzy
+msgid "User"
+msgstr "Usuario"
+
+#. module: web_notify
+#. odoo-python
+#: code:addons/web_notify/models/res_users.py:0
+#, fuzzy
+msgid "Warning"
+msgstr "Advertencia"
