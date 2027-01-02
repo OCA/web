@@ -1,9 +1,18 @@
 # Copyright 2025 Quartile (https://www.quartile.co)
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+from string import Template
+from types import SimpleNamespace
+from unittest.mock import patch
+
 from lxml import etree
 
+from odoo import Command
+from odoo.exceptions import ValidationError
 from odoo.tests.common import TransactionCase, tagged
+from odoo.tools import mute_logger
+
+from odoo.addons.base.models.ir_ui_view import Base
 
 
 @tagged("post_install", "-at_install")
@@ -95,9 +104,6 @@ else:
         self.assertIs(parent, banner_node.getparent())
         siblings = list(parent)
         return siblings.index(target), siblings.index(banner_node)
-
-    def _code(self, rule):
-        return (rule.message_value_code or "").strip()
 
     def test_injected_once_with_expected_attrs(self):
         tree = self._get_arch_tree(self.Partner, self.partner_form_view)
@@ -216,3 +222,168 @@ else:
             self.rule_name.id, "res.partner", self.p_len3.id
         )
         self.assertEqual(out.get("html"), "&lt;b&gt;Hello&lt;/b&gt;<br/>World")
+
+    def _compute(self, res_id=False, form_vals=None, **rule_vals):
+        self.rule_name.write({"message_value_code": False, **rule_vals})
+        return self.Rule.compute_message(
+            self.rule_name.id, "res.partner", res_id, form_vals=form_vals
+        )
+
+    def test_message_placeholders(self):
+        message = "Hello ${who}, <b>${missing}</b>"
+        # "values" and plain extra keys both fill the placeholders
+        for code in ("{'values': {'who': record.name}}", "{'who': record.name}"):
+            with self.subTest(code=code):
+                out = self._compute(
+                    self.p_len3.id,
+                    message=message,
+                    message_is_html=True,
+                    message_value_code=code,
+                )
+                self.assertEqual(out["html"], "Hello Bob, <b>${missing}</b>")
+        self.assertEqual(out["severity"], self.rule_name.severity)
+
+    def test_code_that_returns_no_dict_shows_the_message(self):
+        out = self._compute(
+            self.p_len3.id, message="Default", message_value_code="'text'"
+        )
+        self.assertTrue(out["visible"])
+        self.assertEqual(out["html"], "Default")
+
+    def test_new_record(self):
+        out = self._compute(
+            form_vals={"name": "Draft name"},
+            message_value_code="""{
+                "html": "%s|%s|%s" % (draft.name, bool(record), record_id)
+            }""",
+        )
+        self.assertEqual(out["html"], "Draft name|False|False")
+
+    def test_unknown_rule_is_hidden(self):
+        rule = self.rule_tag.copy()
+        rule_id = rule.id
+        rule.unlink()
+        out = self.Rule.compute_message(rule_id, "res.partner", self.p_len3.id)
+        self.assertEqual(out, {"visible": False})
+
+    def test_eval_context_helpers(self):
+        out = self._compute(
+            self.p_len3.id,
+            message_value_code="""{
+                "html": "%s %s" % (context_today(), url_for(record))
+            }""",
+        )
+        today, url = out["html"].split(" ")
+        self.assertRegex(today, r"^\d{4}-\d{2}-\d{2}$")
+        self.assertIn(f"id={self.p_len3.id}&model=res.partner", url)
+        self.assertEqual(self.Rule._build_form_url(self.Partner), "")
+
+    def test_sanitize_many2one_values(self):
+        for value, expected in (
+            (7, 7),
+            ([7, "Parent"], 7),
+            ({"id": 7, "display_name": "Parent"}, 7),
+            ({"res_id": 7}, 7),
+            ({"id": "virtual_1"}, False),
+            (False, False),
+            ([], False),
+        ):
+            with self.subTest(value=value):
+                out = self.Rule._sanitize_values("res.partner", {"parent_id": value})
+                self.assertEqual(out, {"parent_id": expected})
+
+    def test_sanitize_many2many_values(self):
+        for value, expected in (
+            (
+                [1, "2", {"res_id": 3}, {"id": 4}, {"id": "virtual_1"}, None],
+                [1, 2, 3, 4],
+            ),
+            ({"resIds": [1, 2]}, [1, 2]),
+            ({"data": [{"id": 5}]}, [5]),
+            ([], []),
+        ):
+            with self.subTest(value=value):
+                out = self.Rule._sanitize_values("res.partner", {"category_id": value})
+                self.assertEqual(out, {"category_id": [Command.set(expected)]})
+
+    def test_sanitize_skips_what_it_cannot_use(self):
+        out = self.Rule._sanitize_values(
+            "res.partner",
+            {
+                "name": "Kept",
+                "category_id": {"unknown": 1},
+                "child_ids": [1],
+                "not_a_field": 1,
+            },
+        )
+        self.assertEqual(out, {"name": "Kept"})
+        out = self.Rule._sanitize_values("res.partner", {"category_id": False})
+        self.assertEqual(out, {})
+        self.assertEqual(self.Rule._sanitize_values("res.partner", None), {})
+
+    def test_invalid_xpath_is_refused(self):
+        with self.assertRaises(ValidationError):
+            self.rule_name.target_xpath = "//sheet["
+        self.rule_name.target_xpath = False
+        tree = self._get_arch_tree(self.Partner, self.partner_form_view)
+        self._find_banner_node(tree, self.rule_name)
+
+    def test_not_injected_without_target(self):
+        self.rule_name.target_xpath = "//field[@name='not_in_this_view']"
+        tree = self._get_arch_tree(self.Partner, self.partner_form_view)
+        self.assertFalse(tree.xpath("//div[contains(@class,'o_form_banner')]"))
+
+    def test_injected_inside_a_group(self):
+        self.rule_name.write(
+            {
+                "target_xpath": "//group//field[@name='category_id']",
+                "trigger_field_ids": [
+                    Command.set(
+                        self.env["ir.model.fields"]._get("res.partner", "name").ids
+                    )
+                ],
+            }
+        )
+        tree = self._get_arch_tree(self.Partner, self.partner_form_view)
+        banner_node = self._find_banner_node(tree, self.rule_name)
+        self.assertEqual(banner_node.get("colspan"), "2")
+        self.assertEqual(banner_node.get("data-trigger-fields"), "name")
+
+    def test_only_form_views_get_a_banner(self):
+        res = self.Partner.get_view(view_type="list")
+        self.assertNotIn("o_form_banner", res["arch"])
+
+    def test_rule_limited_to_a_view(self):
+        other_view = self.env["ir.ui.view"].create(
+            {
+                "name": "Other partner form",
+                "model": "res.partner",
+                "arch": "<form><sheet><field name='name'/></sheet></form>",
+            }
+        )
+        self.rule_name.view_ids = other_view
+        tree = self._get_arch_tree(self.Partner, other_view)
+        self._find_banner_node(tree, self.rule_name)
+        tree = self._get_arch_tree(self.Partner, self.partner_form_view)
+        self.assertFalse(tree.xpath("//div[contains(@class,'o_form_banner')]"))
+
+    def test_unexpected_views_are_left_alone(self):
+        for res in (
+            {"arch": "<form><sheet/></form>"},  # no view id
+            {"arch": "<form>", "id": self.partner_form_view.id},  # broken XML
+        ):
+            with (
+                self.subTest(res=res),
+                patch.object(
+                    Base, "get_view", lambda *args, _res=res, **kwargs: dict(_res)
+                ),
+            ):
+                self.assertEqual(self.Partner.get_view(), res)
+
+    @mute_logger("odoo.addons.web_form_banner.models.web_form_banner_rule")
+    def test_errors_do_not_hide_the_banner(self):
+        # Not a record: there is no model to link to
+        self.assertEqual(self.Rule._build_form_url(SimpleNamespace(id=1)), "")
+        with patch.object(Template, "safe_substitute", side_effect=ValueError):
+            out = self._compute(self.p_len3.id, message="Hello ${who}")
+        self.assertEqual(out["html"], "Hello ${who}")
