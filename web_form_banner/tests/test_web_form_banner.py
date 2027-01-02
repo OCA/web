@@ -22,10 +22,8 @@ class TestFieldsViewGetPartnerBanner(TransactionCase):
         super().setUpClass()
         cls.Partner = cls.env["res.partner"]
         cls.Rule = cls.env["web.form.banner.rule"]
-        existing_rules = cls.Rule.search([])
-        cls._disabled_rule_ids = existing_rules.ids
-        if existing_rules:
-            existing_rules.write({"active": False})
+        # Demo rules would add banners of their own
+        cls.Rule.search([]).write({"active": False})
         partner_model_id = cls.env["ir.model"]._get("res.partner").id
         cls.rule_name = cls.Rule.create(
             {
@@ -73,13 +71,6 @@ else:
         cls.p_len3 = cls.Partner.create({"name": "Bob"})  # 3
         cls.p_len12 = cls.Partner.create({"name": "Yoshi Tashiro"})  # 12
         cls.p_len22 = cls.Partner.create({"name": "Professor Charles Xavier"})  # 22
-
-    @classmethod
-    def tearDownClass(cls):
-        # restore previously active rules
-        if getattr(cls, "_disabled_rule_ids", None):
-            cls.Rule.browse(cls._disabled_rule_ids).exists().write({"active": True})
-        super().tearDownClass()
 
     def _get_arch_tree(self, model, view):
         res = model.get_view(view_id=view.id, view_type="form")
